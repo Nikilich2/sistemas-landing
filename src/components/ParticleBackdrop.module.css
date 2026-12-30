@@ -1,0 +1,9 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-surface-subtle);
+  overflow: hidden;
+  transition: background-color 240ms var(--ease-out);
+}

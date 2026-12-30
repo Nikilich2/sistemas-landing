@@ -1,5 +1,7 @@
 section.section {
-  background-color: var(--bg-surface-subtle);
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
   min-height: calc(100dvh - var(--header-height));
   display: flex;
   align-items: center;
@@ -53,7 +55,9 @@ section.section {
   display: flex;
   flex-direction: column;
   padding: 1.45rem 1.5rem;
-  background-color: var(--bg-surface);
+  background-color: var(--window-card-bg);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow:

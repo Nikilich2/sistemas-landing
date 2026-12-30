@@ -3,7 +3,7 @@
   top: 0;
   z-index: 60;
   height: var(--header-height);
-  background-color: transparent;
+  background-color: var(--bg-canvas);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border-bottom: 1px solid transparent;

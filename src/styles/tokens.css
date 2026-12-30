@@ -63,6 +63,9 @@
   --monogram-shadow: 0 2px 6px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   --icon-badge-bg: rgba(0, 113, 227, 0.07);
   --icon-badge-border: rgba(0, 113, 227, 0.14);
+  --curtain-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  --curtain-shadow-both: 0 -10px 28px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --window-card-bg: rgba(255, 255, 255, 0.84);
 
   /* Generous Circular / Continuous Radii */
   --radius-xs: 10px;
@@ -141,4 +144,7 @@
   --monogram-shadow: 0 2px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --icon-badge-bg: rgba(76, 166, 255, 0.11);
   --icon-badge-border: rgba(120, 185, 255, 0.20);
+  --curtain-shadow: 0 20px 52px rgba(0, 0, 0, 0.65);
+  --curtain-shadow-both: 0 -18px 46px rgba(0, 0, 0, 0.58), 0 20px 52px rgba(0, 0, 0, 0.65);
+  --window-card-bg: rgba(22, 22, 24, 0.80);
 }
