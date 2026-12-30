@@ -16,6 +16,19 @@
   border-bottom-color: var(--border-subtle);
 }
 
+.scrollProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  opacity: 0.72;
+  pointer-events: none;
+  transition: transform 80ms linear;
+}
+
 /* Strict 3-column grid: Left Logo | Centered Sections | Right Burger */
 .inner {
   height: 100%;

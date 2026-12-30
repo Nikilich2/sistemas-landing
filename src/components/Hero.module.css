@@ -62,7 +62,12 @@
   gap: 1.25rem;
 }
 
+.revealFull {
+  height: 100%;
+}
+
 .highlightCard {
+  height: 100%;
   padding: 1.65rem 1.75rem;
   background-color: var(--bg-surface-subtle);
   border: 1px solid var(--border-subtle);

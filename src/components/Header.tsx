@@ -13,6 +13,7 @@ export function Header() {
   const { locale, setLocale, t, profile } = useLanguage();
   const { theme, setTheme, mounted } = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
   const burgerButtonRef = useRef<HTMLButtonElement>(null);
@@ -25,7 +26,15 @@ export function Header() {
   ];
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(
+        maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0
+      );
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -141,6 +150,11 @@ export function Header() {
             </button>
           </div>
         </div>
+        <div
+          className={styles.scrollProgress}
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
       </header>
 
       {/* Panel flotante frosted-glass del menú burger */}

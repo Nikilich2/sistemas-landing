@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackConversion } from "@/lib/tracking";
+import { Reveal } from "./Reveal";
 import type {
   ContactApiResponse,
   LeadSubmissionPayload,
@@ -213,15 +214,18 @@ export default function ContactSection() {
       aria-labelledby="contact-heading"
     >
       <div className="container">
-        <div className={styles.sectionHeader}>
-          <p className={styles.sectionLabel}>{t.contact.sectionLabel}</p>
-          <h2 id="contact-heading" className={styles.sectionTitle}>
-            {t.contact.title}
-          </h2>
-          <p className={styles.sectionSubtitle}>{t.contact.subtitle}</p>
-        </div>
+        <Reveal>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionLabel}>{t.contact.sectionLabel}</p>
+            <h2 id="contact-heading" className={styles.sectionTitle}>
+              {t.contact.title}
+            </h2>
+            <p className={styles.sectionSubtitle}>{t.contact.subtitle}</p>
+          </div>
+        </Reveal>
 
-        <div className={styles.layout}>
+        <Reveal delay={90}>
+          <div className={styles.layout}>
           {/* Columna izquierda: WhatsApp directo (con medición de conversión) + perfiles */}
           <div className={styles.leftColumn}>
             <div className={styles.calendarCard}>
@@ -520,7 +524,8 @@ export default function ContactSection() {
               </form>
             )}
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
