@@ -121,7 +121,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span style={{ fontSize: "16px", color: "#5C5C60" }}>
-            Diseño claro · Resultados medibles · Agenda abierta
+            Diseño claro · Resultados medibles · Contacto directo
           </span>
           <span style={{ fontSize: "17px", color: "#0071E3", fontWeight: 600 }}>
             {displayDomain}

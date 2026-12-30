@@ -5,6 +5,7 @@ import { getFirestoreDb, isFirebaseConfigured } from "@/lib/firebase-admin";
 
 const trackSchema = z.object({
   event: z.enum([
+    "whatsapp_click",
     "calendar_click",
     "linkedin_click",
     "github_click",

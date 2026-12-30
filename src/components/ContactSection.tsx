@@ -4,10 +4,10 @@ import React, { useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
-  Calendar,
   CheckCircle2,
   Clock,
   Mail,
+  MessageCircle,
   RotateCcw,
   Send,
 } from "lucide-react";
@@ -222,45 +222,47 @@ export default function ContactSection() {
         </div>
 
         <div className={styles.layout}>
-          {/* Columna izquierda: Agenda directa (con medición de conversión) + canales */}
+          {/* Columna izquierda: WhatsApp directo (con medición de conversión) + perfiles */}
           <div className={styles.leftColumn}>
             <div className={styles.calendarCard}>
               <span className={styles.calendarEyebrow}>
-                {t.contact.calendarCard.eyebrow}
+                {t.contact.whatsappCard.eyebrow}
               </span>
               <h3 className={styles.calendarTitle}>
-                {t.contact.calendarCard.title}
+                {t.contact.whatsappCard.title}
               </h3>
               <p className={styles.calendarDesc}>
-                {t.contact.calendarCard.description}
+                {t.contact.whatsappCard.description}
               </p>
 
               <div className={styles.calendarDuration}>
                 <Clock size={15} strokeWidth={1.9} aria-hidden="true" />
-                <span>{t.contact.calendarCard.duration}</span>
+                <span>
+                  {`${profile.links.whatsappDisplay} · ${t.contact.whatsappCard.availabilityLine}`}
+                </span>
               </div>
 
               <a
-                href={profile.links.calendar}
+                href={profile.links.whatsapp[locale]}
                 target="_blank"
                 rel="noopener noreferrer"
-                id="contact-book-call"
+                id="contact-whatsapp-cta"
                 className={`btn btn-primary ${styles.calendarButton}`}
                 onClick={() =>
                   trackConversion({
-                    event: "calendar_click",
+                    event: "whatsapp_click",
                     source: "contact",
                     locale,
                   })
                 }
               >
-                <Calendar size={17} strokeWidth={1.9} aria-hidden="true" />
-                <span>{t.contact.calendarCard.button}</span>
+                <MessageCircle size={17} strokeWidth={1.9} aria-hidden="true" />
+                <span>{t.contact.whatsappCard.button}</span>
                 <ArrowUpRight size={16} strokeWidth={1.9} aria-hidden="true" />
               </a>
 
               <p className={styles.trackedHint}>
-                {t.contact.calendarCard.trackedHint}
+                {t.contact.whatsappCard.trackedHint}
               </p>
             </div>
 
@@ -301,23 +303,25 @@ export default function ContactSection() {
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
 
-                <a
-                  href={`mailto:${profile.links.email}`}
-                  className={styles.directLink}
-                  onClick={() =>
-                    trackConversion({
-                      event: "email_click",
-                      source: "contact",
-                      locale,
-                    })
-                  }
-                >
-                  <span className={styles.emailInline}>
-                    <Mail size={15} aria-hidden="true" />
-                    {profile.links.email}
-                  </span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
+                {profile.links.email?.trim() ? (
+                  <a
+                    href={`mailto:${profile.links.email.trim()}`}
+                    className={styles.directLink}
+                    onClick={() =>
+                      trackConversion({
+                        event: "email_click",
+                        source: "contact",
+                        locale,
+                      })
+                    }
+                  >
+                    <span className={styles.emailInline}>
+                      <Mail size={15} aria-hidden="true" />
+                      {profile.links.email.trim()}
+                    </span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>

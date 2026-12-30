@@ -3,6 +3,7 @@
 import type { Locale } from "@/types/portfolio";
 
 export type ConversionEventName =
+  | "whatsapp_click"
   | "calendar_click"
   | "linkedin_click"
   | "github_click"

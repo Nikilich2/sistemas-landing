@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Calendar, Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Globe, Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { trackConversion } from "@/lib/tracking";
@@ -241,16 +241,16 @@ export function Header() {
 
             <div className={styles.panelActions}>
               <a
-                href={profile.links.calendar}
+                href={profile.links.whatsapp[locale]}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`btn btn-primary ${styles.panelCta}`}
                 onClick={() => {
-                  trackConversion({ event: "calendar_click", source: "hero", locale });
+                  trackConversion({ event: "whatsapp_click", source: "hero", locale });
                   setMenuOpen(false);
                 }}
               >
-                <Calendar size={15} strokeWidth={1.9} aria-hidden="true" />
+                <MessageCircle size={15} strokeWidth={1.9} aria-hidden="true" />
                 <span>{t.hero.primaryCta}</span>
               </a>
 

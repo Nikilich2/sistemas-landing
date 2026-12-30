@@ -2,56 +2,47 @@ import type { Locale, PortfolioDictionary, ProfileConfig } from "@/types/portfol
 
 /**
  * ============================================================================
- * CONFIGURACIÓN PERSONAL EDITABLE
+ * CONFIGURACIÓN PERSONAL — NICOLÁS VINCENZETTI
  * ============================================================================
- * Reemplazá estos datos placeholder por tu información real.
- * Todos los textos, enlaces, botones de agenda y la tarjeta de LinkedIn
- * leen automáticamente desde aquí.
  */
 export const PROFILE_CONFIG: ProfileConfig = {
-  // EDITAR: Tu nombre o marca personal
-  name: "Martín Valdés",
-  // EDITAR: Iniciales (2 letras) para el logo y el ícono del navegador
-  monogram: "MV",
-  // EDITAR: Descripción corta y fácil de entender de lo que hacés
+  name: "Nicolás Vincenzetti",
+  monogram: "NV",
   role: {
     es: "Sistemas simples a medida para negocios",
     en: "Simple custom systems for growing businesses",
   },
-  // EDITAR: Tu ciudad y disponibilidad
   location: {
-    es: "Buenos Aires, Argentina · Atención remota (UTC\u20113)",
-    en: "Buenos Aires, Argentina · Remote friendly (UTC\u20113)",
+    es: "Argentina · Atención remota",
+    en: "Argentina · Remote friendly",
   },
   availability: {
     es: "Disponible para nuevos proyectos",
     en: "Available for new projects",
   },
   links: {
-    // EDITAR: URL real de tu perfil de LinkedIn
-    linkedin: "https://www.linkedin.com/in/martin-valdes-sistemas",
-    // EDITAR: URL real de tu perfil de GitHub
-    github: "https://github.com/martin-valdes-dev",
-    // EDITAR: Tu correo de contacto
-    email: "hola@martinvaldes.dev",
-    // EDITAR: Link a tu agenda (Calendly, Cal.com o Google Calendar)
-    calendar: "https://cal.com/martin-valdes/charla-inicial",
+    linkedin: "https://www.linkedin.com/in/nicolas-vincenzetti-05760a220",
+    github: "https://github.com/Nikilich2",
+    // EDITAR: Cuando tengas un correo específico para este proyecto, agregalo acá
+    email: "",
+    whatsapp: {
+      es: "https://wa.me/5493834939140?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultarte%20por%20un%20sistema%20a%20medida.",
+      en: "https://wa.me/5493834939140?text=Hi%20Nicol%C3%A1s%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20a%20custom%20system.",
+    },
+    whatsappDisplay: "+54 9 3834 93-9140",
   },
-  // EDITAR: URL pública final en Vercel (usada para compartir en LinkedIn)
-  siteUrl: "https://martinvaldes.dev",
+  siteUrl: "https://sistemas-landing-mocha.vercel.app",
 };
 
 /**
  * ============================================================================
  * CONTENIDO BILINGÜE (ESPAÑOL / INGLÉS) — 4 SECCIONES CLARAS
  * ============================================================================
- * Redactado en lenguaje simple y directo para que cualquier dueño de negocio
- * o contacto de LinkedIn entienda qué resolvés sin necesidad de conocimientos técnicos.
  */
 export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
   es: {
     meta: {
-      title: "Martín Valdés — Sistemas a medida simples y claros para tu negocio",
+      title: "Nicolás Vincenzetti — Sistemas a medida simples y claros para tu negocio",
       description:
         "Creo sistemas web fáciles de usar para ordenar ventas, turnos, stock y finanzas. Casos reales en cafeterías, centros de belleza e inversiones.",
     },
@@ -79,9 +70,9 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         "Dejá atrás los cuadernos y planillas sueltas: ordená tu negocio con un sistema hecho a tu medida.",
       subheadline:
         "Diseño y construyo herramientas web fáciles de usar para controlar ventas, turnos, insumos o finanzas desde la computadora o el celular, sin funciones de más que nadie usa.",
-      primaryCta: "Agendar una charla gratis",
+      primaryCta: "Escribirme por WhatsApp",
       secondaryCta: "Ver casos reales",
-      calendarNote: "Charla de 15 minutos · Sin compromiso",
+      contactNote: "Respuesta directa · Sin compromiso",
       highlights: [
         {
           title: "Simple de usar desde el día 1",
@@ -216,15 +207,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       sectionLabel: "Acción y contacto",
       title: "Contame qué te gustaría ordenar en tu negocio",
       subtitle:
-        "Podés escribirme en 30 segundos o reservar directamente una charla breve en mi agenda para ver cómo lo resolvemos.",
-      calendarCard: {
+        "Escribime directo por WhatsApp para charlar rápido o dejame tu consulta en el formulario y te respondo a la brevedad.",
+      whatsappCard: {
         eyebrow: "Opción rápida",
-        title: "Reservá una charla de 15 minutos",
+        title: "Mandame un mensaje directo por WhatsApp",
         description:
-          "Elegí el día y horario que te quede cómodo. Conversamos sobre tu negocio, sin términos raros, y te llevás una idea clara de cómo encararlo.",
-        button: "Abrir mi agenda",
-        trackedHint: "Abre la agenda en una pestaña nueva y registra tu solicitud.",
-        duration: "15 min · Videollamada o llamada",
+          "Contame de qué trata tu negocio en un audio o mensaje corto. Lo charlamos en simple y te digo cómo lo podemos resolver.",
+        button: "Escribir por WhatsApp",
+        trackedHint: "Abre WhatsApp directo con un mensaje inicial listo para enviar.",
+        availabilityLine: "Respuesta rápida · Atención remota",
       },
       directLinksTitle: "También podés encontrarme en",
       linkedinCta: "Ver perfil en LinkedIn",
@@ -250,12 +241,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         privacyNote: "Respondo normalmente en menos de 24 horas hábiles.",
         successTitle: "¡Mensaje recibido!",
         successBodyFirestore:
-          "Tu consulta quedó guardada correctamente. Te voy a responder muy pronto a tu correo.",
+          "Tu consulta quedó guardada correctamente. Te voy a responder muy pronto.",
         successBodyPreview:
           "Consulta validada en modo demostración. Al conectar Firebase en Vercel se guarda automáticamente en tu base de datos.",
         newMessageButton: "Enviar otro mensaje",
         genericError:
-          "No pudimos enviar el mensaje en este momento. Probá de nuevo o escribime directo por correo.",
+          "No pudimos enviar el mensaje en este momento. Probá de nuevo o escribime directo por WhatsApp.",
         rateLimitError:
           "Recibimos varios envíos seguidos. Esperá unos minutos antes de volver a intentar.",
         storageFirestoreBadge: "GUARDADO EN FIREBASE",
@@ -276,7 +267,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
 
   en: {
     meta: {
-      title: "Martín Valdés — Simple Custom Business Systems",
+      title: "Nicolás Vincenzetti — Simple Custom Business Systems",
       description:
         "I build clear, easy-to-use web systems to organize sales, bookings, stock, and finances. Real cases across coffee shops, beauty studios, and investments.",
     },
@@ -304,9 +295,9 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         "Leave scattered spreadsheets behind: run your business with a system built around you.",
       subheadline:
         "I design and build easy-to-use web tools to manage orders, appointments, inventory, or finances from desktop or mobile—without bloated features nobody uses.",
-      primaryCta: "Book a free intro call",
+      primaryCta: "Message me on WhatsApp",
       secondaryCta: "See real cases",
-      calendarNote: "15-minute chat · No commitment",
+      contactNote: "Direct reply · No commitment",
       highlights: [
         {
           title: "Easy from day one",
@@ -441,15 +432,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       sectionLabel: "Take action",
       title: "Tell me what you'd like to simplify in your business",
       subtitle:
-        "Send a quick note in 30 seconds or book a short call directly on my calendar to map out the best solution.",
-      calendarCard: {
+        "Send me a direct WhatsApp message for a quick chat, or leave your note in the form and I'll reply shortly.",
+      whatsappCard: {
         eyebrow: "Fastest option",
-        title: "Book a 15-minute intro call",
+        title: "Send me a direct WhatsApp message",
         description:
-          "Pick a time that works for you. We talk through your workflow in plain language and outline a clear path forward.",
-        button: "Open my calendar",
-        trackedHint: "Opens calendar in a new tab and logs your booking click.",
-        duration: "15 min · Video or phone call",
+          "Tell me briefly about your business in a short message. We talk in plain language and outline the cleanest way to solve it.",
+        button: "Message on WhatsApp",
+        trackedHint: "Opens WhatsApp with a pre-filled starter message.",
+        availabilityLine: "Fast reply · Remote friendly",
       },
       directLinksTitle: "You can also reach me on",
       linkedinCta: "View LinkedIn profile",
@@ -475,12 +466,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         privacyNote: "I typically reply within 24 business hours.",
         successTitle: "Message received!",
         successBodyFirestore:
-          "Your inquiry has been saved safely. I'll get back to you by email very soon.",
+          "Your inquiry has been saved safely. I'll get back to you very soon.",
         successBodyPreview:
           "Inquiry validated in preview mode. Once Firebase env vars are set in Vercel, it saves straight to Firestore.",
         newMessageButton: "Send another message",
         genericError:
-          "We couldn't send your message right now. Please try again or reach out directly via email.",
+          "We couldn't send your message right now. Please try again or reach out directly on WhatsApp.",
         rateLimitError:
           "Too many recent requests. Please wait a few minutes before trying again.",
         storageFirestoreBadge: "SAVED IN FIREBASE",

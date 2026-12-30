@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackConversion } from "@/lib/tracking";
 import styles from "./Hero.module.css";
@@ -8,8 +8,8 @@ import styles from "./Hero.module.css";
 export function Hero() {
   const { locale, t, profile } = useLanguage();
 
-  const handleBookClick = () => {
-    trackConversion({ event: "calendar_click", source: "hero", locale });
+  const handleWhatsAppClick = () => {
+    trackConversion({ event: "whatsapp_click", source: "hero", locale });
   };
 
   return (
@@ -26,14 +26,14 @@ export function Hero() {
 
           <div className={styles.actions}>
             <a
-              href={profile.links.calendar}
+              href={profile.links.whatsapp[locale]}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={handleBookClick}
+              onClick={handleWhatsAppClick}
               className="btn btn-primary"
-              id="hero-book-call"
+              id="hero-whatsapp-cta"
             >
-              <Calendar size={17} strokeWidth={1.9} aria-hidden="true" />
+              <MessageCircle size={17} strokeWidth={1.9} aria-hidden="true" />
               <span>{t.hero.primaryCta}</span>
             </a>
 
@@ -43,7 +43,7 @@ export function Hero() {
             </a>
           </div>
 
-          <p className={styles.calendarNote}>{t.hero.calendarNote}</p>
+          <p className={styles.calendarNote}>{t.hero.contactNote}</p>
         </div>
 
         <div className={styles.highlights}>

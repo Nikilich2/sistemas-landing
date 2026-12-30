@@ -5,23 +5,26 @@ export type Theme = "light" | "dark";
 export type SystemCategory = "cafe" | "beauty" | "investments" | "custom";
 
 export interface ProfileConfig {
-  /** Reemplazá por tu nombre completo o nombre de marca */
+  /** Nombre completo o nombre de marca */
   name: string;
-  /** Iniciales (2 letras) para el monograma del header */
+  /** Iniciales (2 letras) para el monograma y el favicon */
   monogram: string;
   /** Rol principal corto y claro */
   role: Record<Locale, string>;
-  /** Ubicación y zona horaria */
+  /** Ubicación y modalidad */
   location: Record<Locale, string>;
   /** Disponibilidad actual */
   availability: Record<Locale, string>;
-  /** Links reales de tu perfil y agenda */
+  /** Links reales de contacto y perfiles */
   links: {
     linkedin: string;
     github: string;
-    email: string;
-    /** Link a tu Calendly, Cal.com o Google Calendar para agendar llamadas */
-    calendar: string;
+    /** Opcional: dejalo vacío mientras no tengas un correo específico del proyecto */
+    email?: string;
+    /** Enlaces directos a WhatsApp con mensaje prearmado por idioma */
+    whatsapp: Record<Locale, string>;
+    /** Número legible para mostrar como referencia */
+    whatsappDisplay: string;
   };
   /** URL final en producción en Vercel (para preview de LinkedIn) */
   siteUrl: string;
@@ -82,7 +85,7 @@ export interface PortfolioDictionary {
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
-    calendarNote: string;
+    contactNote: string;
     highlights: HeroHighlight[];
   };
   cases: {
@@ -104,13 +107,13 @@ export interface PortfolioDictionary {
     sectionLabel: string;
     title: string;
     subtitle: string;
-    calendarCard: {
+    whatsappCard: {
       eyebrow: string;
       title: string;
       description: string;
       button: string;
       trackedHint: string;
-      duration: string;
+      availabilityLine: string;
     };
     directLinksTitle: string;
     linkedinCta: string;
