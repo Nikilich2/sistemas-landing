@@ -56,16 +56,21 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         "Creo sistemas web fáciles de usar para ordenar ventas, turnos, stock y finanzas. Casos reales en cafeterías, centros de belleza e inversiones.",
     },
     nav: {
+      home: "Inicio",
       cases: "Casos de éxito",
       stack: "Tecnología",
       contact: "Contacto",
       menuOpen: "Abrir menú",
       menuClose: "Cerrar menú",
+      themeLabel: "Apariencia",
+      lightMode: "Claro",
+      darkMode: "Oscuro",
+      languageLabel: "Idioma",
       switchThemeToLight: "Cambiar a modo claro",
       switchThemeToDark: "Cambiar a modo oscuro",
       switchLanguage: "Cambiar idioma a inglés",
       primaryNavLabel: "Navegación principal",
-      mobileNavLabel: "Navegación móvil",
+      mobileNavLabel: "Menú de navegación",
       skipToContent: "Saltar al contenido principal",
     },
     hero: {
@@ -96,7 +101,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       ],
     },
     cases: {
-      sectionLabel: "01 · Casos de éxito",
+      sectionLabel: "Casos de éxito",
       title: "Tres sistemas reales y el impacto concreto en cada negocio",
       subtitle:
         "Ejemplos claros de cómo pasar del trabajo manual y el desorden a tener todo bajo control.",
@@ -164,7 +169,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       ],
     },
     stack: {
-      sectionLabel: "02 · Stack tecnológico",
+      sectionLabel: "Stack tecnológico",
       title: "Tecnología probada, explicada en simple",
       subtitle:
         "No necesitás saber programar para entender por qué elijo estas tres herramientas: garantizan velocidad, seguridad y cero dolores de cabeza.",
@@ -208,7 +213,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       ],
     },
     contact: {
-      sectionLabel: "03 · Acción y contacto",
+      sectionLabel: "Acción y contacto",
       title: "Contame qué te gustaría ordenar en tu negocio",
       subtitle:
         "Podés escribirme en 30 segundos o reservar directamente una charla breve en mi agenda para ver cómo lo resolvemos.",
@@ -276,16 +281,21 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         "I build clear, easy-to-use web systems to organize sales, bookings, stock, and finances. Real cases across coffee shops, beauty studios, and investments.",
     },
     nav: {
+      home: "Home",
       cases: "Case Studies",
       stack: "Tech Stack",
       contact: "Contact",
       menuOpen: "Open menu",
       menuClose: "Close menu",
+      themeLabel: "Appearance",
+      lightMode: "Light",
+      darkMode: "Dark",
+      languageLabel: "Language",
       switchThemeToLight: "Switch to light mode",
       switchThemeToDark: "Switch to dark mode",
       switchLanguage: "Switch language to Spanish",
       primaryNavLabel: "Primary navigation",
-      mobileNavLabel: "Mobile navigation",
+      mobileNavLabel: "Navigation menu",
       skipToContent: "Skip to main content",
     },
     hero: {
@@ -316,7 +326,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       ],
     },
     cases: {
-      sectionLabel: "01 · Success cases",
+      sectionLabel: "Success cases",
       title: "Three real systems and their measurable impact",
       subtitle:
         "Straightforward examples of turning manual work and chaos into daily clarity.",
@@ -384,7 +394,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       ],
     },
     stack: {
-      sectionLabel: "02 · Tech stack",
+      sectionLabel: "Tech stack",
       title: "Proven technology, explained in plain language",
       subtitle:
         "You don't need a technical background to see why I use these three tools: speed, reliability, and peace of mind.",
@@ -428,7 +438,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       ],
     },
     contact: {
-      sectionLabel: "03 · Take action",
+      sectionLabel: "Take action",
       title: "Tell me what you'd like to simplify in your business",
       subtitle:
         "Send a quick note in 30 seconds or book a short call directly on my calendar to map out the best solution.",

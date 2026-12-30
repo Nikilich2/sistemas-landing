@@ -1,29 +1,31 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Calendar, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
+import { trackConversion } from "@/lib/tracking";
 import styles from "./Header.module.css";
 
-const SECTION_IDS = ["cases", "stack", "contact"] as const;
+const SECTION_IDS = ["hero", "cases", "stack", "contact"] as const;
 
 export function Header() {
-  const { locale, toggleLocale, t, profile } = useLanguage();
-  const { theme, toggleTheme, mounted } = useTheme();
+  const { locale, setLocale, t, profile } = useLanguage();
+  const { theme, setTheme, mounted } = useTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
+  const burgerButtonRef = useRef<HTMLButtonElement>(null);
 
   const navItems = [
-    { id: "cases", href: "#cases", label: t.nav.cases, index: "01" },
-    { id: "stack", href: "#stack", label: t.nav.stack, index: "02" },
-    { id: "contact", href: "#contact", label: t.nav.contact, index: "03" },
+    { id: "hero", href: "#hero", label: t.nav.home },
+    { id: "cases", href: "#cases", label: t.nav.cases },
+    { id: "stack", href: "#stack", label: t.nav.stack },
+    { id: "contact", href: "#contact", label: t.nav.contact },
   ];
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
+    const handleScroll = () => setScrolled(window.scrollY > 8);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -44,7 +46,7 @@ export function Header() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -52,54 +54,54 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!menuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMobileMenuOpen(false);
-        menuButtonRef.current?.focus();
+        setMenuOpen(false);
+        burgerButtonRef.current?.focus();
       }
     };
-    const handleResize = () => {
-      if (window.innerWidth > 900) setMobileMenuOpen(false);
-    };
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("resize", handleResize);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [mobileMenuOpen]);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
-  const themeAriaLabel =
-    mounted && theme === "dark"
-      ? t.nav.switchThemeToLight
-      : t.nav.switchThemeToDark;
+  const handleNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    setActiveSection(id);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  };
 
   return (
     <>
       <a href="#main-content" className="skip-link">
         {t.nav.skipToContent}
       </a>
+
       <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
         <div className={`container ${styles.inner}`}>
+          {/* Izquierda: Logo circular minimalista */}
           <a
-            href="#"
+            href="#hero"
             className={styles.brand}
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, "hero")}
             aria-label={profile.name}
           >
             <span className={styles.monogram} aria-hidden="true">
               {profile.monogram}
             </span>
-            <span className={styles.brandText}>
-              <span className={styles.brandName}>{profile.name}</span>
-              <span className={styles.brandRole}>{profile.role[locale]}</span>
-            </span>
+            <span className={styles.brandName}>{profile.name}</span>
           </a>
 
-          <nav className={styles.desktopNav} aria-label={t.nav.primaryNavLabel}>
+          {/* Centro: Secciones navegables con scroll suave */}
+          <nav className={styles.centerNav} aria-label={t.nav.primaryNavLabel}>
             <ul className={styles.navList}>
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
@@ -107,6 +109,7 @@ export function Header() {
                   <li key={item.id}>
                     <a
                       href={item.href}
+                      onClick={(e) => handleNavClick(e, item.id)}
                       className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
                       aria-current={isActive ? "location" : undefined}
                     >
@@ -118,106 +121,161 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className={styles.controls}>
+          {/* Derecha: Menú burger circular (Desktop + Mobile) */}
+          <div className={styles.rightControls}>
             <button
+              ref={burgerButtonRef}
               type="button"
-              id="locale-toggle"
-              className={styles.localeToggle}
-              onClick={toggleLocale}
-              aria-label={t.nav.switchLanguage}
-              title={t.nav.switchLanguage}
+              id="menu-burger-toggle"
+              className={`${styles.burgerButton} ${menuOpen ? styles.burgerButtonOpen : ""}`}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu-panel"
+              aria-label={menuOpen ? t.nav.menuClose : t.nav.menuOpen}
             >
-              <span
-                className={`${styles.localeSegment} ${
-                  locale === "es" ? styles.localeSegmentActive : ""
-                }`}
-                aria-hidden="true"
-              >
-                ES
-              </span>
-              <span
-                className={`${styles.localeSegment} ${
-                  locale === "en" ? styles.localeSegmentActive : ""
-                }`}
-                aria-hidden="true"
-              >
-                EN
-              </span>
-            </button>
-
-            <button
-              type="button"
-              id="theme-toggle"
-              className={styles.iconButton}
-              onClick={toggleTheme}
-              aria-label={themeAriaLabel}
-              title={themeAriaLabel}
-            >
-              {mounted ? (
-                theme === "dark" ? (
-                  <Sun size={18} strokeWidth={1.75} aria-hidden="true" />
-                ) : (
-                  <Moon size={18} strokeWidth={1.75} aria-hidden="true" />
-                )
+              {menuOpen ? (
+                <X size={18} strokeWidth={1.85} aria-hidden="true" />
               ) : (
-                <span className={styles.iconPlaceholder} aria-hidden="true" />
-              )}
-            </button>
-
-            <button
-              ref={menuButtonRef}
-              type="button"
-              id="mobile-menu-toggle"
-              className={`${styles.iconButton} ${styles.mobileMenuButton}`}
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-drawer"
-              aria-label={mobileMenuOpen ? t.nav.menuClose : t.nav.menuOpen}
-            >
-              {mobileMenuOpen ? (
-                <X size={19} strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <Menu size={19} strokeWidth={1.75} aria-hidden="true" />
+                <Menu size={18} strokeWidth={1.85} aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
       </header>
 
-      {mobileMenuOpen && (
+      {/* Panel flotante frosted-glass del menú burger */}
+      {menuOpen && (
         <>
           <div
-            className={styles.mobileBackdrop}
+            className={styles.backdrop}
             aria-hidden="true"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => setMenuOpen(false)}
           />
-          <nav
-            id="mobile-nav-drawer"
-            className={styles.mobileDrawer}
+          <aside
+            id="site-menu-panel"
+            className={styles.menuPanel}
             aria-label={t.nav.mobileNavLabel}
           >
-            <ul className={styles.mobileNavList}>
-              {navItems.map((item) => (
-                <li key={item.id} className={styles.mobileNavItem}>
-                  <a
-                    href={item.href}
-                    className={styles.mobileNavLink}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <span className={styles.mobileNavMeta}>
-                      <span className={styles.mobileNavIndex}>{item.index}</span>
+            <nav aria-label={t.nav.mobileNavLabel}>
+              <ul className={styles.panelNavList}>
+                {navItems.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                      className={`${styles.panelNavLink} ${
+                        activeSection === item.id ? styles.panelNavLinkActive : ""
+                      }`}
+                    >
                       <span>{item.label}</span>
-                    </span>
-                    <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className={styles.mobileDrawerFooter}>
-              <span className={styles.mobileAvailability}>{profile.availability[locale]}</span>
-              <span>{profile.location[locale]}</span>
+                      <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className={styles.panelDivider} />
+
+            {/* Controles de Apariencia e Idioma */}
+            <div className={styles.panelPrefs}>
+              <div className={styles.prefRow}>
+                <span className={styles.prefLabel}>{t.nav.themeLabel}</span>
+                <div className={styles.segmented} role="group" aria-label={t.nav.themeLabel}>
+                  <button
+                    type="button"
+                    id="theme-light-btn"
+                    className={`${styles.segBtn} ${
+                      mounted && theme === "light" ? styles.segBtnActive : ""
+                    }`}
+                    onClick={() => setTheme("light")}
+                  >
+                    <Sun size={13} strokeWidth={2} aria-hidden="true" />
+                    <span>{t.nav.lightMode}</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="theme-dark-btn"
+                    className={`${styles.segBtn} ${
+                      mounted && theme === "dark" ? styles.segBtnActive : ""
+                    }`}
+                    onClick={() => setTheme("dark")}
+                  >
+                    <Moon size={13} strokeWidth={2} aria-hidden="true" />
+                    <span>{t.nav.darkMode}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className={styles.prefRow}>
+                <span className={styles.prefLabel}>
+                  <Globe size={13} strokeWidth={1.9} aria-hidden="true" />
+                  <span>{t.nav.languageLabel}</span>
+                </span>
+                <div className={styles.segmented} role="group" aria-label={t.nav.languageLabel}>
+                  <button
+                    type="button"
+                    id="locale-es-btn"
+                    className={`${styles.segBtn} ${
+                      locale === "es" ? styles.segBtnActive : ""
+                    }`}
+                    onClick={() => setLocale("es")}
+                  >
+                    ES
+                  </button>
+                  <button
+                    type="button"
+                    id="locale-en-btn"
+                    className={`${styles.segBtn} ${
+                      locale === "en" ? styles.segBtnActive : ""
+                    }`}
+                    onClick={() => setLocale("en")}
+                  >
+                    EN
+                  </button>
+                </div>
+              </div>
             </div>
-          </nav>
+
+            <div className={styles.panelDivider} />
+
+            <div className={styles.panelActions}>
+              <a
+                href={profile.links.calendar}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`btn btn-primary ${styles.panelCta}`}
+                onClick={() => {
+                  trackConversion({ event: "calendar_click", source: "hero", locale });
+                  setMenuOpen(false);
+                }}
+              >
+                <Calendar size={15} strokeWidth={1.9} aria-hidden="true" />
+                <span>{t.hero.primaryCta}</span>
+              </a>
+
+              <div className={styles.panelSocials}>
+                <a
+                  href={profile.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialLink}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href={profile.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialLink}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </aside>
         </>
       )}
     </>

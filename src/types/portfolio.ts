@@ -59,11 +59,16 @@ export interface PortfolioDictionary {
     description: string;
   };
   nav: {
+    home: string;
     cases: string;
     stack: string;
     contact: string;
     menuOpen: string;
     menuClose: string;
+    themeLabel: string;
+    lightMode: string;
+    darkMode: string;
+    languageLabel: string;
     switchThemeToLight: string;
     switchThemeToDark: string;
     switchLanguage: string;

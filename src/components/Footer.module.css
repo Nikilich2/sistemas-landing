@@ -1,10 +1,10 @@
 .footer {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-canvas);
   border-top: 1px solid var(--border-subtle);
 }
 
 .bottom {
-  padding-block: 1.5rem;
+  padding-block: 1.75rem;
 }
 
 .bottomInner {
@@ -17,15 +17,9 @@
   color: var(--text-muted);
 }
 
-.copyright {
-  margin: 0;
-  color: var(--text-muted);
-}
-
+.copyright,
 .builtWith {
   margin: 0;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 0.78rem;
   color: var(--text-muted);
 }
 

@@ -13,7 +13,7 @@ export function Hero() {
   };
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-heading">
+    <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
       <div className="container">
         <div className={styles.top}>
           <p className={styles.eyebrow}>{t.hero.eyebrow}</p>

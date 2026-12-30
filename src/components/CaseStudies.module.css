@@ -1,36 +1,36 @@
 .section {
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
 }
 
 .sectionHeader {
   max-width: 44rem;
-  margin-bottom: 2.5rem;
+  margin: 0 auto 3.25rem;
+  text-align: center;
 }
 
 .sectionLabel {
   margin: 0 0 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--accent-text);
 }
 
 .sectionTitle {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.95rem, 3.8vw, 2.85rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
 .sectionSubtitle {
-  margin: 0.8rem 0 0;
-  font-size: 1rem;
-  line-height: 1.62;
+  margin: 0.9rem auto 0;
+  max-width: 38rem;
+  font-size: 1.06rem;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
@@ -43,19 +43,21 @@
 .card {
   display: flex;
   flex-direction: column;
-  padding: 1.65rem;
+  padding: 1.9rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition:
-    border-color 180ms var(--ease-out),
-    box-shadow 180ms var(--ease-out);
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
 }
 
 .card:hover {
-  border-color: var(--border-strong);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .cardTop {
@@ -63,35 +65,33 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .categoryBadge {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-xs);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
   background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent);
+  letter-spacing: -0.01em;
+  color: var(--accent-text);
 }
 
 .indexNum {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .cardTitle {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.24rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: -0.018em;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
   color: var(--text-primary);
 }
 
@@ -99,10 +99,10 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.65rem;
-  margin: 1.25rem 0;
-  padding: 1rem 0;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  margin: 1.35rem 0;
+  padding: 1.05rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-subtle);
 }
 
 .impactItem {
@@ -112,15 +112,15 @@
 }
 
 .impactValue {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.32rem;
   font-weight: 700;
   line-height: 1.1;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
 .impactLabel {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   line-height: 1.3;
   color: var(--text-muted);
 }
@@ -128,32 +128,30 @@
 .storyBlock {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  margin-bottom: 1.35rem;
+  gap: 0.95rem;
+  margin-bottom: 1.45rem;
 }
 
 .storyRow {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.25rem;
 }
 
 .storyTag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   color: var(--text-muted);
 }
 
 .storyTagAfter {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .storyText {
   margin: 0;
-  font-size: 0.91rem;
+  font-size: 0.92rem;
   line-height: 1.56;
   color: var(--text-secondary);
 }
@@ -166,8 +164,8 @@
 
 .includesLabel {
   display: block;
-  margin-bottom: 0.6rem;
-  font-size: 0.78rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -178,14 +176,14 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.48rem;
 }
 
 .includesItem {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.87rem;
+  gap: 0.52rem;
+  font-size: 0.88rem;
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -193,7 +191,7 @@
 .checkIcon {
   flex-shrink: 0;
   margin-top: 0.16rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (max-width: 1024px) {

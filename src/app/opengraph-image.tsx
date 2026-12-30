@@ -24,11 +24,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0C0F12",
-          color: "#EDF1F5",
-          padding: "56px 64px",
-          fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-          border: "1px solid #222B35",
+          backgroundColor: "#F5F5F7",
+          color: "#1D1D1F",
+          padding: "56px 68px",
+          fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif",
         }}
       >
         <div
@@ -36,33 +35,30 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderBottom: "1px solid #202933",
-            paddingBottom: "24px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
               style={{
                 width: "44px",
                 height: "44px",
-                borderRadius: "10px",
-                backgroundColor: "#13181E",
-                border: "1px solid #2DC096",
+                borderRadius: "999px",
+                backgroundColor: "#1D1D1F",
+                color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#2DC096",
-                fontSize: "18px",
-                fontWeight: 700,
+                fontSize: "17px",
+                fontWeight: 600,
               }}
             >
               {PROFILE_CONFIG.monogram}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "20px", fontWeight: 600, color: "#EDF1F5" }}>
+              <span style={{ fontSize: "21px", fontWeight: 600, color: "#1D1D1F" }}>
                 {PROFILE_CONFIG.name}
               </span>
-              <span style={{ fontSize: "14px", color: "#8997A8" }}>
+              <span style={{ fontSize: "15px", color: "#5C5C60" }}>
                 {PROFILE_CONFIG.role.es}
               </span>
             </div>
@@ -71,43 +67,46 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              padding: "8px 16px",
+              padding: "10px 20px",
               borderRadius: "999px",
-              backgroundColor: "#13181E",
-              border: "1px solid #26313D",
-              color: "#A2AEBB",
-              fontSize: "14px",
+              backgroundColor: "#FFFFFF",
+              border: "1px solid rgba(0,0,0,0.08)",
+              color: "#424245",
+              fontSize: "15px",
+              fontWeight: 500,
             }}
           >
-            REACT · FIREBASE · VERCEL
+            React · Firebase · Vercel
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "960px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "18px",
+            backgroundColor: "#FFFFFF",
+            borderRadius: "28px",
+            padding: "44px 48px",
+            border: "1px solid rgba(0,0,0,0.06)",
+          }}
+        >
           <div
             style={{
-              width: "64px",
-              height: "5px",
-              borderRadius: "3px",
-              backgroundColor: "#2DC096",
-            }}
-          />
-          <div
-            style={{
-              fontSize: "56px",
+              fontSize: "52px",
               fontWeight: 700,
               lineHeight: 1.08,
-              letterSpacing: "-0.03em",
-              color: "#EDF1F5",
+              letterSpacing: "-0.035em",
+              color: "#1D1D1F",
             }}
           >
             Sistemas simples a medida para ordenar tu negocio.
           </div>
           <div
             style={{
-              fontSize: "24px",
+              fontSize: "23px",
               lineHeight: 1.4,
-              color: "#A2AEBB",
+              color: "#5C5C60",
             }}
           >
             Casos reales en Cafetería · Belleza y Estética · Inversiones
@@ -119,14 +118,12 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #202933",
-            paddingTop: "24px",
           }}
         >
-          <span style={{ fontSize: "16px", color: "#8997A8" }}>
-            Propuesta clara · Resultados medibles · Agenda abierta
+          <span style={{ fontSize: "16px", color: "#5C5C60" }}>
+            Diseño claro · Resultados medibles · Agenda abierta
           </span>
-          <span style={{ fontSize: "16px", color: "#2DC096", fontWeight: 600 }}>
+          <span style={{ fontSize: "17px", color: "#0071E3", fontWeight: 600 }}>
             {displayDomain}
           </span>
         </div>

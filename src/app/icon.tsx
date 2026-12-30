@@ -17,14 +17,13 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0C0F12",
-          color: "#2DC096",
-          borderRadius: "7px",
-          border: "1px solid #24303B",
-          fontSize: "14px",
-          fontWeight: 700,
-          letterSpacing: "0.04em",
-          fontFamily: "system-ui, sans-serif",
+          backgroundColor: "#1D1D1F",
+          color: "#FFFFFF",
+          borderRadius: "999px",
+          fontSize: "13px",
+          fontWeight: 600,
+          letterSpacing: "0.02em",
+          fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif",
         }}
       >
         {PROFILE_CONFIG.monogram}
