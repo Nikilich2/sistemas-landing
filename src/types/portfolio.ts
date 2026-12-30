@@ -35,15 +35,38 @@ export interface HeroHighlight {
   description: string;
 }
 
+export type CaseTabIcon =
+  | "orders"
+  | "cash"
+  | "stock"
+  | "calendar"
+  | "clients"
+  | "payouts"
+  | "portfolio"
+  | "assets"
+  | "activity";
+
+export interface CaseAppTab {
+  id: string;
+  label: string;
+  icon: CaseTabIcon;
+  /** Opcional: ruta en public/cases/... para mostrar captura real en modo Móvil */
+  mobileImage?: string;
+  /** Opcional: ruta en public/cases/... para mostrar captura real en modo PC */
+  desktopImage?: string;
+}
+
 export interface CaseStudy {
   id: string;
   category: string;
+  domainLabel: string;
   title: string;
   summary: string;
   metrics: {
     value: string;
     label: string;
   }[];
+  tabs: CaseAppTab[];
 }
 
 export interface StackItem {
@@ -90,6 +113,10 @@ export interface PortfolioDictionary {
     sectionLabel: string;
     title: string;
     subtitle: string;
+    mobileModeLabel: string;
+    desktopModeLabel: string;
+    viewToggleAria: string;
+    appSelectorAria: string;
     items: CaseStudy[];
   };
   stack: {

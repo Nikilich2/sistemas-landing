@@ -69,6 +69,13 @@
   --curtain-card-bg: #F5F5F7;
   --curtain-inner-bg: #FFFFFF;
   --window-card-bg: rgba(255, 255, 255, 0.84);
+  --phone-bezel-bg: linear-gradient(180deg, #2B2B30 0%, #141416 100%);
+  --phone-bezel-border: rgba(255, 255, 255, 0.16);
+  --phone-shadow: 0 24px 48px rgba(0, 0, 0, 0.14), 0 6px 16px rgba(0, 0, 0, 0.08);
+  --device-screen-bg: #FFFFFF;
+  --device-surface: #F5F5F7;
+  --window-chrome-bg: #F2F2F5;
+  --window-sidebar-bg: #F7F7FA;
 
   /* Generous Circular / Continuous Radii */
   --radius-xs: 10px;
@@ -153,4 +160,11 @@
   --curtain-card-bg: #161617;
   --curtain-inner-bg: #111113;
   --window-card-bg: rgba(22, 22, 24, 0.80);
+  --phone-bezel-bg: linear-gradient(180deg, #2D2D32 0%, #17171A 100%);
+  --phone-bezel-border: rgba(255, 255, 255, 0.18);
+  --phone-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), 0 6px 20px rgba(0, 0, 0, 0.45);
+  --device-screen-bg: #0C0C0E;
+  --device-surface: #161619;
+  --window-chrome-bg: #1C1C1F;
+  --window-sidebar-bg: #121214;
 }

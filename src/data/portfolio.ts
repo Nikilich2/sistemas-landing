@@ -90,10 +90,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       sectionLabel: "Casos de éxito",
       title: "Tres sistemas reales, resultados concretos.",
       subtitle: "Del trabajo manual al control diario en un solo lugar.",
+      mobileModeLabel: "Móvil",
+      desktopModeLabel: "PC",
+      viewToggleAria: "Cambiar vista entre móvil y PC",
+      appSelectorAria: "Elegir sistema",
       items: [
         {
           id: "cafe",
           category: "Cafetería",
+          domainLabel: "cafeteria.app",
           title: "Pedidos, caja y control de insumos",
           summary:
             "Toma de pedidos ágil con cierre de caja rápido y alertas automáticas de stock.",
@@ -102,10 +107,40 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             { value: "2×", label: "Hora pico" },
             { value: "0", label: "Faltantes" },
           ],
+          tabs: [
+            {
+              id: "orders",
+              label: "Pedidos",
+              icon: "orders",
+              // EDITAR: podés poner "/cases/cafe-orders-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/cafe-orders-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "cash",
+              label: "Caja",
+              icon: "cash",
+              // EDITAR: podés poner "/cases/cafe-cash-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/cafe-cash-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "stock",
+              label: "Stock",
+              icon: "stock",
+              // EDITAR: podés poner "/cases/cafe-stock-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/cafe-stock-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+          ],
         },
         {
           id: "beauty",
           category: "Belleza y Estética",
+          domainLabel: "belleza.app",
           title: "Agenda, clientes y comisiones",
           summary:
             "Turnos por profesional con recordatorios automáticos y liquidación del equipo.",
@@ -114,10 +149,40 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             { value: "5 hs/sem", label: "Ahorradas" },
             { value: "+28%", label: "Ocupación" },
           ],
+          tabs: [
+            {
+              id: "calendar",
+              label: "Turnos",
+              icon: "calendar",
+              // EDITAR: podés poner "/cases/beauty-calendar-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/beauty-calendar-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "clients",
+              label: "Clientes",
+              icon: "clients",
+              // EDITAR: podés poner "/cases/beauty-clients-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/beauty-clients-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "payouts",
+              label: "Comisiones",
+              icon: "payouts",
+              // EDITAR: podés poner "/cases/beauty-payouts-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/beauty-payouts-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+          ],
         },
         {
           id: "investments",
           category: "Inversiones",
+          domainLabel: "inversiones.app",
           title: "Cartera y rendimientos claros",
           summary:
             "Activos, aportes, retiros y evolución mensual reunidos en un solo panel.",
@@ -125,6 +190,35 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             { value: "100%", label: "En un lugar" },
             { value: "1 clic", label: "Rendimiento" },
             { value: "-80%", label: "Planillas" },
+          ],
+          tabs: [
+            {
+              id: "portfolio",
+              label: "Cartera",
+              icon: "portfolio",
+              // EDITAR: podés poner "/cases/investments-portfolio-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/investments-portfolio-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "assets",
+              label: "Activos",
+              icon: "assets",
+              // EDITAR: podés poner "/cases/investments-assets-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/investments-assets-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "activity",
+              label: "Movimientos",
+              icon: "activity",
+              // EDITAR: podés poner "/cases/investments-activity-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/investments-activity-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
           ],
         },
       ],
@@ -285,10 +379,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       sectionLabel: "Success cases",
       title: "Three real systems, concrete results.",
       subtitle: "From manual spreadsheets to daily clarity in one place.",
+      mobileModeLabel: "Mobile",
+      desktopModeLabel: "Desktop",
+      viewToggleAria: "Switch between mobile and desktop view",
+      appSelectorAria: "Select system",
       items: [
         {
           id: "cafe",
           category: "Coffee Shop",
+          domainLabel: "cafeteria.app",
           title: "Orders, register & stock control",
           summary:
             "Fast order entry with quick cash closing and automatic low-stock alerts.",
@@ -297,10 +396,40 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             { value: "2×", label: "Rush hour" },
             { value: "0", label: "Stockouts" },
           ],
+          tabs: [
+            {
+              id: "orders",
+              label: "Orders",
+              icon: "orders",
+              // EDITAR: podés poner "/cases/cafe-orders-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/cafe-orders-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "cash",
+              label: "Cash",
+              icon: "cash",
+              // EDITAR: podés poner "/cases/cafe-cash-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/cafe-cash-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "stock",
+              label: "Stock",
+              icon: "stock",
+              // EDITAR: podés poner "/cases/cafe-stock-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/cafe-stock-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+          ],
         },
         {
           id: "beauty",
           category: "Beauty & Wellness",
+          domainLabel: "belleza.app",
           title: "Bookings, clients & commissions",
           summary:
             "Visual staff calendar with automatic reminders and instant team payouts.",
@@ -309,10 +438,40 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             { value: "5 hrs/wk", label: "Saved" },
             { value: "+28%", label: "Schedule fill" },
           ],
+          tabs: [
+            {
+              id: "calendar",
+              label: "Bookings",
+              icon: "calendar",
+              // EDITAR: podés poner "/cases/beauty-calendar-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/beauty-calendar-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "clients",
+              label: "Clients",
+              icon: "clients",
+              // EDITAR: podés poner "/cases/beauty-clients-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/beauty-clients-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "payouts",
+              label: "Payouts",
+              icon: "payouts",
+              // EDITAR: podés poner "/cases/beauty-payouts-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/beauty-payouts-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+          ],
         },
         {
           id: "investments",
           category: "Investments",
+          domainLabel: "inversiones.app",
           title: "Clear portfolio & performance",
           summary:
             "Holdings, deposits, withdrawals, and monthly returns unified in one dashboard.",
@@ -320,6 +479,35 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             { value: "100%", label: "In one view" },
             { value: "1 click", label: "Real returns" },
             { value: "-80%", label: "Spreadsheets" },
+          ],
+          tabs: [
+            {
+              id: "portfolio",
+              label: "Portfolio",
+              icon: "portfolio",
+              // EDITAR: podés poner "/cases/investments-portfolio-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/investments-portfolio-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "assets",
+              label: "Assets",
+              icon: "assets",
+              // EDITAR: podés poner "/cases/investments-assets-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/investments-assets-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
+            {
+              id: "activity",
+              label: "Activity",
+              icon: "activity",
+              // EDITAR: podés poner "/cases/investments-activity-mobile.png" cuando tengas tus capturas reales
+              mobileImage: "",
+              // EDITAR: podés poner "/cases/investments-activity-desktop.png" cuando tengas tus capturas reales
+              desktopImage: "",
+            },
           ],
         },
       ],
