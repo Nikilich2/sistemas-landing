@@ -1,10 +1,18 @@
 "use client";
 
-import { ArrowRight, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  MessageCircle,
+  SlidersHorizontal,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackConversion } from "@/lib/tracking";
 import { Reveal } from "./Reveal";
 import styles from "./Hero.module.css";
+
+const HIGHLIGHT_ICONS = [Zap, TrendingUp, SlidersHorizontal] as const;
 
 export function Hero() {
   const { locale, t, profile } = useLanguage();
@@ -15,7 +23,7 @@ export function Hero() {
 
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
-      <div className="container">
+      <div className={`container ${styles.heroContainer}`}>
         <Reveal>
           <div className={styles.top}>
             <p className={styles.eyebrow}>{t.hero.eyebrow}</p>
@@ -50,14 +58,20 @@ export function Hero() {
         </Reveal>
 
         <div className={styles.highlights}>
-          {t.hero.highlights.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 90} className={styles.revealFull}>
-              <div className={styles.highlightCard}>
-                <h2 className={styles.highlightTitle}>{item.title}</h2>
-                <p className={styles.highlightDesc}>{item.description}</p>
-              </div>
-            </Reveal>
-          ))}
+          {t.hero.highlights.map((item, idx) => {
+            const Icon = HIGHLIGHT_ICONS[idx] ?? Zap;
+            return (
+              <Reveal key={item.title} delay={idx * 90} className={styles.revealFull}>
+                <div className={styles.highlightCard}>
+                  <div className={styles.highlightIcon} aria-hidden="true">
+                    <Icon size={17} strokeWidth={1.8} />
+                  </div>
+                  <h2 className={styles.highlightTitle}>{item.title}</h2>
+                  <p className={styles.highlightDesc}>{item.description}</p>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

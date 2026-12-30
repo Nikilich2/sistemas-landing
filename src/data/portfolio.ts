@@ -66,10 +66,9 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
     },
     hero: {
       eyebrow: "Sistemas a medida · Claros, rápidos y sin complicaciones",
-      headline:
-        "Dejá atrás los cuadernos y planillas sueltas: ordená tu negocio con un sistema hecho a tu medida.",
+      headline: "Ordená tu negocio con un sistema hecho a tu medida.",
       subheadline:
-        "Diseño y construyo herramientas web fáciles de usar para controlar ventas, turnos, insumos o finanzas desde la computadora o el celular, sin funciones de más que nadie usa.",
+        "Dejá atrás los cuadernos y planillas sueltas: diseño herramientas web claras para controlar ventas, turnos, insumos o finanzas desde la computadora o el celular.",
       primaryCta: "Escribirme por WhatsApp",
       secondaryCta: "Ver casos reales",
       contactNote: "Respuesta directa · Sin compromiso",
@@ -291,10 +290,9 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
     },
     hero: {
       eyebrow: "Custom systems · Clear, fast, and hassle-free",
-      headline:
-        "Leave scattered spreadsheets behind: run your business with a system built around you.",
+      headline: "Run your business with a system built around you.",
       subheadline:
-        "I design and build easy-to-use web tools to manage orders, appointments, inventory, or finances from desktop or mobile—without bloated features nobody uses.",
+        "Leave scattered spreadsheets behind: I build clear web tools to manage orders, appointments, stock, or finances from desktop or mobile.",
       primaryCta: "Message me on WhatsApp",
       secondaryCta: "See real cases",
       contactNote: "Direct reply · No commitment",
