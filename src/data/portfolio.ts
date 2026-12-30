@@ -65,28 +65,24 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       skipToContent: "Saltar al contenido principal",
     },
     hero: {
-      eyebrow: "Sistemas a medida · Claros, rápidos y sin complicaciones",
-      headline: "Ordená tu negocio con un sistema hecho a tu medida.",
-      subheadline:
-        "Dejá atrás los cuadernos y planillas sueltas: diseño herramientas web claras para controlar ventas, turnos, insumos o finanzas desde la computadora o el celular.",
+      eyebrow: "Sistemas a medida",
+      headline: "Tu negocio ordenado, con un sistema a medida.",
+      subheadline: "Ventas, turnos, stock y finanzas en un solo lugar.",
       primaryCta: "Escribirme por WhatsApp",
-      secondaryCta: "Ver casos reales",
-      contactNote: "Respuesta directa · Sin compromiso",
+      secondaryCta: "Ver casos",
+      contactNote: "",
       highlights: [
         {
-          title: "Simple de usar desde el día 1",
-          description:
-            "Pantallas claras que tu equipo entiende en minutos, sin capacitaciones eternas.",
+          title: "Simple desde el día 1",
+          description: "Fácil de usar para todo tu equipo.",
         },
         {
-          title: "Tus números siempre al día",
-          description:
-            "Caja, stock, turnos o rendimientos actualizados en el momento desde cualquier lugar.",
+          title: "En tiempo real",
+          description: "Tus números desde celular o PC.",
         },
         {
-          title: "Hecho para tu forma de trabajar",
-          description:
-            "En vez de adaptarte a un programa rígido, el sistema se adapta a tu negocio.",
+          title: "Hecho a tu medida",
+          description: "Solo lo que tu negocio necesita.",
         },
       ],
     },
@@ -289,28 +285,24 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       skipToContent: "Skip to main content",
     },
     hero: {
-      eyebrow: "Custom systems · Clear, fast, and hassle-free",
-      headline: "Run your business with a system built around you.",
-      subheadline:
-        "Leave scattered spreadsheets behind: I build clear web tools to manage orders, appointments, stock, or finances from desktop or mobile.",
-      primaryCta: "Message me on WhatsApp",
-      secondaryCta: "See real cases",
-      contactNote: "Direct reply · No commitment",
+      eyebrow: "Custom systems",
+      headline: "Your business organized, with a custom system.",
+      subheadline: "Sales, bookings, stock, and finances in one place.",
+      primaryCta: "Message on WhatsApp",
+      secondaryCta: "See cases",
+      contactNote: "",
       highlights: [
         {
-          title: "Easy from day one",
-          description:
-            "Clean screens your team learns in minutes, with zero steep learning curve.",
+          title: "Simple from day one",
+          description: "Easy for your whole team.",
         },
         {
-          title: "Numbers always up to date",
-          description:
-            "Sales, bookings, stock, or portfolio results live from anywhere.",
+          title: "Live in real time",
+          description: "Your numbers on phone or desktop.",
         },
         {
-          title: "Built around your workflow",
-          description:
-            "Instead of forcing your team into rigid software, the system fits how you work.",
+          title: "Built around you",
+          description: "Only what your business needs.",
         },
       ],
     },

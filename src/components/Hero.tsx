@@ -53,7 +53,9 @@ export function Hero() {
               </a>
             </div>
 
-            <p className={styles.calendarNote}>{t.hero.contactNote}</p>
+            {t.hero.contactNote.trim() && (
+              <p className={styles.calendarNote}>{t.hero.contactNote}</p>
+            )}
           </div>
         </Reveal>
 
@@ -66,8 +68,10 @@ export function Hero() {
                   <div className={styles.highlightIcon} aria-hidden="true">
                     <Icon size={17} strokeWidth={1.8} />
                   </div>
-                  <h2 className={styles.highlightTitle}>{item.title}</h2>
-                  <p className={styles.highlightDesc}>{item.description}</p>
+                  <div className={styles.highlightBody}>
+                    <h2 className={styles.highlightTitle}>{item.title}</h2>
+                    <p className={styles.highlightDesc}>{item.description}</p>
+                  </div>
                 </div>
               </Reveal>
             );
