@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// ============================================================================
+// Cloud Firestore Security Rules — Portfolio de Sistemas de Gestión
+// ============================================================================
+// Todas las escrituras en la colección `leads` se ejecutan exclusivamente desde
+// el backend Next.js (`src/app/api/contact/route.ts`) mediante Firebase Admin
+// SDK y una Service Account con privilegios de servidor.
+//
+// El Admin SDK omite las Security Rules del cliente, por lo que denegar todo
+// acceso público directo (`allow read, write: if false`) impide lecturas o
+// escrituras no autorizadas desde el navegador o clientes externos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

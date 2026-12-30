@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Design System Tokens — Editorial Technical Palette
+   Light Mode (default / alabaster paper) & Dark Mode (deep carbon graphite)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #F6F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #EFEFE9;
+  --bg-surface-hover: #E7E7DF;
+  --bg-header: rgba(246, 246, 242, 0.86);
+
+  /* Hairline Borders */
+  --border-subtle: rgba(20, 23, 26, 0.09);
+  --border-strong: rgba(20, 23, 26, 0.18);
+
+  /* Typography Ink */
+  --text-primary: #14171A;
+  --text-secondary: #4B5560;
+  --text-muted: #56606C;
+  --text-on-accent: #FFFFFF;
+
+  /* Brand Accent — Deep Technical Emerald */
+  --accent: #0D6E56;
+  --accent-hover: #095744;
+  --accent-soft: rgba(13, 110, 86, 0.08);
+  --accent-border: rgba(13, 110, 86, 0.24);
+
+  /* Semantic Status */
+  --status-success: #0F7655;
+  --status-success-soft: rgba(15, 118, 85, 0.10);
+  --status-warning: #9A5B09;
+  --status-warning-soft: rgba(154, 91, 9, 0.10);
+  --status-danger: #B4232C;
+  --status-danger-soft: rgba(180, 35, 44, 0.10);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 23, 26, 0.04), 0 1px 1px rgba(20, 23, 26, 0.02);
+  --shadow-md: 0 4px 14px rgba(20, 23, 26, 0.06), 0 1px 3px rgba(20, 23, 26, 0.04);
+  --shadow-lg: 0 18px 42px rgba(20, 23, 26, 0.09), 0 4px 12px rgba(20, 23, 26, 0.04);
+
+  /* Grain Opacity */
+  --grain-opacity: 0.022;
+
+  /* Geometry & Layout */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --container-max: 1180px;
+  --header-height: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #0C0F12;
+  --bg-surface: #13181E;
+  --bg-surface-subtle: #1A2129;
+  --bg-surface-hover: #222B35;
+  --bg-header: rgba(12, 15, 18, 0.84);
+
+  /* Hairline Borders */
+  --border-subtle: rgba(237, 241, 245, 0.09);
+  --border-strong: rgba(237, 241, 245, 0.18);
+
+  /* Typography Ink */
+  --text-primary: #EDF1F5;
+  --text-secondary: #A2AEBB;
+  --text-muted: #8997A8;
+  --text-on-accent: #071914;
+
+  /* Brand Accent — Luminous Sober Emerald */
+  --accent: #2DC096;
+  --accent-hover: #3CD1A7;
+  --accent-soft: rgba(45, 192, 150, 0.12);
+  --accent-border: rgba(45, 192, 150, 0.28);
+
+  /* Semantic Status */
+  --status-success: #34C79B;
+  --status-success-soft: rgba(52, 199, 155, 0.14);
+  --status-warning: #E5A93C;
+  --status-warning-soft: rgba(229, 169, 60, 0.14);
+  --status-danger: #EC6B6B;
+  --status-danger-soft: rgba(236, 107, 107, 0.14);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* Grain Opacity */
+  --grain-opacity: 0.032;
+}
