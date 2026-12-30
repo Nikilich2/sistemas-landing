@@ -1,5 +1,6 @@
 .section {
   border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
 }
 
 .sectionHeader {
@@ -20,95 +21,104 @@
 .sectionTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
-  font-weight: 600;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
 .sectionSubtitle {
-  margin: 0.85rem 0 0;
+  margin: 0.8rem 0 0;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--text-secondary);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border-subtle);
-  border-left: 1px solid var(--border-subtle);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
 }
 
-.cell {
+.card {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 1.65rem;
   background-color: var(--bg-surface);
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
-.cellHeader {
+.cardHeader {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.9rem;
+  margin-bottom: 1.15rem;
 }
 
-.index {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
+.iconBox {
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
 }
 
-.cellTitle {
+.name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.24rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.018em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
-.cellDescription {
-  margin: 0.85rem 0 1.35rem;
-  font-size: 0.93rem;
+.role {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.benefit {
+  margin: 0;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: var(--text-secondary);
 }
 
-.highlights {
+.detailsList {
   list-style: none;
-  margin: auto 0 0;
-  padding: 1.1rem 0 0;
+  margin: 1.25rem 0 0;
+  padding: 1.15rem 0 0;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
 }
 
-.highlightItem {
+.detailItem {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
-  font-size: 0.87rem;
+  gap: 0.55rem;
+  font-size: 0.88rem;
   line-height: 1.48;
   color: var(--text-secondary);
 }
 
-.marker {
-  width: 0.4rem;
-  height: 1px;
-  margin-top: 0.65rem;
-  background-color: var(--accent);
+.checkIcon {
   flex-shrink: 0;
+  margin-top: 0.18rem;
+  color: var(--accent);
 }
 
-@media (max-width: 780px) {
+@media (max-width: 960px) {
   .grid {
     grid-template-columns: 1fr;
   }

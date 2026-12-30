@@ -1,14 +1,14 @@
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { randomUUID } from "crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import type { ContactApiResponse, Locale } from "@/types/portfolio";
 import { formatZodFieldErrors, leadSchema } from "@/lib/validation";
 import { getFirestoreDb, isFirebaseConfigured } from "@/lib/firebase-admin";
 import { sendLeadNotification } from "@/lib/notifications";
 
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
-const MAX_BODY_BYTES = 16 * 1024; // 16 KB
+const MAX_BODY_BYTES = 16 * 1024;
 const MAX_RATE_LIMIT_ENTRIES = 1000;
 
 interface RateLimitEntry {
@@ -21,33 +21,29 @@ const rateLimitStore = new Map<string, RateLimitEntry>();
 const API_MESSAGES: Record<
   Locale,
   {
-    rateLimit: string;
     invalidContentType: string;
     payloadTooLarge: string;
     invalidJson: string;
     validationFailed: string;
+    rateLimited: string;
     serverError: string;
   }
 > = {
   es: {
-    rateLimit:
-      "Alcanzaste el límite de envíos temporales. Intentá nuevamente en unos minutos.",
-    invalidContentType: "El contenido debe enviarse en formato JSON.",
-    payloadTooLarge: "El mensaje enviado excede el tamaño máximo permitido.",
-    invalidJson: "No pudimos procesar los datos enviados. Revisá el formulario.",
-    validationFailed: "Revisá los campos marcados antes de enviar.",
-    serverError:
-      "No pudimos registrar tu consulta en este momento. Probá nuevamente o escribime por correo directo.",
+    invalidContentType: "El formato de la solicitud debe ser JSON.",
+    payloadTooLarge: "El mensaje supera el tamaño máximo permitido.",
+    invalidJson: "No pudimos leer los datos enviados.",
+    validationFailed: "Revisá los campos marcados antes de volver a enviar.",
+    rateLimited: "Recibimos varios envíos seguidos. Esperá unos minutos antes de reintentar.",
+    serverError: "No pudimos registrar la consulta en este momento. Intentá nuevamente.",
   },
   en: {
-    rateLimit:
-      "You have reached the temporary submission limit. Please try again in a few minutes.",
-    invalidContentType: "Request payload must be JSON.",
-    payloadTooLarge: "The submitted payload exceeds the maximum allowed size.",
-    invalidJson: "Could not parse the submitted form data.",
-    validationFailed: "Please review the highlighted fields before submitting.",
-    serverError:
-      "We could not save your inquiry right now. Please try again or reach out via direct email.",
+    invalidContentType: "Request content type must be JSON.",
+    payloadTooLarge: "Request exceeds the maximum allowed size.",
+    invalidJson: "We could not parse the submitted data.",
+    validationFailed: "Please review the highlighted fields before trying again.",
+    rateLimited: "Too many recent requests. Please wait a few minutes before retrying.",
+    serverError: "We could not save your inquiry right now. Please try again.",
   },
 };
 
@@ -57,10 +53,7 @@ function detectLocaleFromHeader(request: NextRequest): Locale {
 }
 
 function resolveLocale(rawLocale: unknown, fallback: Locale): Locale {
-  if (rawLocale === "es" || rawLocale === "en") {
-    return rawLocale;
-  }
-  return fallback;
+  return rawLocale === "es" || rawLocale === "en" ? rawLocale : fallback;
 }
 
 function getClientIp(request: NextRequest): string {
@@ -69,51 +62,29 @@ function getClientIp(request: NextRequest): string {
     const first = vercelForwarded.split(",")[0]?.trim();
     if (first) return first.slice(0, 64);
   }
-
   const realIp = request.headers.get("x-real-ip")?.trim();
-  if (realIp) {
-    return realIp.slice(0, 64);
-  }
+  if (realIp) return realIp.slice(0, 64);
 
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
-    const parts = forwarded
-      .split(",")
-      .map((part) => part.trim())
-      .filter(Boolean);
+    const parts = forwarded.split(",").map((p) => p.trim()).filter(Boolean);
     const candidate = parts[parts.length - 1];
     if (candidate) return candidate.slice(0, 64);
   }
-
   return "unknown";
 }
 
-function pruneExpiredRateLimits(now: number): void {
-  if (rateLimitStore.size < MAX_RATE_LIMIT_ENTRIES) {
-    return;
-  }
-
-  for (const [key, entry] of rateLimitStore.entries()) {
-    if (entry.resetAt <= now) {
-      rateLimitStore.delete(key);
+function checkRateLimit(ip: string): { allowed: boolean; remaining: number; retryAfterSeconds: number } {
+  const now = Date.now();
+  if (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+    for (const [k, v] of rateLimitStore.entries()) {
+      if (v.resetAt <= now) rateLimitStore.delete(k);
     }
   }
-}
-
-function checkRateLimit(ip: string): {
-  allowed: boolean;
-  remaining: number;
-  retryAfterSeconds: number;
-} {
-  const now = Date.now();
-  pruneExpiredRateLimits(now);
 
   const existing = rateLimitStore.get(ip);
   if (!existing || existing.resetAt <= now) {
-    rateLimitStore.set(ip, {
-      count: 1,
-      resetAt: now + RATE_LIMIT_WINDOW_MS,
-    });
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
     return {
       allowed: true,
       remaining: RATE_LIMIT_MAX_REQUESTS - 1,
@@ -141,238 +112,153 @@ function jsonResponse(
   body: ContactApiResponse,
   status: number,
   extraHeaders?: Record<string, string>
-): NextResponse<ContactApiResponse> {
+) {
   return NextResponse.json(body, {
     status,
-    headers: {
-      "Cache-Control": "no-store",
-      ...extraHeaders,
-    },
+    headers: { "Cache-Control": "no-store", ...extraHeaders },
   });
 }
 
-export async function POST(
-  request: NextRequest
-): Promise<NextResponse<ContactApiResponse>> {
+export async function POST(request: NextRequest) {
   const headerLocale = detectLocaleFromHeader(request);
   const clientIp = getClientIp(request);
 
-  // 1. In-memory rate limit per IP
-  const limit = checkRateLimit(clientIp);
-  if (!limit.allowed) {
+  const rateLimit = checkRateLimit(clientIp);
+  if (!rateLimit.allowed) {
     return jsonResponse(
-      {
-        ok: false,
-        error: API_MESSAGES[headerLocale].rateLimit,
-      },
+      { ok: false, error: API_MESSAGES[headerLocale].rateLimited },
       429,
       {
-        "Retry-After": String(limit.retryAfterSeconds),
+        "Retry-After": String(rateLimit.retryAfterSeconds),
         "X-RateLimit-Limit": String(RATE_LIMIT_MAX_REQUESTS),
         "X-RateLimit-Remaining": "0",
       }
     );
   }
 
-  // 2. Content-Type check
   const contentType = request.headers.get("content-type")?.toLowerCase() ?? "";
   if (!contentType.includes("application/json")) {
     return jsonResponse(
-      {
-        ok: false,
-        error: API_MESSAGES[headerLocale].invalidContentType,
-      },
+      { ok: false, error: API_MESSAGES[headerLocale].invalidContentType },
       400
     );
   }
 
-  // 3. Content-Length guard & safe JSON parsing
-  const contentLengthHeader = request.headers.get("content-length");
-  if (contentLengthHeader) {
-    const declaredLength = Number(contentLengthHeader);
-    if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
-      return jsonResponse(
-        {
-          ok: false,
-          error: API_MESSAGES[headerLocale].payloadTooLarge,
-        },
-        413
-      );
-    }
-  }
-
-  let rawBody: unknown;
+  let rawBody: string;
   try {
-    const rawText = await request.text();
-    if (Buffer.byteLength(rawText, "utf8") > MAX_BODY_BYTES) {
-      return jsonResponse(
-        {
-          ok: false,
-          error: API_MESSAGES[headerLocale].payloadTooLarge,
-        },
-        413
-      );
-    }
-
-    rawBody = JSON.parse(rawText);
+    rawBody = await request.text();
   } catch {
-    return jsonResponse(
-      {
-        ok: false,
-        error: API_MESSAGES[headerLocale].invalidJson,
-      },
-      400
-    );
+    return jsonResponse({ ok: false, error: API_MESSAGES[headerLocale].invalidJson }, 400);
   }
 
-  if (!rawBody || typeof rawBody !== "object" || Array.isArray(rawBody)) {
-    return jsonResponse(
-      {
-        ok: false,
-        error: API_MESSAGES[headerLocale].invalidJson,
-      },
-      400
-    );
+  if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+    return jsonResponse({ ok: false, error: API_MESSAGES[headerLocale].payloadTooLarge }, 413);
   }
 
-  const record = rawBody as Record<string, unknown>;
-  const locale = resolveLocale(record.locale, headerLocale);
+  let parsedJson: unknown;
+  try {
+    parsedJson = JSON.parse(rawBody);
+  } catch {
+    return jsonResponse({ ok: false, error: API_MESSAGES[headerLocale].invalidJson }, 400);
+  }
 
-  // 4. Silent honeypot trap for automated bots
-  if (typeof record.website === "string" && record.website.trim().length > 0) {
+  if (!parsedJson || typeof parsedJson !== "object" || Array.isArray(parsedJson)) {
+    return jsonResponse({ ok: false, error: API_MESSAGES[headerLocale].invalidJson }, 400);
+  }
+
+  const rawRecord = parsedJson as Record<string, unknown>;
+  const locale = resolveLocale(rawRecord.locale, headerLocale);
+
+  // Silent honeypot
+  if (typeof rawRecord.website === "string" && rawRecord.website.trim().length > 0) {
     return jsonResponse(
-      {
-        ok: true,
-        id: "accepted",
-        storage: "preview",
-        notified: false,
-      },
+      { ok: true, id: "accepted", storage: "preview", notified: false },
       200
     );
   }
 
-  // 5. Strict Zod validation & sanitization
-  const parsed = leadSchema.safeParse(record);
-  if (!parsed.success) {
+  const validation = leadSchema.safeParse({ ...rawRecord, locale });
+  if (!validation.success) {
     return jsonResponse(
       {
         ok: false,
         error: API_MESSAGES[locale].validationFailed,
-        fieldErrors: formatZodFieldErrors(parsed.error, locale),
+        fieldErrors: formatZodFieldErrors(validation.error, locale),
       },
       400
     );
   }
 
-  const lead = parsed.data;
-  const userAgent = (request.headers.get("user-agent") ?? "unknown").slice(
-    0,
-    240
-  );
+  const lead = validation.data;
   const createdAtIso = new Date().toISOString();
+  const userAgent = (request.headers.get("user-agent") ?? "").slice(0, 200);
 
-  // 6. Persist to Firestore when configured, or fall back transparently to preview mode
+  let storage: "firestore" | "preview" = "preview";
+  let leadId = `preview-${randomUUID().slice(0, 8)}`;
+
   if (isFirebaseConfigured()) {
     const db = getFirestoreDb();
     if (!db) {
-      console.error("[api/contact] Firebase configured but Firestore unavailable");
-      return jsonResponse(
-        {
-          ok: false,
-          error: API_MESSAGES[locale].serverError,
-        },
-        500
-      );
+      return jsonResponse({ ok: false, error: API_MESSAGES[locale].serverError }, 500);
     }
 
     try {
       const docRef = await db.collection("leads").add({
         name: lead.name,
         email: lead.email,
-        company: lead.company || null,
         systemType: lead.systemType,
-        budget: lead.budget || null,
         message: lead.message,
         locale: lead.locale,
         status: "new",
         source: "portfolio-landing",
-        userAgent,
+        metadata: { userAgent: userAgent || null },
         createdAt: FieldValue.serverTimestamp(),
       });
 
-      const notified = await sendLeadNotification({
-        id: docRef.id,
-        name: lead.name,
-        email: lead.email,
-        company: lead.company || undefined,
+      // Also record conversion event for unified reporting
+      await db.collection("conversions").add({
+        event: "lead_submitted",
+        source: "contact",
         systemType: lead.systemType,
-        budget: lead.budget || undefined,
-        message: lead.message,
         locale: lead.locale,
-        storage: "firestore",
-        createdAt: createdAtIso,
+        leadId: docRef.id,
+        createdAt: FieldValue.serverTimestamp(),
       });
 
-      return jsonResponse(
-        {
-          ok: true,
-          id: docRef.id,
-          storage: "firestore",
-          notified,
-        },
-        200,
-        {
-          "X-RateLimit-Limit": String(RATE_LIMIT_MAX_REQUESTS),
-          "X-RateLimit-Remaining": String(limit.remaining),
-        }
-      );
+      leadId = docRef.id;
+      storage = "firestore";
     } catch (error) {
       console.error(
         "[api/contact] Firestore write failed:",
-        error instanceof Error ? error.message : "Unknown write error"
+        error instanceof Error ? error.message : "unknown"
       );
-      return jsonResponse(
-        {
-          ok: false,
-          error: API_MESSAGES[locale].serverError,
-        },
-        500
-      );
+      return jsonResponse({ ok: false, error: API_MESSAGES[locale].serverError }, 500);
     }
+  } else {
+    console.info("[api/contact] Preview lead validated", {
+      id: leadId,
+      systemType: lead.systemType,
+      locale: lead.locale,
+    });
   }
 
-  // Transparent local / preview mode when Firebase credentials are not configured yet
-  const previewId = `preview-${randomUUID().slice(0, 8)}`;
-  console.info("[api/contact] Preview lead validated (Firebase not configured)", {
-    id: previewId,
-    systemType: lead.systemType,
-    locale: lead.locale,
-  });
-
   const notified = await sendLeadNotification({
-    id: previewId,
+    id: leadId,
     name: lead.name,
     email: lead.email,
-    company: lead.company || undefined,
     systemType: lead.systemType,
-    budget: lead.budget || undefined,
     message: lead.message,
     locale: lead.locale,
-    storage: "preview",
-    createdAt: createdAtIso,
+    storage,
+    createdAtIso,
   });
 
   return jsonResponse(
-    {
-      ok: true,
-      id: previewId,
-      storage: "preview",
-      notified,
-    },
+    { ok: true, id: leadId, storage, notified },
     200,
     {
       "X-RateLimit-Limit": String(RATE_LIMIT_MAX_REQUESTS),
-      "X-RateLimit-Remaining": String(limit.remaining),
+      "X-RateLimit-Remaining": String(rateLimit.remaining),
     }
   );
 }

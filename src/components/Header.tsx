@@ -1,104 +1,79 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import styles from "./Header.module.css";
 
-interface NavItem {
-  id: string;
-  href: string;
-  label: string;
-  index: string;
-}
+const SECTION_IDS = ["cases", "stack", "contact"] as const;
 
 export function Header() {
   const { locale, toggleLocale, t, profile } = useLanguage();
   const { theme, toggleTheme, mounted } = useTheme();
-
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const navItems: NavItem[] = [
-    { id: "demo", href: "#demo", label: t.nav.demo, index: "01" },
-    { id: "cases", href: "#cases", label: t.nav.cases, index: "02" },
-    { id: "capabilities", href: "#capabilities", label: t.nav.capabilities, index: "03" },
-    { id: "process", href: "#process", label: t.nav.process, index: "04" },
-    { id: "contact", href: "#contact", label: t.nav.contact, index: "05" },
+  const navItems = [
+    { id: "cases", href: "#cases", label: t.nav.cases, index: "01" },
+    { id: "stack", href: "#stack", label: t.nav.stack, index: "02" },
+    { id: "contact", href: "#contact", label: t.nav.contact, index: "03" },
   ];
 
-  // Track subtle scroll elevation
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 12);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Track active section in viewport for subtle navigation indicator
   useEffect(() => {
-    const sectionIds = ["demo", "cases", "capabilities", "process", "contact"];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0 || typeof IntersectionObserver === "undefined") {
-      return;
-    }
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
+        if (visible[0]?.target.id) {
           setActiveSection(visible[0].target.id);
         }
       },
-      {
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: [0.1, 0.35, 0.6],
-      }
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  // Close mobile menu on Escape or viewport resize above mobile breakpoint
   useEffect(() => {
     if (!mobileMenuOpen) return;
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
-
     const handleResize = () => {
-      if (window.innerWidth > 900) {
-        setMobileMenuOpen(false);
-      }
+      if (window.innerWidth > 900) setMobileMenuOpen(false);
     };
-
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("resize", handleResize);
     return () => {
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleResize);
     };
   }, [mobileMenuOpen]);
 
-  const themeAriaLabel = !mounted
-    ? t.nav.switchThemeToLight
-    : theme === "dark"
+  const themeAriaLabel =
+    mounted && theme === "dark"
       ? t.nav.switchThemeToLight
       : t.nav.switchThemeToDark;
 

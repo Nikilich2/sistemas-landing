@@ -4,66 +4,63 @@ import type { Locale, PortfolioDictionary, ProfileConfig } from "@/types/portfol
  * ============================================================================
  * CONFIGURACIÓN PERSONAL EDITABLE
  * ============================================================================
- * Centralizá aquí tus datos reales de contacto y marca personal.
- * Todos los componentes (Header, Hero, Contacto, Footer y metadatos)
- * leen automáticamente de este objeto.
+ * Reemplazá estos datos placeholder por tu información real.
+ * Todos los textos, enlaces, botones de agenda y la tarjeta de LinkedIn
+ * leen automáticamente desde aquí.
  */
 export const PROFILE_CONFIG: ProfileConfig = {
-  // EDITAR: Tu nombre completo o el nombre de tu estudio de desarrollo
+  // EDITAR: Tu nombre o marca personal
   name: "Martín Valdés",
-  // EDITAR: Iniciales (2 letras) para el monograma del header
+  // EDITAR: Iniciales (2 letras) para el logo y el ícono del navegador
   monogram: "MV",
-  // EDITAR: Tu rol principal en Español e Inglés
+  // EDITAR: Descripción corta y fácil de entender de lo que hacés
   role: {
-    es: "Arquitecto de Sistemas de Gestión a Medida",
-    en: "Custom Business Systems Architect",
+    es: "Sistemas simples a medida para negocios",
+    en: "Simple custom systems for growing businesses",
   },
-  // EDITAR: Tu ubicación y zona horaria de referencia
+  // EDITAR: Tu ciudad y disponibilidad
   location: {
-    es: "Buenos Aires, Argentina · Remoto LATAM / US (UTC\u20113)",
-    en: "Buenos Aires, Argentina · Remote LATAM / US (UTC\u20113)",
+    es: "Buenos Aires, Argentina · Atención remota (UTC\u20113)",
+    en: "Buenos Aires, Argentina · Remote friendly (UTC\u20113)",
   },
-  // EDITAR: Tu disponibilidad comercial actual
   availability: {
-    es: "Agenda abierta para proyectos Q2 / Q3",
-    en: "Booking new builds for Q2 / Q3",
+    es: "Disponible para nuevos proyectos",
+    en: "Available for new projects",
   },
   links: {
     // EDITAR: URL real de tu perfil de LinkedIn
     linkedin: "https://www.linkedin.com/in/martin-valdes-sistemas",
     // EDITAR: URL real de tu perfil de GitHub
     github: "https://github.com/martin-valdes-dev",
-    // EDITAR: Tu correo profesional de contacto
+    // EDITAR: Tu correo de contacto
     email: "hola@martinvaldes.dev",
-    // EDITAR: Enlace a tu CV en PDF o perfil descargable (puede quedar en #contact)
-    cvUrl: "#contact",
+    // EDITAR: Link a tu agenda (Calendly, Cal.com o Google Calendar)
+    calendar: "https://cal.com/martin-valdes/charla-inicial",
   },
-  // EDITAR: Dominio final en producción (usado para OpenGraph y previews en LinkedIn)
+  // EDITAR: URL pública final en Vercel (usada para compartir en LinkedIn)
   siteUrl: "https://martinvaldes.dev",
 };
 
 /**
  * ============================================================================
- * CONTENIDO BILINGÜE (ESPAÑOL / INGLÉS)
+ * CONTENIDO BILINGÜE (ESPAÑOL / INGLÉS) — 4 SECCIONES CLARAS
  * ============================================================================
- * Todo el copy de la landing, casos de estudio, capacidades, proceso,
- * etiquetas de formulario y datasets del simulador interactivo.
+ * Redactado en lenguaje simple y directo para que cualquier dueño de negocio
+ * o contacto de LinkedIn entienda qué resolvés sin necesidad de conocimientos técnicos.
  */
 export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
   es: {
     meta: {
-      title: "Martín Valdés — Sistemas de Gestión a Medida (ERP, Stock, CRM y Facturación)",
+      title: "Martín Valdés — Sistemas a medida simples y claros para tu negocio",
       description:
-        "Diseño y desarrollo de software operativo a medida para pymes y empresas industriales: ERP modular, control de stock multi-depósito, facturación electrónica y CRM comercial.",
+        "Creo sistemas web fáciles de usar para ordenar ventas, turnos, stock y finanzas. Casos reales en cafeterías, centros de belleza e inversiones.",
     },
     nav: {
-      demo: "Simulador",
-      cases: "Casos",
-      capabilities: "Capacidades",
-      process: "Proceso",
+      cases: "Casos de éxito",
+      stack: "Tecnología",
       contact: "Contacto",
-      menuOpen: "Abrir menú de navegación",
-      menuClose: "Cerrar menú de navegación",
+      menuOpen: "Abrir menú",
+      menuClose: "Cerrar menú",
       switchThemeToLight: "Cambiar a modo claro",
       switchThemeToDark: "Cambiar a modo oscuro",
       switchLanguage: "Cambiar idioma a inglés",
@@ -72,563 +69,218 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       skipToContent: "Saltar al contenido principal",
     },
     hero: {
-      eyebrow: "Ingeniería de software operativo · ERP · Stock · CRM · Facturación",
-      headline: "Sistemas de gestión diseñados para la operación real de tu empresa.",
+      eyebrow: "Sistemas a medida · Claros, rápidos y sin complicaciones",
+      headline:
+        "Dejá atrás los cuadernos y planillas sueltas: ordená tu negocio con un sistema hecho a tu medida.",
       subheadline:
-        "Reemplazo planillas dispersas y software enlatado rígido por plataformas web a medida: inventario multi-depósito, facturación electrónica integrada y trazabilidad comercial con datos confiables en tiempo real.",
-      primaryCta: "Agendar diagnóstico técnico",
-      secondaryCta: "Probar simulador interactivo",
-      linkedinLabel: "Ver perfil en LinkedIn",
-      metrics: [
+        "Diseño y construyo herramientas web fáciles de usar para controlar ventas, turnos, insumos o finanzas desde la computadora o el celular, sin funciones de más que nadie usa.",
+      primaryCta: "Agendar una charla gratis",
+      secondaryCta: "Ver casos reales",
+      calendarNote: "Charla de 15 minutos · Sin compromiso",
+      highlights: [
         {
-          value: "18+",
-          label: "Sistemas en producción",
-          detail: "ERP modulares, control de inventario y facturación B2B operando a diario.",
+          title: "Simple de usar desde el día 1",
+          description:
+            "Pantallas claras que tu equipo entiende en minutos, sin capacitaciones eternas.",
         },
         {
-          value: "-68%",
-          label: "Tiempo de cierre operativo",
-          detail: "Reducción promedio en conciliación de stock, pedidos y comprobantes.",
+          title: "Tus números siempre al día",
+          description:
+            "Caja, stock, turnos o rendimientos actualizados en el momento desde cualquier lugar.",
         },
         {
-          value: "99.9%",
-          label: "Continuidad y trazabilidad",
-          detail: "Auditoría por usuario, permisos por rol y arquitectura lista para escalar.",
+          title: "Hecho para tu forma de trabajar",
+          description:
+            "En vez de adaptarte a un programa rígido, el sistema se adapta a tu negocio.",
         },
       ],
-    },
-    demo: {
-      sectionLabel: "01 / Demostración interactiva",
-      title: "Arquitectura operativa en acción",
-      subtitle:
-        "Explorá cómo estructuro interfaces limpias y rápidas para equipos que operan cientos de movimientos diarios. Cada pestaña ejecuta lógica real en vivo.",
-      tabs: {
-        stock: {
-          label: "Stock & Depósitos",
-          short: "Stock",
-        },
-        billing: {
-          label: "Facturación & Comprobantes",
-          short: "Facturación",
-        },
-        crm: {
-          label: "CRM & Pipeline Comercial",
-          short: "CRM",
-        },
-      },
-      stock: {
-        searchPlaceholder: "Buscar por SKU, artículo o depósito...",
-        filterAll: "Todos",
-        filterCritical: "Críticos",
-        filterOptimal: "Óptimos",
-        skuCol: "SKU",
-        itemCol: "Artículo",
-        warehouseCol: "Depósito",
-        levelCol: "Nivel / Mínimo",
-        statusCol: "Estado",
-        actionsCol: "Ajuste rápido",
-        statusCritical: "Bajo mínimo",
-        statusOptimal: "En rango",
-        valuationLabel: "Valuación en stock",
-        criticalCountLabel: "Alertas de reposición",
-        totalUnitsLabel: "Unidades totales",
-        resetLabel: "Restablecer",
-        emptyState: "No se encontraron artículos con los filtros aplicados.",
-        reorderBanner:
-          "Atención: existen artículos por debajo del punto de pedido. Sugerencia automática lista para orden de compra.",
-        items: [
-          {
-            sku: "VAL-4020",
-            name: "Válvula solenoide bronce 1\" 24V",
-            warehouse: "Depósito Central",
-            quantity: 14,
-            minStock: 20,
-            unitCost: 48.5,
-            unit: "u.",
-          },
-          {
-            sku: "ROD-6205",
-            name: "Rodamiento blindado SKF 6205-2RS",
-            warehouse: "Planta Norte",
-            quantity: 145,
-            minStock: 60,
-            unitCost: 12.4,
-            unit: "u.",
-          },
-          {
-            sku: "CAB-3X25",
-            name: "Cable subterráneo 3x2.5mm (rollo 100m)",
-            warehouse: "Logística Sur",
-            quantity: 6,
-            minStock: 10,
-            unitCost: 165.0,
-            unit: "rollos",
-          },
-          {
-            sku: "SEN-PT100",
-            name: "Sensor térmico industrial PT100",
-            warehouse: "Depósito Central",
-            quantity: 38,
-            minStock: 25,
-            unitCost: 74.0,
-            unit: "u.",
-          },
-          {
-            sku: "FIL-HID90",
-            name: "Filtro hidráulico alta presión 90µ",
-            warehouse: "Planta Norte",
-            quantity: 52,
-            minStock: 30,
-            unitCost: 39.0,
-            unit: "u.",
-          },
-          {
-            sku: "TAB-IP65",
-            name: "Gabinete estanco chapa IP65 600x400",
-            warehouse: "Logística Sur",
-            quantity: 22,
-            minStock: 15,
-            unitCost: 118.0,
-            unit: "u.",
-          },
-        ],
-      },
-      billing: {
-        clientLabel: "Cliente receptor",
-        invoiceTypeLabel: "Tipo de comprobante",
-        itemsTitle: "Ítems incluidos en el comprobante",
-        previewTitle: "Vista previa del comprobante",
-        receiptNumberLabel: "Comprobante N°",
-        dateLabel: "Fecha de emisión",
-        subtotalLabel: "Subtotal neto",
-        taxLabel: "IVA (21%)",
-        totalLabel: "Total a facturar",
-        issueButton: "Emitir comprobante",
-        issuedStatus: "Emitido · Autorizado",
-        draftStatus: "Borrador editable",
-        resetButton: "Reiniciar",
-        emptyState: "Seleccioná al menos un ítem para calcular y emitir el comprobante.",
-        clients: [
-          {
-            id: "cli-metalurgica",
-            name: "Metalúrgica del Litoral S.A.",
-            taxId: "30-71428910-4",
-            taxCondition: "IVA Responsable Inscripto",
-            defaultInvoiceType: "A",
-          },
-          {
-            id: "cli-agro",
-            name: "Agroinsumos Pampa S.R.L.",
-            taxId: "30-69845122-9",
-            taxCondition: "IVA Responsable Inscripto",
-            defaultInvoiceType: "A",
-          },
-          {
-            id: "cli-estudio",
-            name: "Estudio Técnico Pellegrini",
-            taxId: "20-32458190-7",
-            taxCondition: "Responsable Monotributo",
-            defaultInvoiceType: "B",
-          },
-        ],
-        lines: [
-          {
-            id: "line-erp",
-            code: "MOD-INV",
-            description: "Módulo de inventario multi-depósito + trazabilidad de lotes",
-            quantity: 1,
-            unitPrice: 1850,
-            selected: true,
-          },
-          {
-            id: "line-afip",
-            code: "INT-FIS",
-            description: "Integración de facturación electrónica y cuentas corrientes",
-            quantity: 1,
-            unitPrice: 1200,
-            selected: true,
-          },
-          {
-            id: "line-users",
-            code: "CAP-OPS",
-            description: "Jornada de migración de datos y capacitación operativa",
-            quantity: 2,
-            unitPrice: 320,
-            selected: true,
-          },
-          {
-            id: "line-bi",
-            code: "RPT-GER",
-            description: "Tablero gerencial de márgenes y rotación de mercadería",
-            quantity: 1,
-            unitPrice: 780,
-            selected: false,
-          },
-          {
-            id: "line-sla",
-            code: "SOP-MNS",
-            description: "Soporte evolutivo mensual y monitoreo preventivo",
-            quantity: 1,
-            unitPrice: 450,
-            selected: false,
-          },
-        ],
-      },
-      crm: {
-        totalPipelineLabel: "Pipeline activo",
-        weightedForecastLabel: "Forecast ponderado",
-        wonRevenueLabel: "Cerrado ganado",
-        advanceAction: "Avanzar etapa",
-        completedLabel: "Cerrado",
-        resetLabel: "Restablecer pipeline",
-        stages: {
-          discovery: { label: "Relevamiento", probability: 25 },
-          proposal: { label: "Propuesta técnica", probability: 55 },
-          negotiation: { label: "Negociación", probability: 80 },
-          closed: { label: "Ganado", probability: 100 },
-        },
-        deals: [
-          {
-            id: "deal-1",
-            company: "Distribuidora Norte S.A.",
-            systemScope: "ERP Stock + 4 depósitos",
-            amount: 14500,
-            stage: "negotiation",
-            owner: "M. Valdés",
-            updatedAgo: "Hace 2 h",
-          },
-          {
-            id: "deal-2",
-            company: "Laboratorios Cuyo",
-            systemScope: "Trazabilidad de lotes + Facturación",
-            amount: 18200,
-            stage: "proposal",
-            owner: "M. Valdés",
-            updatedAgo: "Hace 5 h",
-          },
-          {
-            id: "deal-3",
-            company: "Logística Austral SRL",
-            systemScope: "CRM Comercial + Cotizador B2B",
-            amount: 9600,
-            stage: "discovery",
-            owner: "L. Gómez",
-            updatedAgo: "Ayer",
-          },
-          {
-            id: "deal-4",
-            company: "Ferretería Industrial Sur",
-            systemScope: "Integración E-commerce + ERP",
-            amount: 11400,
-            stage: "proposal",
-            owner: "M. Valdés",
-            updatedAgo: "Hace 1 d",
-          },
-          {
-            id: "deal-5",
-            company: "Textil San Martín",
-            systemScope: "Módulo de producción y costos",
-            amount: 12800,
-            stage: "closed",
-            owner: "M. Valdés",
-            updatedAgo: "Hace 3 d",
-          },
-        ],
-      },
     },
     cases: {
-      sectionLabel: "02 / Casos de estudio",
-      title: "Sistemas construidos sobre problemas reales",
+      sectionLabel: "01 · Casos de éxito",
+      title: "Tres sistemas reales y el impacto concreto en cada negocio",
       subtitle:
-        "Proyectos donde la arquitectura de datos, las reglas fiscales y la velocidad operativa definieron el retorno de inversión.",
-      inspectButton: "Ver arquitectura",
-      challengeLabel: "Desafío operativo",
-      solutionLabel: "Solución implementada",
-      impactLabel: "Impacto medible",
-      modulesLabel: "Módulos entregados",
-      architectureLabel: "Decisiones de arquitectura",
-      stackLabel: "Stack técnico",
-      deliveryLabel: "Tiempo de entrega",
-      closeModalLabel: "Cerrar detalle del caso",
+        "Ejemplos claros de cómo pasar del trabajo manual y el desorden a tener todo bajo control.",
+      beforeLabel: "El problema",
+      afterLabel: "Lo que se logró",
+      includesLabel: "Qué incluye",
       items: [
         {
-          id: "erp-stock-industrial",
-          code: "SYS-01",
-          sector: "Manufactura & Distribución Industrial",
-          title: "ERP de Producción y Control de Stock Multi-Depósito",
-          summary:
-            "Plataforma unificada para 4 plantas y 3 depósitos regionales que reemplazó 14 planillas críticas de inventario, órdenes de fabricación y remitos.",
-          challenge:
-            "La empresa sufría quiebres de stock imprevistos, diferencias de inventario superiores al 11% entre sucursales y demoras de hasta 48 horas para conocer la disponibilidad real de insumos antes de comprometer entregas.",
+          id: "cafe",
+          category: "Cafetería",
+          title: "Pedidos rápidos, caja diaria y control de insumos",
+          problem:
+            "En hora pico se demoraban los pedidos, se perdían anotaciones y cerrar la caja al final del día llevaba más de una hora con diferencias.",
           solution:
-            "Diseñé un núcleo transaccional de inventario basado en libro mayor de movimientos (ledger inmutable) con reservas automáticas por orden de producción, alertas de punto de pedido y lectura por código de barras desde terminales móviles.",
-          impact: [
-            { metric: "99.4%", label: "Precisión de inventario" },
-            { metric: "-72%", label: "Tiempo de preparación de pedidos" },
-            { metric: "0", label: "Quiebres en insumos críticos" },
+            "Sistema ágil de toma de pedidos y caja conectado al descuento automático de café, leche e insumos con alertas cuando falta stock.",
+          metrics: [
+            { value: "-60%", label: "Tiempo al cerrar caja" },
+            { value: "2×", label: "Más rápido en hora pico" },
+            { value: "0", label: "Quiebres sorpresa de stock" },
           ],
-          modules: [
-            "Libro mayor de stock multi-depósito",
-            "Órdenes de producción y explosión de materiales (BOM)",
-            "Transferencias internas con remito digital",
-            "Alertas de reposición y sugerencias de compra",
+          includes: [
+            "Toma de pedidos y cobro en 3 clics",
+            "Aviso automático de insumos bajos",
+            "Resumen diario de ventas y ganancia",
           ],
-          stack: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "Node.js", "Redis"],
-          architectureNotes: [
-            "Saldo calculado a partir de movimientos auditables con bloqueo optimista para evitar sobregiros concurrentes.",
-            "Separación clara entre vistas operativas de alta densidad y reportes analíticos materializados.",
-            "Control de permisos granular por depósito, rol y monto de ajuste permitido.",
-          ],
-          year: "2025",
-          deliveryTime: "10 semanas",
         },
         {
-          id: "facturacion-cuentas-corrientes",
-          code: "SYS-02",
-          sector: "Comercio Mayorista B2B",
-          title: "Plataforma de Facturación Electrónica y Cuentas Corrientes",
-          summary:
-            "Sistema administrativo-contable con emisión masiva de comprobantes fiscales, notas de crédito, gestión de cobranzas y conciliación bancaria.",
-          challenge:
-            "El equipo administrativo emitía más de 900 facturas mensuales cargando manualmente datos desde el sistema de pedidos hacia el portal fiscal, generando errores de alícuotas y retrasos en el seguimiento de saldos vencidos.",
+          id: "beauty",
+          category: "Belleza y Estética",
+          title: "Agenda de turnos, clientes y comisiones del equipo",
+          problem:
+            "Turnos superpuestos por WhatsApp, clientes que olvidaban su cita y horas perdidas calculando a mano qué cobraba cada profesional.",
           solution:
-            "Construí un motor de facturación automatizado conectado por API al servicio fiscal con emisión por lotes, generación de PDF y envío automático por correo, integrado en tiempo real al módulo de cuentas corrientes y recibos.",
-          impact: [
-            { metric: "4 min", label: "Emisión de lote mensual (antes 2 días)" },
-            { metric: "-35%", label: "Mora promedio en cobranzas" },
-            { metric: "100%", label: "Conciliación fiscal automatizada" },
+            "Agenda visual por profesional, recordatorios automáticos antes del turno, ficha de cada cliente y cálculo automático de caja y comisiones.",
+          metrics: [
+            { value: "-45%", label: "Ausencias de clientes" },
+            { value: "5 hs", label: "Ahorradas por semana" },
+            { value: "+28%", label: "Turnos mejor aprovechados" },
           ],
-          modules: [
-            "Facturación electrónica A/B y notas de crédito/débito",
-            "Cuentas corrientes de clientes y proveedores",
-            "Imputación parcial de pagos y recibos digitales",
-            "Exportación contable compatible con estudios impositivos",
+          includes: [
+            "Agenda clara por día y profesional",
+            "Historial de servicios de cada cliente",
+            "Liquidación automática de comisiones",
           ],
-          stack: ["TypeScript", "React", "Node.js", "PostgreSQL", "Web Services AFIP/ARCA", "PDFKit"],
-          architectureNotes: [
-            "Cola de emisión idempotente con reintentos seguros ante caídas temporales del web service fiscal.",
-            "Almacenamiento inmutable de CAE, XML de respuesta y trazabilidad completa por comprobante.",
-            "Cálculo determinístico en centavos enteros para eliminar errores de redondeo flotante.",
-          ],
-          year: "2024",
-          deliveryTime: "8 semanas",
         },
         {
-          id: "crm-cotizaciones-b2b",
-          code: "SYS-03",
-          sector: "Equipamiento Técnico & Logística",
-          title: "CRM Comercial y Motor de Cotizaciones B2B",
-          summary:
-            "Herramienta comercial a medida para 22 ejecutivos de cuenta con listas de precios dinámicas, aprobaciones de descuentos y seguimiento de pipeline.",
-          challenge:
-            "Cada vendedor armaba presupuestos en hojas de cálculo distintas con precios desactualizados y sin visibilidad gerencial sobre márgenes ni tasa de cierre por línea de producto.",
+          id: "investments",
+          category: "Inversiones",
+          title: "Seguimiento claro de cartera, movimientos y rendimientos",
+          problem:
+            "Inversiones repartidas en distintas cuentas y planillas que había que actualizar a mano, sin ver rápido cuánto se ganaba o perdía realmente.",
           solution:
-            "Implementé un CRM enfocado en velocidad de cotización: reglas automáticas de listas de precios multi-moneda, flujo de aprobación de márgenes excepcionales y conversión directa de presupuesto aprobado a pedido en el ERP.",
-          impact: [
-            { metric: "3.4x", label: "Velocidad para emitir presupuestos" },
-            { metric: "+19%", label: "Tasa de conversión comercial" },
-            { metric: "+4.2 pp", label: "Mejora en margen bruto protegido" },
+            "Panel ordenado que reúne activos, aportes, retiros y evolución mensual en un solo lugar, con reportes listos para revisar en segundos.",
+          metrics: [
+            { value: "100%", label: "Visibilidad en un solo lugar" },
+            { value: "1 clic", label: "Para ver el rendimiento real" },
+            { value: "-80%", label: "Tiempo cargando planillas" },
           ],
-          modules: [
-            "Pipeline comercial con forecast ponderado",
-            "Motor de cotizaciones con versionado y PDF",
-            "Reglas de descuento y aprobación gerencial",
-            "Sincronización bidireccional con ERP de ventas",
-          ],
-          stack: ["TypeScript", "Next.js", "PostgreSQL", "CSS Modules", "REST / Webhooks"],
-          architectureNotes: [
-            "Versionado inmutable de cada presupuesto emitido para auditoría histórica de precios y condiciones.",
-            "Cálculo de tipo de cambio y listas escalonadas por volumen desacoplado en motor de reglas.",
-            "Notificaciones automáticas por correo ante vencimiento de presupuestos sin seguimiento.",
-          ],
-          year: "2024",
-          deliveryTime: "7 semanas",
-        },
-      ],
-    },
-    capabilities: {
-      sectionLabel: "03 / Capacidades técnicas",
-      title: "Ingeniería pensada para durar en producción",
-      subtitle:
-        "No desarrollo prototipos descartables: diseño bases de datos consistentes, reglas de negocio explícitas e interfaces claras para el trabajo diario.",
-      items: [
-        {
-          id: "cap-erp",
-          index: "01",
-          title: "Arquitectura ERP y Reglas de Negocio",
-          description:
-            "Modelado preciso de procesos internos: compras, ventas, producción, aprobaciones y permisos por rol sin fricción operativa.",
-          highlights: [
-            "Diseño modular que crece por etapas sin reescrituras",
-            "Auditoría completa de acciones, usuarios y cambios",
-            "Control de acceso granular (RBAC) por sucursal y área",
-          ],
-        },
-        {
-          id: "cap-stock",
-          index: "02",
-          title: "Control de Stock y Trazabilidad",
-          description:
-            "Inventarios multi-depósito exactos mediante libros mayores de movimientos, control de lotes, reservas y alertas tempranas.",
-          highlights: [
-            "Conciliación en tiempo real entre depósitos y ventas",
-            "Soporte para lectores de código de barras y QR",
-            "Valuación de inventario (FIFO / PPP) y puntos de pedido",
-          ],
-        },
-        {
-          id: "cap-billing",
-          index: "03",
-          title: "Facturación, Impuestos y Cuentas Corrientes",
-          description:
-            "Automatización de comprobantes electrónicos, cálculos fiscales determinísticos, recibos y reportes listos para administración.",
-          highlights: [
-            "Integración con APIs fiscales (AFIP / ARCA y pasarelas)",
-            "Cuentas corrientes, vencimientos y alertas de cobranza",
-            "Generación de PDFs y exportación contable estructurada",
-          ],
-        },
-        {
-          id: "cap-integrations",
-          index: "04",
-          title: "Integraciones y Migración Segura",
-          description:
-            "Conexión limpia con tus sistemas existentes (e-commerce, contabilidad, logística) y migración ordenada desde Excel o software legado.",
-          highlights: [
-            "Importación validada de catálogos, clientes y saldos",
-            "APIs documentadas, webhooks y colas tolerantes a fallos",
-            "Despliegue en la nube con respaldos automáticos diarios",
+          includes: [
+            "Resumen claro de cartera y evolución",
+            "Registro ordenado de aportes y retiros",
+            "Reportes simples listos para compartir",
           ],
         },
       ],
     },
-    process: {
-      sectionLabel: "04 / Metodología de trabajo",
-      title: "De la operación actual a un sistema en marcha",
+    stack: {
+      sectionLabel: "02 · Stack tecnológico",
+      title: "Tecnología probada, explicada en simple",
       subtitle:
-        "Un proceso transparente, con entregas verificables cada semana y sin sorpresas al momento de salir a producción.",
-      deliverablePrefix: "Entregable",
-      steps: [
+        "No necesitás saber programar para entender por qué elijo estas tres herramientas: garantizan velocidad, seguridad y cero dolores de cabeza.",
+      items: [
         {
-          number: "01",
-          title: "Diagnóstico y Mapeo Operativo",
-          duration: "1 semana",
-          description:
-            "Analizamos tus circuitos reales de stock, ventas, facturación y reportes para detectar cuellos de botella y definir alcance prioritario.",
-          deliverable: "Mapa de procesos, alcance por fases y presupuesto cerrado",
+          id: "react",
+          name: "React",
+          role: "Lo que ves y usás todos los días",
+          plainBenefit:
+            "Permite crear pantallas muy rápidas, ordenadas y cómodas tanto en computadora como en celular o tablet.",
+          details: [
+            "Respuestas instantáneas sin recargar la página",
+            "Diseño limpio pensado para trabajar rápido",
+            "Fácil de ampliar cuando sumás nuevas áreas",
+          ],
         },
         {
-          number: "02",
-          title: "Arquitectura y Prototipo Navegable",
-          duration: "1–2 semanas",
-          description:
-            "Diseñamos el modelo de datos, reglas fiscales y pantallas clave para validar la experiencia con los usuarios que operarán el sistema.",
-          deliverable: "Esquema técnico, base de datos y prototipo validado",
+          id: "firebase",
+          name: "Firebase",
+          role: "Donde se guardan tus datos de forma segura",
+          plainBenefit:
+            "Tu información queda respaldada en la nube de Google y se actualiza al instante en todos los dispositivos.",
+          details: [
+            "Cambios visibles en tiempo real para tu equipo",
+            "Accesos seguros con usuarios y permisos",
+            "Respaldo en la nube sin mantener servidores",
+          ],
         },
         {
-          number: "03",
-          title: "Desarrollo Iterativo por Módulos",
-          duration: "4–8 semanas",
-          description:
-            "Construimos el sistema en ciclos semanales con entorno de pruebas activo para que tu equipo valide cada módulo sobre casos reales.",
-          deliverable: "Módulos funcionales desplegados en ambiente de pruebas",
-        },
-        {
-          number: "04",
-          title: "Migración, Capacitación y Salida",
-          duration: "1 semana",
-          description:
-            "Importamos tus datos maestros, capacitamos a cada área y acompañamos los primeros días de operación en vivo con soporte directo.",
-          deliverable: "Sistema en producción, documentación y plan evolutivo",
+          id: "vercel",
+          name: "Vercel",
+          role: "Donde vive publicado el sistema",
+          plainBenefit:
+            "Hace que la página y el sistema carguen rápido desde cualquier lugar y estén siempre disponibles.",
+          details: [
+            "Alta velocidad y estabilidad las 24 horas",
+            "Actualizaciones seguras sin cortar el servicio",
+            "Preparado para crecer cuando aumenta el uso",
+          ],
         },
       ],
     },
     contact: {
-      sectionLabel: "05 / Contacto",
-      title: "Conversemos sobre el sistema que necesita tu operación",
+      sectionLabel: "03 · Acción y contacto",
+      title: "Contame qué te gustaría ordenar en tu negocio",
       subtitle:
-        "Contame brevemente qué proceso querés ordenar o modernizar. Respondo personalmente con una evaluación inicial clara y sin compromiso.",
-      directChannelsTitle: "Canales directos",
-      responseTimeLabel: "Tiempo estimado de respuesta",
-      responseTimeValue: "Menos de 24 horas hábiles",
-      linkedinCta: "Conectar en LinkedIn",
-      githubCta: "Ver código en GitHub",
-      emailCta: "Escribir por correo",
+        "Podés escribirme en 30 segundos o reservar directamente una charla breve en mi agenda para ver cómo lo resolvemos.",
+      calendarCard: {
+        eyebrow: "Opción rápida",
+        title: "Reservá una charla de 15 minutos",
+        description:
+          "Elegí el día y horario que te quede cómodo. Conversamos sobre tu negocio, sin términos raros, y te llevás una idea clara de cómo encararlo.",
+        button: "Abrir mi agenda",
+        trackedHint: "Abre la agenda en una pestaña nueva y registra tu solicitud.",
+        duration: "15 min · Videollamada o llamada",
+      },
+      directLinksTitle: "También podés encontrarme en",
+      linkedinCta: "Ver perfil en LinkedIn",
+      githubCta: "Ver proyectos en GitHub",
       form: {
-        nameLabel: "Nombre y apellido",
-        namePlaceholder: "Ej. Laura Méndez",
-        emailLabel: "Correo laboral",
-        emailPlaceholder: "laura@empresa.com",
-        companyLabel: "Empresa / Organización (opcional)",
-        companyPlaceholder: "Ej. Distribuidora Central S.A.",
-        systemTypeLabel: "Tipo de sistema requerido",
-        systemTypes: {
-          erp: "ERP / Gestión integral",
-          stock: "Control de stock y depósitos",
-          crm: "CRM comercial y cotizaciones",
-          billing: "Facturación y cuentas corrientes",
-          custom: "Sistema a medida / Integración",
+        title: "O dejame un mensaje simple",
+        nameLabel: "Tu nombre",
+        namePlaceholder: "Ej. Sofía Gómez",
+        emailLabel: "Tu correo electrónico",
+        emailPlaceholder: "sofia@tunegocio.com",
+        topicLabel: "¿Qué tipo de sistema te interesa?",
+        topics: {
+          cafe: "Cafetería / Gastronomía",
+          beauty: "Belleza / Turnos",
+          investments: "Inversiones / Finanzas",
+          custom: "Otro sistema a medida",
         },
-        budgetLabel: "Inversión estimada (opcional)",
-        budgetOptions: [
-          { value: "", label: "A definir en diagnóstico" },
-          { value: "3k-7k", label: "USD 3.000 – 7.000" },
-          { value: "7k-15k", label: "USD 7.000 – 15.000" },
-          { value: "15k+", label: "Más de USD 15.000" },
-        ],
-        messageLabel: "Resumen del desafío operativo",
+        messageLabel: "Contame brevemente qué necesitás",
         messagePlaceholder:
-          "Describí cantidad aproximada de usuarios, depósitos o volumen mensual de comprobantes y qué te gustaría resolver primero...",
-        submitButton: "Enviar consulta técnica",
-        submittingButton: "Enviando consulta...",
-        privacyNote:
-          "Tus datos se utilizan únicamente para responder esta consulta. Sin listas de correo ni terceros.",
-        successTitle: "Consulta registrada correctamente",
+          "Ej. Tengo una cafetería y quiero ordenar los pedidos, la caja diaria y el stock de insumos...",
+        submitButton: "Enviar mensaje",
+        submittingButton: "Enviando...",
+        privacyNote: "Respondo normalmente en menos de 24 horas hábiles.",
+        successTitle: "¡Mensaje recibido!",
         successBodyFirestore:
-          "Recibí tu mensaje y quedó guardado en mi sistema de seguimiento. Te responderé a la brevedad por correo.",
+          "Tu consulta quedó guardada correctamente. Te voy a responder muy pronto a tu correo.",
         successBodyPreview:
-          "Consulta validada en modo demostración local. Para contacto inmediato podés escribirme por LinkedIn o correo directo.",
-        newMessageButton: "Enviar otra consulta",
+          "Consulta validada en modo demostración. Al conectar Firebase en Vercel se guarda automáticamente en tu base de datos.",
+        newMessageButton: "Enviar otro mensaje",
         genericError:
-          "No pudimos procesar la consulta en este momento. Intentá nuevamente o escribime por correo directo.",
+          "No pudimos enviar el mensaje en este momento. Probá de nuevo o escribime directo por correo.",
         rateLimitError:
-          "Detectamos varios envíos recientes. Por favor aguardá unos minutos antes de volver a intentar.",
-        storageFirestoreBadge: "FIRESTORE",
+          "Recibimos varios envíos seguidos. Esperá unos minutos antes de volver a intentar.",
+        storageFirestoreBadge: "GUARDADO EN FIREBASE",
         storagePreviewBadge: "MODO PREVIEW",
         referencePrefix: "REF",
         validation: {
-          nameMin: "Ingresá tu nombre (mínimo 2 caracteres).",
+          nameMin: "Ingresá tu nombre (al menos 2 letras).",
           emailInvalid: "Ingresá un correo electrónico válido.",
-          companyMax: "El nombre de la empresa es demasiado largo.",
-          systemTypeInvalid: "Seleccioná un tipo de sistema válido.",
-          messageMin: "Contame un poco más sobre tu necesidad (mínimo 15 caracteres).",
+          messageMin: "Contame un poco más (al menos 15 caracteres).",
         },
       },
     },
     footer: {
-      tagline:
-        "Ingeniería de sistemas de gestión a medida: ERP, stock multi-depósito, facturación electrónica y CRM.",
-      navigationTitle: "Navegación",
-      connectTitle: "Contacto y perfiles",
-      builtWith: "Diseñado y desarrollado con foco en claridad operativa.",
+      tagline: "Sistemas web simples y a medida con React, Firebase y Vercel.",
       rights: "Todos los derechos reservados.",
     },
   },
 
   en: {
     meta: {
-      title: "Martín Valdés — Custom Business Systems (ERP, Inventory, CRM & Invoicing)",
+      title: "Martín Valdés — Simple Custom Business Systems",
       description:
-        "Architecture and development of bespoke operational software for growing businesses: modular ERP, multi-warehouse inventory control, electronic invoicing, and B2B CRM.",
+        "I build clear, easy-to-use web systems to organize sales, bookings, stock, and finances. Real cases across coffee shops, beauty studios, and investments.",
     },
     nav: {
-      demo: "Live Demo",
       cases: "Case Studies",
-      capabilities: "Capabilities",
-      process: "Process",
+      stack: "Tech Stack",
       contact: "Contact",
-      menuOpen: "Open navigation menu",
-      menuClose: "Close navigation menu",
+      menuOpen: "Open menu",
+      menuClose: "Close menu",
       switchThemeToLight: "Switch to light mode",
       switchThemeToDark: "Switch to dark mode",
       switchLanguage: "Switch language to Spanish",
@@ -637,545 +289,202 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       skipToContent: "Skip to main content",
     },
     hero: {
-      eyebrow: "Operational software engineering · ERP · Inventory · CRM · Invoicing",
-      headline: "Management systems engineered around how your business actually operates.",
+      eyebrow: "Custom systems · Clear, fast, and hassle-free",
+      headline:
+        "Leave scattered spreadsheets behind: run your business with a system built around you.",
       subheadline:
-        "I replace scattered spreadsheets and rigid off-the-shelf software with custom web platforms: multi-warehouse stock control, integrated invoicing, and commercial traceability backed by reliable real-time data.",
-      primaryCta: "Book a technical discovery",
-      secondaryCta: "Explore interactive demo",
-      linkedinLabel: "View LinkedIn profile",
-      metrics: [
+        "I design and build easy-to-use web tools to manage orders, appointments, inventory, or finances from desktop or mobile—without bloated features nobody uses.",
+      primaryCta: "Book a free intro call",
+      secondaryCta: "See real cases",
+      calendarNote: "15-minute chat · No commitment",
+      highlights: [
         {
-          value: "18+",
-          label: "Systems in production",
-          detail: "Modular ERPs, inventory engines, and B2B billing platforms running daily.",
+          title: "Easy from day one",
+          description:
+            "Clean screens your team learns in minutes, with zero steep learning curve.",
         },
         {
-          value: "-68%",
-          label: "Operational closing time",
-          detail: "Average reduction across inventory reconciliation, orders, and invoicing.",
+          title: "Numbers always up to date",
+          description:
+            "Sales, bookings, stock, or portfolio results live from anywhere.",
         },
         {
-          value: "99.9%",
-          label: "Auditability & uptime",
-          detail: "User-level audit trails, role-based access, and clean architecture built to scale.",
+          title: "Built around your workflow",
+          description:
+            "Instead of forcing your team into rigid software, the system fits how you work.",
         },
       ],
-    },
-    demo: {
-      sectionLabel: "01 / Interactive showcase",
-      title: "Operational architecture in action",
-      subtitle:
-        "Test how I design crisp, high-density interfaces for teams handling hundreds of daily transactions. Every tab runs live domain logic.",
-      tabs: {
-        stock: {
-          label: "Inventory & Warehouses",
-          short: "Inventory",
-        },
-        billing: {
-          label: "Invoicing & Documents",
-          short: "Invoicing",
-        },
-        crm: {
-          label: "CRM & Sales Pipeline",
-          short: "CRM",
-        },
-      },
-      stock: {
-        searchPlaceholder: "Search by SKU, item, or warehouse...",
-        filterAll: "All",
-        filterCritical: "Critical",
-        filterOptimal: "Healthy",
-        skuCol: "SKU",
-        itemCol: "Item",
-        warehouseCol: "Warehouse",
-        levelCol: "Level / Min",
-        statusCol: "Status",
-        actionsCol: "Quick adjust",
-        statusCritical: "Below min",
-        statusOptimal: "In range",
-        valuationLabel: "Inventory valuation",
-        criticalCountLabel: "Reorder alerts",
-        totalUnitsLabel: "Total units",
-        resetLabel: "Reset",
-        emptyState: "No inventory items match the current filters.",
-        reorderBanner:
-          "Attention: one or more SKUs are below their reorder point. Automated purchase suggestion ready.",
-        items: [
-          {
-            sku: "VAL-4020",
-            name: "1\" Bronze Solenoid Valve 24V",
-            warehouse: "Central Hub",
-            quantity: 14,
-            minStock: 20,
-            unitCost: 48.5,
-            unit: "u.",
-          },
-          {
-            sku: "ROD-6205",
-            name: "Sealed Ball Bearing SKF 6205-2RS",
-            warehouse: "North Plant",
-            quantity: 145,
-            minStock: 60,
-            unitCost: 12.4,
-            unit: "u.",
-          },
-          {
-            sku: "CAB-3X25",
-            name: "Underground Power Cable 3x2.5mm (100m)",
-            warehouse: "South Logistics",
-            quantity: 6,
-            minStock: 10,
-            unitCost: 165.0,
-            unit: "reels",
-          },
-          {
-            sku: "SEN-PT100",
-            name: "Industrial PT100 Thermal Sensor",
-            warehouse: "Central Hub",
-            quantity: 38,
-            minStock: 25,
-            unitCost: 74.0,
-            unit: "u.",
-          },
-          {
-            sku: "FIL-HID90",
-            name: "High-Pressure Hydraulic Filter 90µ",
-            warehouse: "North Plant",
-            quantity: 52,
-            minStock: 30,
-            unitCost: 39.0,
-            unit: "u.",
-          },
-          {
-            sku: "TAB-IP65",
-            name: "IP65 Steel Enclosure Cabinet 600x400",
-            warehouse: "South Logistics",
-            quantity: 22,
-            minStock: 15,
-            unitCost: 118.0,
-            unit: "u.",
-          },
-        ],
-      },
-      billing: {
-        clientLabel: "Billing client",
-        invoiceTypeLabel: "Document type",
-        itemsTitle: "Line items included",
-        previewTitle: "Fiscal document preview",
-        receiptNumberLabel: "Document No.",
-        dateLabel: "Issue date",
-        subtotalLabel: "Net subtotal",
-        taxLabel: "VAT (21%)",
-        totalLabel: "Total due",
-        issueButton: "Issue invoice",
-        issuedStatus: "Issued · Authorized",
-        draftStatus: "Editable draft",
-        resetButton: "Reset",
-        emptyState: "Select at least one line item to calculate and issue the invoice.",
-        clients: [
-          {
-            id: "cli-metalurgica",
-            name: "Litoral Metallurgy Corp.",
-            taxId: "30-71428910-4",
-            taxCondition: "VAT Registered Corporate",
-            defaultInvoiceType: "A",
-          },
-          {
-            id: "cli-agro",
-            name: "Pampa Agro Supplies LLC",
-            taxId: "30-69845122-9",
-            taxCondition: "VAT Registered Corporate",
-            defaultInvoiceType: "A",
-          },
-          {
-            id: "cli-estudio",
-            name: "Pellegrini Technical Studio",
-            taxId: "20-32458190-7",
-            taxCondition: "Simplified Tax Regime",
-            defaultInvoiceType: "B",
-          },
-        ],
-        lines: [
-          {
-            id: "line-erp",
-            code: "MOD-INV",
-            description: "Multi-warehouse inventory module + lot traceability",
-            quantity: 1,
-            unitPrice: 1850,
-            selected: true,
-          },
-          {
-            id: "line-afip",
-            code: "INT-FIS",
-            description: "Electronic invoicing integration & client ledgers",
-            quantity: 1,
-            unitPrice: 1200,
-            selected: true,
-          },
-          {
-            id: "line-users",
-            code: "CAP-OPS",
-            description: "Data migration & hands-on team onboarding sessions",
-            quantity: 2,
-            unitPrice: 320,
-            selected: true,
-          },
-          {
-            id: "line-bi",
-            code: "RPT-GER",
-            description: "Executive margin & inventory turnover dashboard",
-            quantity: 1,
-            unitPrice: 780,
-            selected: false,
-          },
-          {
-            id: "line-sla",
-            code: "SOP-MNS",
-            description: "Monthly evolutionary support & proactive monitoring",
-            quantity: 1,
-            unitPrice: 450,
-            selected: false,
-          },
-        ],
-      },
-      crm: {
-        totalPipelineLabel: "Active pipeline",
-        weightedForecastLabel: "Weighted forecast",
-        wonRevenueLabel: "Closed won",
-        advanceAction: "Advance stage",
-        completedLabel: "Closed",
-        resetLabel: "Reset pipeline",
-        stages: {
-          discovery: { label: "Discovery", probability: 25 },
-          proposal: { label: "Technical Proposal", probability: 55 },
-          negotiation: { label: "Negotiation", probability: 80 },
-          closed: { label: "Closed Won", probability: 100 },
-        },
-        deals: [
-          {
-            id: "deal-1",
-            company: "North Wholesale Distribution",
-            systemScope: "ERP Stock + 4 warehouses",
-            amount: 14500,
-            stage: "negotiation",
-            owner: "M. Valdés",
-            updatedAgo: "2h ago",
-          },
-          {
-            id: "deal-2",
-            company: "Cuyo Laboratories",
-            systemScope: "Batch Traceability + Invoicing",
-            amount: 18200,
-            stage: "proposal",
-            owner: "M. Valdés",
-            updatedAgo: "5h ago",
-          },
-          {
-            id: "deal-3",
-            company: "Austral Logistics Group",
-            systemScope: "B2B CRM + Quoting Engine",
-            amount: 9600,
-            stage: "discovery",
-            owner: "L. Gómez",
-            updatedAgo: "Yesterday",
-          },
-          {
-            id: "deal-4",
-            company: "South Industrial Hardware",
-            systemScope: "E-commerce + ERP Sync",
-            amount: 11400,
-            stage: "proposal",
-            owner: "M. Valdés",
-            updatedAgo: "1d ago",
-          },
-          {
-            id: "deal-5",
-            company: "San Martín Textiles",
-            systemScope: "Production & Costing Module",
-            amount: 12800,
-            stage: "closed",
-            owner: "M. Valdés",
-            updatedAgo: "3d ago",
-          },
-        ],
-      },
     },
     cases: {
-      sectionLabel: "02 / Case studies",
-      title: "Systems engineered around real bottlenecks",
+      sectionLabel: "01 · Success cases",
+      title: "Three real systems and their measurable impact",
       subtitle:
-        "Selected engagements where clean data architecture, tax accuracy, and operational speed delivered measurable ROI.",
-      inspectButton: "Inspect architecture",
-      challengeLabel: "Operational challenge",
-      solutionLabel: "Implemented solution",
-      impactLabel: "Measurable impact",
-      modulesLabel: "Delivered modules",
-      architectureLabel: "Architecture notes",
-      stackLabel: "Technical stack",
-      deliveryLabel: "Delivery timeline",
-      closeModalLabel: "Close case study details",
+        "Straightforward examples of turning manual work and chaos into daily clarity.",
+      beforeLabel: "The problem",
+      afterLabel: "The outcome",
+      includesLabel: "What it includes",
       items: [
         {
-          id: "erp-stock-industrial",
-          code: "SYS-01",
-          sector: "Industrial Manufacturing & Distribution",
-          title: "Production ERP & Multi-Warehouse Inventory Engine",
-          summary:
-            "Unified web platform for 4 plants and 3 regional warehouses that replaced 14 mission-critical spreadsheets for stock, work orders, and dispatch notes.",
-          challenge:
-            "The company experienced frequent stockouts, inventory discrepancies above 11% across branches, and up to 48-hour delays just to verify real material availability before committing delivery dates.",
+          id: "cafe",
+          category: "Coffee Shop",
+          title: "Fast ordering, daily cash register & ingredient tracking",
+          problem:
+            "Rush hours created order bottlenecks, lost tickets, and over an hour of manual cash reconciliation every evening.",
           solution:
-            "Engineered a transactional inventory core backed by an immutable stock ledger with automatic reservations per work order, reorder-point alerts, and barcode scanning from handheld terminals.",
-          impact: [
-            { metric: "99.4%", label: "Inventory accuracy" },
-            { metric: "-72%", label: "Order fulfillment prep time" },
-            { metric: "0", label: "Critical raw-material stockouts" },
+            "Streamlined order & register system linked to automatic ingredient deduction with low-stock alerts before items run out.",
+          metrics: [
+            { value: "-60%", label: "Cash closing time" },
+            { value: "2×", label: "Faster rush-hour flow" },
+            { value: "0", label: "Surprise stockouts" },
           ],
-          modules: [
-            "Multi-warehouse stock ledger",
-            "Work orders & Bill of Materials (BOM) explosion",
-            "Inter-branch transfers with digital dispatch slips",
-            "Reorder alerts & automated purchase suggestions",
+          includes: [
+            "3-click order entry and checkout",
+            "Automatic low-ingredient alerts",
+            "Daily sales and margin summary",
           ],
-          stack: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "Node.js", "Redis"],
-          architectureNotes: [
-            "Balances derived from auditable ledger entries with optimistic locking to prevent concurrent overselling.",
-            "Strict separation between high-density operational screens and materialized analytical reports.",
-            "Granular role-based access control scoped by warehouse, role, and maximum adjustment threshold.",
-          ],
-          year: "2025",
-          deliveryTime: "10 weeks",
         },
         {
-          id: "facturacion-cuentas-corrientes",
-          code: "SYS-02",
-          sector: "B2B Wholesale & Distribution",
-          title: "Electronic Invoicing & Accounts Receivable Platform",
-          summary:
-            "Administrative and billing system supporting batch fiscal document issuance, credit notes, payment allocation, and bank reconciliation.",
-          challenge:
-            "Back-office staff issued 900+ monthly invoices by manually re-keying order data into the tax authority portal, leading to tax-rate errors and blind spots on overdue customer balances.",
+          id: "beauty",
+          category: "Beauty & Wellness",
+          title: "Appointment calendar, client cards & staff commissions",
+          problem:
+            "Double-booked WhatsApp appointments, frequent no-shows, and hours spent manually calculating team commissions.",
           solution:
-            "Built an automated invoicing engine integrated directly with the tax web service for batch issuance, PDF generation, and automatic email delivery—synced in real time with customer ledgers and receipts.",
-          impact: [
-            { metric: "4 min", label: "Monthly batch billing (down from 2 days)" },
-            { metric: "-35%", label: "Average overdue receivables" },
-            { metric: "100%", label: "Automated tax reconciliation" },
+            "Visual calendar per specialist, automatic reminders before appointments, client history, and instant commission payouts.",
+          metrics: [
+            { value: "-45%", label: "Client no-shows" },
+            { value: "5 hrs", label: "Saved every week" },
+            { value: "+28%", label: "Better schedule fill" },
           ],
-          modules: [
-            "Electronic A/B invoicing and credit/debit notes",
-            "Customer & supplier current account ledgers",
-            "Partial payment allocation & digital receipts",
-            "Structured accounting exports for external CPAs",
+          includes: [
+            "Clear daily calendar per specialist",
+            "Service history for every client",
+            "Automated staff commission totals",
           ],
-          stack: ["TypeScript", "React", "Node.js", "PostgreSQL", "Tax Authority APIs", "PDFKit"],
-          architectureNotes: [
-            "Idempotent issuance queue with safe retries to withstand intermittent tax-service downtime.",
-            "Immutable storage of authorization codes, XML responses, and full per-document audit logs.",
-            "Deterministic integer-cent arithmetic to eliminate floating-point rounding discrepancies.",
-          ],
-          year: "2024",
-          deliveryTime: "8 weeks",
         },
         {
-          id: "crm-cotizaciones-b2b",
-          code: "SYS-03",
-          sector: "Technical Equipment & Logistics",
-          title: "Commercial CRM & B2B Quoting Engine",
-          summary:
-            "Bespoke sales platform for 22 account executives featuring dynamic multi-currency price lists, margin approvals, and pipeline forecasting.",
-          challenge:
-            "Sales reps built quotes in disconnected spreadsheets with outdated pricing, leaving management without visibility into protected margins or close rates by product line.",
+          id: "investments",
+          category: "Investments",
+          title: "Clear portfolio tracking, cash flows & performance",
+          problem:
+            "Holdings spread across accounts and manual spreadsheets made it slow to see real returns at a glance.",
           solution:
-            "Delivered a speed-focused CRM with automated multi-currency price lists, exception-based discount approvals, and one-click conversion from approved quotes directly into ERP sales orders.",
-          impact: [
-            { metric: "3.4x", label: "Faster quote turnaround" },
-            { metric: "+19%", label: "Commercial conversion rate" },
-            { metric: "+4.2 pp", label: "Protected gross margin gain" },
+            "Clean dashboard uniting holdings, deposits, withdrawals, and monthly performance in one place with instant reports.",
+          metrics: [
+            { value: "100%", label: "All accounts in one view" },
+            { value: "1 click", label: "To check real returns" },
+            { value: "-80%", label: "Less manual spreadsheet work" },
           ],
-          modules: [
-            "Sales pipeline with weighted revenue forecast",
-            "Versioned quoting engine with branded PDF output",
-            "Tiered discount rules & executive approval workflow",
-            "Bidirectional sync with sales ERP",
-          ],
-          stack: ["TypeScript", "Next.js", "PostgreSQL", "CSS Modules", "REST / Webhooks"],
-          architectureNotes: [
-            "Immutable quote versioning for full historical auditing of offered prices and terms.",
-            "Decoupled rules engine handling exchange rates and volume-tier pricing calculations.",
-            "Automated follow-up alerts triggered before high-value proposals expire.",
-          ],
-          year: "2024",
-          deliveryTime: "7 weeks",
-        },
-      ],
-    },
-    capabilities: {
-      sectionLabel: "03 / Technical capabilities",
-      title: "Engineering built for daily production load",
-      subtitle:
-        "I don't ship throwaway prototypes—I architect consistent databases, explicit business rules, and calm interfaces built for real teams.",
-      items: [
-        {
-          id: "cap-erp",
-          index: "01",
-          title: "ERP Architecture & Core Domain Logic",
-          description:
-            "Accurate modeling of internal workflows—purchasing, sales, manufacturing, approvals, and role permissions—without operational friction.",
-          highlights: [
-            "Modular design that expands in phases without rewrites",
-            "Complete audit trails across users, records, and edits",
-            "Granular RBAC scoped by branch, warehouse, and department",
-          ],
-        },
-        {
-          id: "cap-stock",
-          index: "02",
-          title: "Multi-Warehouse Inventory & Traceability",
-          description:
-            "Exact stock visibility powered by movement ledgers, batch tracking, reservations, and automated replenishment triggers.",
-          highlights: [
-            "Real-time reconciliation across warehouses and sales channels",
-            "Barcode and QR scanning support for warehouse floor teams",
-            "Inventory valuation (FIFO / weighted avg) and reorder points",
-          ],
-        },
-        {
-          id: "cap-billing",
-          index: "03",
-          title: "Invoicing, Tax Rules & Client Ledgers",
-          description:
-            "Automated electronic documents, deterministic tax calculations, payment receipts, and accounting-ready financial reporting.",
-          highlights: [
-            "Direct integration with fiscal APIs and payment gateways",
-            "Customer/supplier ledgers, aging reports, and collection alerts",
-            "Branded PDF generation and clean accountant exports",
-          ],
-        },
-        {
-          id: "cap-integrations",
-          index: "04",
-          title: "Integrations & Safe Data Migration",
-          description:
-            "Reliable links to your existing stack (e-commerce, accounting, logistics) and structured migration off spreadsheets or legacy tools.",
-          highlights: [
-            "Validated imports for SKU catalogs, clients, and open balances",
-            "Documented APIs, webhooks, and fault-tolerant background queues",
-            "Cloud deployment with automated daily backups and monitoring",
+          includes: [
+            "Clear portfolio & performance overview",
+            "Structured deposit & withdrawal log",
+            "Simple share-ready summaries",
           ],
         },
       ],
     },
-    process: {
-      sectionLabel: "04 / Working process",
-      title: "From current friction to a live operational system",
+    stack: {
+      sectionLabel: "02 · Tech stack",
+      title: "Proven technology, explained in plain language",
       subtitle:
-        "A transparent cadence with verifiable weekly milestones and zero surprises at go-live.",
-      deliverablePrefix: "Deliverable",
-      steps: [
+        "You don't need a technical background to see why I use these three tools: speed, reliability, and peace of mind.",
+      items: [
         {
-          number: "01",
-          title: "Operational Discovery & Mapping",
-          duration: "1 week",
-          description:
-            "We walk through your actual stock, sales, invoicing, and reporting flows to pinpoint bottlenecks and prioritize high-leverage modules.",
-          deliverable: "Process map, phased roadmap, and fixed-scope estimate",
+          id: "react",
+          name: "React",
+          role: "What you see and click every day",
+          plainBenefit:
+            "Powers fast, responsive, clutter-free screens that feel smooth on laptops, tablets, and phones.",
+          details: [
+            "Instant interactions without page reloads",
+            "Clean layouts designed for daily speed",
+            "Easy to expand as your business grows",
+          ],
         },
         {
-          number: "02",
-          title: "Architecture & Clickable Prototype",
-          duration: "1–2 weeks",
-          description:
-            "We define the data model, tax/business rules, and core screens so your team can validate the workflow before full engineering starts.",
-          deliverable: "Technical blueprint, database schema, and validated prototype",
+          id: "firebase",
+          name: "Firebase",
+          role: "Where your data lives safely",
+          plainBenefit:
+            "Keeps your information backed up on Google's cloud and synced live across every device.",
+          details: [
+            "Real-time updates for your whole team",
+            "Secure user logins and role permissions",
+            "Managed cloud backups with zero maintenance",
+          ],
         },
         {
-          number: "03",
-          title: "Iterative Modular Engineering",
-          duration: "4–8 weeks",
-          description:
-            "Weekly builds deployed to a staging environment so your operators can test each module with realistic scenarios and give early feedback.",
-          deliverable: "Working modules deployed continuously to staging",
-        },
-        {
-          number: "04",
-          title: "Migration, Training & Go-Live",
-          duration: "1 week",
-          description:
-            "We migrate master data and balances, train each department, and stay hands-on during the first live days to guarantee a smooth cutover.",
-          deliverable: "Production launch, technical docs, and evolutionary support plan",
+          id: "vercel",
+          name: "Vercel",
+          role: "Where the system stays online",
+          plainBenefit:
+            "Delivers fast load times worldwide with rock-solid uptime so your business never stops.",
+          details: [
+            "Fast, reliable hosting 24/7",
+            "Zero-downtime updates and improvements",
+            "Scales effortlessly as usage grows",
+          ],
         },
       ],
     },
     contact: {
-      sectionLabel: "05 / Contact",
-      title: "Let's discuss the system your operation needs",
+      sectionLabel: "03 · Take action",
+      title: "Tell me what you'd like to simplify in your business",
       subtitle:
-        "Share a brief summary of the workflow you want to streamline or modernize. I reply personally with an honest initial technical assessment.",
-      directChannelsTitle: "Direct channels",
-      responseTimeLabel: "Expected response time",
-      responseTimeValue: "Under 24 business hours",
-      linkedinCta: "Connect on LinkedIn",
-      githubCta: "Inspect code on GitHub",
-      emailCta: "Send a direct email",
+        "Send a quick note in 30 seconds or book a short call directly on my calendar to map out the best solution.",
+      calendarCard: {
+        eyebrow: "Fastest option",
+        title: "Book a 15-minute intro call",
+        description:
+          "Pick a time that works for you. We talk through your workflow in plain language and outline a clear path forward.",
+        button: "Open my calendar",
+        trackedHint: "Opens calendar in a new tab and logs your booking click.",
+        duration: "15 min · Video or phone call",
+      },
+      directLinksTitle: "You can also reach me on",
+      linkedinCta: "View LinkedIn profile",
+      githubCta: "View GitHub projects",
       form: {
-        nameLabel: "Full name",
-        namePlaceholder: "e.g. Laura Méndez",
-        emailLabel: "Work email",
-        emailPlaceholder: "laura@company.com",
-        companyLabel: "Company / Organization (optional)",
-        companyPlaceholder: "e.g. Central Distribution Inc.",
-        systemTypeLabel: "Primary system needed",
-        systemTypes: {
-          erp: "ERP / End-to-end management",
-          stock: "Inventory & warehouse control",
-          crm: "Commercial CRM & quoting",
-          billing: "Invoicing & accounts receivable",
-          custom: "Bespoke system / Integration",
+        title: "Or leave a quick message",
+        nameLabel: "Your name",
+        namePlaceholder: "e.g. Sophia Miller",
+        emailLabel: "Your email",
+        emailPlaceholder: "sophia@yourbusiness.com",
+        topicLabel: "Which kind of system are you looking for?",
+        topics: {
+          cafe: "Coffee shop / Hospitality",
+          beauty: "Beauty / Appointments",
+          investments: "Investments / Finance",
+          custom: "Another custom system",
         },
-        budgetLabel: "Estimated budget (optional)",
-        budgetOptions: [
-          { value: "", label: "To be defined in discovery" },
-          { value: "3k-7k", label: "USD 3,000 – 7,000" },
-          { value: "7k-15k", label: "USD 7,000 – 15,000" },
-          { value: "15k+", label: "USD 15,000+" },
-        ],
-        messageLabel: "Operational context",
+        messageLabel: "Briefly tell me what you need",
         messagePlaceholder:
-          "Briefly share approximate team size, number of warehouses or monthly invoices, and the first bottleneck you want solved...",
-        submitButton: "Send technical inquiry",
-        submittingButton: "Sending inquiry...",
-        privacyNote:
-          "Your information is used strictly to reply to this inquiry. No mailing lists or third-party sharing.",
-        successTitle: "Inquiry received",
+          "e.g. I run a coffee shop and want an easier way to track orders, daily cash, and ingredients...",
+        submitButton: "Send message",
+        submittingButton: "Sending...",
+        privacyNote: "I typically reply within 24 business hours.",
+        successTitle: "Message received!",
         successBodyFirestore:
-          "Your message has been logged in my tracking system. I will get back to you via email shortly.",
+          "Your inquiry has been saved safely. I'll get back to you by email very soon.",
         successBodyPreview:
-          "Inquiry validated in local preview mode. For immediate contact, reach out directly on LinkedIn or email.",
-        newMessageButton: "Send another inquiry",
+          "Inquiry validated in preview mode. Once Firebase env vars are set in Vercel, it saves straight to Firestore.",
+        newMessageButton: "Send another message",
         genericError:
-          "We could not process your inquiry right now. Please try again or reach out directly via email.",
+          "We couldn't send your message right now. Please try again or reach out directly via email.",
         rateLimitError:
-          "Multiple recent submissions detected. Please wait a few minutes before trying again.",
-        storageFirestoreBadge: "FIRESTORE",
+          "Too many recent requests. Please wait a few minutes before trying again.",
+        storageFirestoreBadge: "SAVED IN FIREBASE",
         storagePreviewBadge: "PREVIEW MODE",
         referencePrefix: "REF",
         validation: {
-          nameMin: "Please enter your name (at least 2 characters).",
+          nameMin: "Please enter your name (at least 2 letters).",
           emailInvalid: "Please enter a valid email address.",
-          companyMax: "Company name is too long.",
-          systemTypeInvalid: "Please select a valid system type.",
-          messageMin: "Please share a bit more detail (at least 15 characters).",
+          messageMin: "Please tell me a bit more (at least 15 characters).",
         },
       },
     },
     footer: {
-      tagline:
-        "Custom operational software engineering: ERP, multi-warehouse inventory, electronic invoicing, and B2B CRM.",
-      navigationTitle: "Navigation",
-      connectTitle: "Contact & profiles",
-      builtWith: "Designed and engineered with a focus on operational clarity.",
+      tagline: "Simple custom web systems built with React, Firebase & Vercel.",
       rights: "All rights reserved.",
     },
   },

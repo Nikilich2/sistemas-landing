@@ -9,6 +9,12 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const displayDomain = (
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || PROFILE_CONFIG.siteUrl
+  )
+    .replace(/^https?:\/\//, "")
+    .replace(/\/$/, "");
+
   return new ImageResponse(
     (
       <div
@@ -25,7 +31,6 @@ export default function OpenGraphImage() {
           border: "1px solid #222B35",
         }}
       >
-        {/* Top bar */}
         <div
           style={{
             display: "flex",
@@ -49,7 +54,6 @@ export default function OpenGraphImage() {
                 color: "#2DC096",
                 fontSize: "18px",
                 fontWeight: 700,
-                letterSpacing: "0.06em",
               }}
             >
               {PROFILE_CONFIG.monogram}
@@ -58,7 +62,7 @@ export default function OpenGraphImage() {
               <span style={{ fontSize: "20px", fontWeight: 600, color: "#EDF1F5" }}>
                 {PROFILE_CONFIG.name}
               </span>
-              <span style={{ fontSize: "14px", color: "#8B99A8" }}>
+              <span style={{ fontSize: "14px", color: "#8997A8" }}>
                 {PROFILE_CONFIG.role.es}
               </span>
             </div>
@@ -67,21 +71,18 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              alignItems: "center",
               padding: "8px 16px",
               borderRadius: "999px",
               backgroundColor: "#13181E",
               border: "1px solid #26313D",
               color: "#A2AEBB",
               fontSize: "14px",
-              letterSpacing: "0.08em",
             }}
           >
-            PORTFOLIO · ES / EN
+            REACT · FIREBASE · VERCEL
           </div>
         </div>
 
-        {/* Center editorial block */}
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "960px" }}>
           <div
             style={{
@@ -93,27 +94,26 @@ export default function OpenGraphImage() {
           />
           <div
             style={{
-              fontSize: "58px",
+              fontSize: "56px",
               fontWeight: 700,
               lineHeight: 1.08,
               letterSpacing: "-0.03em",
               color: "#EDF1F5",
             }}
           >
-            Sistemas de gestión a medida para operaciones reales.
+            Sistemas simples a medida para ordenar tu negocio.
           </div>
           <div
             style={{
               fontSize: "24px",
               lineHeight: 1.4,
-              color: "#9AA7B5",
+              color: "#A2AEBB",
             }}
           >
-            ERP modular · Control de stock multi-depósito · Facturación electrónica · CRM B2B
+            Casos reales en Cafetería · Belleza y Estética · Inversiones
           </div>
         </div>
 
-        {/* Bottom strip */}
         <div
           style={{
             display: "flex",
@@ -123,31 +123,11 @@ export default function OpenGraphImage() {
             paddingTop: "24px",
           }}
         >
-          <div style={{ display: "flex", gap: "36px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span style={{ fontSize: "12px", color: "#6F7D8C", letterSpacing: "0.08em" }}>
-                ESPECIALIDAD
-              </span>
-              <span style={{ fontSize: "16px", color: "#D7E0E8", fontWeight: 500 }}>
-                ERP · Stock · CRM · Facturación
-              </span>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span style={{ fontSize: "12px", color: "#6F7D8C", letterSpacing: "0.08em" }}>
-                ARQUITECTURA
-              </span>
-              <span style={{ fontSize: "16px", color: "#D7E0E8", fontWeight: 500 }}>
-                Next.js · TypeScript · Firebase · Vercel
-              </span>
-            </div>
-          </div>
-
+          <span style={{ fontSize: "16px", color: "#8997A8" }}>
+            Propuesta clara · Resultados medibles · Agenda abierta
+          </span>
           <span style={{ fontSize: "16px", color: "#2DC096", fontWeight: 600 }}>
-            {(
-              process.env.NEXT_PUBLIC_SITE_URL?.trim() || PROFILE_CONFIG.siteUrl
-            )
-              .replace(/^https?:\/\//, "")
-              .replace(/\/$/, "")}
+            {displayDomain}
           </span>
         </div>
       </div>

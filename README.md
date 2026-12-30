@@ -1,25 +1,21 @@
-# Sistemas de Gestión a Medida — Portfolio & Landing Page
+# Portfolio de Sistemas a Medida — Landing Simple en 4 Secciones
 
-Landing page bilingüe (**ES / EN**) con soporte **Light / Dark Mode**, diseñada como complemento profesional para **LinkedIn**, orientada a mostrar arquitectura y desarrollo de **sistemas de gestión a medida** (ERP modular, control de stock multi-depósito, facturación electrónica y CRM comercial).
+Landing page bilingüe (**ES / EN**) con soporte **Light / Dark Mode**, diseñada en lenguaje claro y directo para complementar tu perfil de **LinkedIn** y que cualquier dueño de negocio entienda qué resolvés sin necesidad de conocimientos técnicos.
 
-## Características principales
+## Estructura en 4 secciones
 
-- **Simulador interactivo en vivo (`#demo`):** 3 módulos funcionales que demuestran UX operativa y manejo de estado en tiempo real:
-  - **Stock & Depósitos:** búsqueda instantánea, filtros por criticidad, ajuste rápido `+/-` con recálculo de valuación y alertas de reposición.
-  - **Facturación:** selección de cliente (Factura A/B), ítems configurables, cálculo de subtotal/IVA 21%/total y emisión de comprobante.
-  - **CRM & Pipeline:** avance de oportunidades entre etapas con recálculo en vivo de pipeline total y forecast ponderado.
-- **Casos de estudio con arquitectura (`#cases`):** detalle técnico en modal accesible (*Desafío → Solución → Módulos → Arquitectura → Impacto*).
-- **Contenido 100% editable y centralizado:** todo el perfil, links, métricas, proyectos y traducciones ES/EN viven en [`src/data/portfolio.ts`](src/data/portfolio.ts).
-- **Contacto conectado a Firebase Firestore (`/api/contact`):** validación estricta con **Zod**, protección anti-spam (honeypot + rate limit por IP), persistencia segura vía **Firebase Admin SDK** y notificaciones opcionales por correo (Resend) o webhook.
-- **Optimizado para LinkedIn y Vercel:** metadatos OpenGraph completos, tarjeta social dinámica `1200×630` (`/opengraph-image`) y headers de seguridad configurados en [`vercel.json`](vercel.json).
+1. **Propuesta de valor (`Hero`):** gancho directo orientado a dejar atrás planillas y desorden, botón principal para agendar charla y 3 beneficios claros.
+2. **Casos de éxito (`#cases`):** 3 casos breves con impacto medible en **Cafetería**, **Belleza y Estética**, e **Inversiones**.
+3. **Stack tecnológico (`#stack`):** explicación en lenguaje simple de **React**, **Firebase** y **Vercel** enfocada en lo que gana el cliente (velocidad, seguridad y estabilidad).
+4. **Acción y validación (`#contact`):** tarjeta destacada para reservar en tu agenda + formulario simple de contacto guardado en **Firebase Firestore** y registro de eventos de conversión (`leads` + `conversions` vía `/api/contact` y `/api/track`).
 
 ## Stack tecnológico
 
-- **Frontend:** Next.js 16 (App Router) · React 19 · TypeScript (`strict`) · Vanilla CSS (Design Tokens + CSS Modules)
-- **Backend y persistencia:** Next.js Route Handlers · Zod · Firebase Admin SDK (Firestore) · Resend / Webhook
+- **Frontend:** Next.js 16 (App Router) · React 19 · TypeScript (`strict`) · Vanilla CSS Modules
+- **Base de datos y conversiones:** Firebase Firestore (Admin SDK) + validación con Zod + notificaciones opcionales con Resend
 - **Hosting:** Vercel (zero-config desde GitHub)
 
-## Inicio rápido en local
+## Inicio rápido
 
 ```bash
 npm install
@@ -27,12 +23,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Abrí `http://localhost:3000` en tu navegador. Si todavía no configuraste las credenciales de Firebase, el formulario valida todo de punta a punta y opera en modo preview seguro sin romper la aplicación.
+## Personalización y despliegue
 
-## Personalización y despliegue en producción
-
-Seguí la guía paso a paso en **[DEPLOYMENT.md](./DEPLOYMENT.md)** para:
-1. Reemplazar los datos placeholder en `src/data/portfolio.ts` (nombre, LinkedIn, GitHub, email y casos reales).
-2. Configurar **Firebase Firestore**, publicar `firestore.rules` y generar la clave de Service Account.
-3. Activar notificaciones por email con **Resend** (opcional).
-4. Conectar este repositorio en **Vercel** y cargar las variables de entorno.
+1. Editá [`src/data/portfolio.ts`](src/data/portfolio.ts) con tu nombre, link de agenda (`calendar`), LinkedIn, GitHub y tus métricas reales.
+2. Seguí **[DEPLOYMENT.md](./DEPLOYMENT.md)** para configurar Firebase Firestore y desplegar en Vercel.
