@@ -81,9 +81,15 @@ export function Header() {
     event.preventDefault();
     setMenuOpen(false);
     setActiveSection(id);
+    if (id === "hero") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "#hero");
+      return;
+    }
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const top = target.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
       window.history.replaceState(null, "", `#${id}`);
     }
   };

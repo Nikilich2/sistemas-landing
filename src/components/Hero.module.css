@@ -1,8 +1,11 @@
 .hero {
   position: relative;
   overflow: hidden;
+  min-height: calc(100dvh - var(--header-height));
+  display: flex;
+  align-items: center;
   background-color: var(--bg-canvas);
-  padding: clamp(4.5rem, 8.5vw, 6.75rem) 0 clamp(4rem, 7vw, 5.5rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 5vw, 4.5rem);
 }
 
 .hero::before {
@@ -157,9 +160,15 @@
   }
 }
 
+@media (max-width: 860px) {
+  .hero {
+    min-height: calc(100svh - var(--header-height));
+  }
+}
+
 @media (max-width: 520px) {
   .hero {
-    padding: 3.5rem 0 3.25rem;
+    padding: 2.5rem 0 3rem;
   }
 
   .actions {

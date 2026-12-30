@@ -119,6 +119,10 @@
   color: var(--text-primary);
 }
 
+.navLink:focus-visible {
+  border-radius: var(--radius-full);
+}
+
 .navLinkActive {
   background-color: var(--glass-active);
   color: var(--text-primary);

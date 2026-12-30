@@ -10,7 +10,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -133,7 +133,8 @@ svg {
 }
 
 .section {
-  padding-block: clamp(4.75rem, 8.5vw, 7.25rem);
+  padding-top: clamp(2.75rem, 4.2vw, 3.5rem);
+  padding-bottom: clamp(4rem, 6vw, 5.25rem);
 }
 
 .tabular {
