@@ -15,9 +15,9 @@ Antes de desplegar en producción, abrí [`src/data/portfolio.ts`](src/data/port
    - `linkedin`: URL real de tu perfil de LinkedIn.
    - `github`: URL real de tu perfil de GitHub.
    - `email`: correo profesional de contacto directo.
-   - `cvUrl`: enlace a tu CV o dejar `"#contact"`.
+   - `calendar`: enlace a tu agenda (Calendly, Cal.com o Google Calendar) para reservar charlas.
 5. `siteUrl`: dominio final en producción (ej. `https://sistemas-landing.vercel.app` o tu dominio propio). Esta URL se usa para las tarjetas OpenGraph/LinkedIn.
-6. Revisá también los casos de estudio (`PORTFOLIO_CONTENT.es.cases.items` y `PORTFOLIO_CONTENT.en.cases.items`) si querés adaptarlos con tus métricas o proyectos propios.
+6. Revisá también los 3 casos de éxito (`cafetería`, `belleza` e `inversiones`) en `PORTFOLIO_CONTENT` para reflejar tus resultados reales.
 
 Luego guardá los cambios y subilos a tu repositorio en GitHub (`git add`, `git commit`, `git push`).
 
@@ -106,10 +106,12 @@ Si querés recibir un correo inmediato cada vez que alguien completa el formular
 
 Una vez publicada la URL en Vercel, realizá estas comprobaciones rápidas:
 
-1. **Formulario end-to-end:** completá el formulario de contacto en la sección `#contact` con datos de prueba.
-   - Si las variables de Firebase están bien configuradas, la tarjeta de confirmación mostrará la etiqueta **`FIRESTORE`** y un `REF` con el ID del documento.
-   - En Firebase Console → **Firestore Database → `leads`**, verificá que aparezca el nuevo documento con `createdAt`, `locale`, `systemType` y `source: "portfolio-landing"`.
-   - Si ves **`PREVIEW MODE`**, revisá que `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` y `FIREBASE_PRIVATE_KEY` estén cargadas en el entorno correcto en Vercel y realizá un **Redeploy**.
+1. **Formulario y conversiones end-to-end:** completá el formulario de contacto en `#contact` y probá el botón de tu agenda.
+   - Si las variables de Firebase están bien configuradas, la tarjeta de confirmación mostrará **`GUARDADO EN FIREBASE`** (o **`SAVED IN FIREBASE`**) y un `REF` con el ID del documento.
+   - En Firebase Console → **Firestore Database**, verificá las 2 colecciones:
+     - `leads`: contiene el mensaje completo (`name`, `email`, `systemType`, `message`, `createdAt`).
+     - `conversions`: registra cada `calendar_click` y `lead_submitted` para medir conversiones.
+   - Si ves **`MODO PREVIEW`**, revisá que `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` y `FIREBASE_PRIVATE_KEY` estén cargadas en Production en Vercel y hacé un **Redeploy**.
 2. **Notificación por email:** si configuraste Resend, verificá que haya llegado el correo con el resumen del lead y que al responder ("Reply") apunte al email del visitante (`reply_to`).
 3. **Headers de seguridad:** comprobá los headers aplicados por `vercel.json` ejecutando:
    ```bash
