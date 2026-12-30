@@ -42,9 +42,12 @@ export type CaseTabIcon =
   | "calendar"
   | "clients"
   | "payouts"
+  | "dashboard"
   | "portfolio"
   | "assets"
-  | "activity";
+  | "activity"
+  | "history"
+  | "wealth";
 
 export interface CaseAppTab {
   id: string;
@@ -67,6 +70,10 @@ export interface CaseStudy {
     label: string;
   }[];
   tabs: CaseAppTab[];
+  /** Si es true, oculta la tab bar sintética en móvil y superpone hotspots interactivos sobre la barra nativa de la captura */
+  hasNativeMobileNav?: boolean;
+  /** Color de fondo del status bar superior del teléfono para fundirse con el header real de la app */
+  nativeStatusBarBg?: string;
 }
 
 export interface StackItem {

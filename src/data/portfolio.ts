@@ -181,11 +181,13 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         },
         {
           id: "investments",
-          category: "Inversiones",
-          domainLabel: "inversiones.app",
-          title: "Cartera y rendimientos claros",
+          category: "Valora · Inversiones",
+          domainLabel: "valora.app",
+          title: "Valora — Cartera, IPC y patrimonio",
           summary:
-            "Activos, aportes, retiros y evolución mensual reunidos en un solo panel.",
+            "Seguimiento de inversiones en ARS/USD, rendimiento vs. inflación y patrimonio neto.",
+          hasNativeMobileNav: true,
+          nativeStatusBarBg: "#0D1929",
           metrics: [
             { value: "100%", label: "En un lugar" },
             { value: "1 clic", label: "Rendimiento" },
@@ -193,30 +195,43 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
           ],
           tabs: [
             {
-              id: "portfolio",
-              label: "Cartera",
-              icon: "portfolio",
-              // EDITAR: podés poner "/cases/investments-portfolio-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/investments-portfolio-desktop.png" cuando tengas tus capturas reales
+              id: "dashboard",
+              label: "Inicio",
+              icon: "dashboard",
+              mobileImage: "/cases/valora/mobile-dashboard.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-dashboard.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
-              id: "assets",
-              label: "Activos",
-              icon: "assets",
-              // EDITAR: podés poner "/cases/investments-assets-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/investments-assets-desktop.png" cuando tengas tus capturas reales
+              id: "portfolio",
+              label: "Cartera",
+              icon: "portfolio",
+              mobileImage: "/cases/valora/mobile-cartera.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-cartera.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
               id: "activity",
-              label: "Movimientos",
+              label: "Movim.",
               icon: "activity",
-              // EDITAR: podés poner "/cases/investments-activity-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/investments-activity-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/valora/mobile-movimientos.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-movimientos.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "history",
+              label: "Historial",
+              icon: "history",
+              mobileImage: "/cases/valora/mobile-historial.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-historial.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "wealth",
+              label: "Patrimonio",
+              icon: "wealth",
+              mobileImage: "/cases/valora/mobile-patrimonio.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-patrimonio.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
           ],
@@ -470,11 +485,13 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         },
         {
           id: "investments",
-          category: "Investments",
-          domainLabel: "inversiones.app",
-          title: "Clear portfolio & performance",
+          category: "Valora · Investments",
+          domainLabel: "valora.app",
+          title: "Valora — Portfolio, CPI & net worth",
           summary:
-            "Holdings, deposits, withdrawals, and monthly returns unified in one dashboard.",
+            "ARS/USD portfolio tracking, returns vs. inflation, and net worth in one place.",
+          hasNativeMobileNav: true,
+          nativeStatusBarBg: "#0D1929",
           metrics: [
             { value: "100%", label: "In one view" },
             { value: "1 click", label: "Real returns" },
@@ -482,30 +499,43 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
           ],
           tabs: [
             {
-              id: "portfolio",
-              label: "Portfolio",
-              icon: "portfolio",
-              // EDITAR: podés poner "/cases/investments-portfolio-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/investments-portfolio-desktop.png" cuando tengas tus capturas reales
+              id: "dashboard",
+              label: "Home",
+              icon: "dashboard",
+              mobileImage: "/cases/valora/mobile-dashboard.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-dashboard.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
-              id: "assets",
-              label: "Assets",
-              icon: "assets",
-              // EDITAR: podés poner "/cases/investments-assets-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/investments-assets-desktop.png" cuando tengas tus capturas reales
+              id: "portfolio",
+              label: "Portfolio",
+              icon: "portfolio",
+              mobileImage: "/cases/valora/mobile-cartera.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-cartera.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
               id: "activity",
               label: "Activity",
               icon: "activity",
-              // EDITAR: podés poner "/cases/investments-activity-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/investments-activity-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/valora/mobile-movimientos.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-movimientos.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "history",
+              label: "History",
+              icon: "history",
+              mobileImage: "/cases/valora/mobile-historial.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-historial.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "wealth",
+              label: "Net Worth",
+              icon: "wealth",
+              mobileImage: "/cases/valora/mobile-patrimonio.webp",
+              // EDITAR: podés poner "/cases/valora/desktop-patrimonio.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
           ],

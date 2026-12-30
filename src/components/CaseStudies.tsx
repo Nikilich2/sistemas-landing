@@ -4,7 +4,10 @@ import React, { useState } from "react";
 import {
   ArrowLeftRight,
   BadgeDollarSign,
+  CalendarClock,
   CalendarDays,
+  Landmark,
+  LayoutGrid,
   LineChart,
   Monitor,
   Package,
@@ -36,12 +39,18 @@ function TabIcon({ icon, size = 15 }: { icon: CaseTabIcon; size?: number }) {
       return <Users size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "payouts":
       return <BadgeDollarSign size={size} strokeWidth={1.85} aria-hidden="true" />;
+    case "dashboard":
+      return <LayoutGrid size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "portfolio":
       return <LineChart size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "assets":
       return <PieChart size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "activity":
       return <ArrowLeftRight size={size} strokeWidth={1.85} aria-hidden="true" />;
+    case "history":
+      return <CalendarClock size={size} strokeWidth={1.85} aria-hidden="true" />;
+    case "wealth":
+      return <Landmark size={size} strokeWidth={1.85} aria-hidden="true" />;
   }
 }
 
@@ -52,7 +61,7 @@ export function CaseStudies() {
   const [activeTabsByCase, setActiveTabsByCase] = useState<Record<string, string>>({
     cafe: "orders",
     beauty: "calendar",
-    investments: "portfolio",
+    investments: "dashboard",
   });
 
   const handleSelectTab = (caseId: string, tabId: string) => {
@@ -121,61 +130,136 @@ export function CaseStudies() {
               const currentTabId = activeTabsByCase[item.id] ?? item.tabs[0].id;
               const currentTab =
                 item.tabs.find((tab) => tab.id === currentTabId) ?? item.tabs[0];
+              const usesNativeNav = Boolean(
+                item.hasNativeMobileNav &&
+                  item.tabs.every(
+                    (tab) => tab.mobileImage && tab.mobileImage.trim().length > 0
+                  )
+              );
 
               return (
                 <Reveal key={item.id} delay={idx * 90}>
                   <article className={styles.phoneShowcaseItem}>
                     <div className={styles.phoneFrame}>
                       <div className={styles.phoneScreen}>
-                        <div className={styles.statusBar} aria-hidden="true">
+                        <div
+                          className={`${styles.statusBar} ${
+                            usesNativeNav ? styles.statusBarNative : ""
+                          }`}
+                          style={
+                            usesNativeNav && item.nativeStatusBarBg
+                              ? { backgroundColor: item.nativeStatusBarBg }
+                              : undefined
+                          }
+                          aria-hidden="true"
+                        >
                           <span className={`${styles.statusTime} tabular`}>9:41</span>
                           <span className={styles.dynamicIsland} />
-                          <span className={styles.statusAppLabel}>
-                            {item.category}
-                          </span>
+                          {!usesNativeNav && (
+                            <span className={styles.statusAppLabel}>
+                              {item.category}
+                            </span>
+                          )}
                         </div>
 
-                        <div
-                          className={styles.phoneViewport}
-                          role="tabpanel"
-                          aria-label={`${item.category} — ${currentTab.label}`}
-                        >
-                          <CaseAppScreen
-                            caseId={item.id}
-                            tabId={currentTab.id}
-                            mode="mobile"
-                            locale={locale}
-                            imageSrc={currentTab.mobileImage}
-                            alt={`${item.category} — ${currentTab.label}`}
-                          />
-                        </div>
+                        {usesNativeNav ? (
+                          <div
+                            className={styles.nativeScreenStage}
+                            role="tabpanel"
+                            aria-label={`${item.category} — ${currentTab.label}`}
+                          >
+                            {item.tabs.map((tab) => {
+                              const isActive = tab.id === currentTab.id;
+                              return (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  key={tab.id}
+                                  src={tab.mobileImage}
+                                  alt={`${item.category} — ${tab.label}`}
+                                  loading="eager"
+                                  decoding="async"
+                                  aria-hidden={!isActive}
+                                  className={`${styles.nativeLayerImg} ${
+                                    isActive ? styles.nativeLayerImgActive : ""
+                                  }`}
+                                />
+                              );
+                            })}
 
-                        <div
-                          className={styles.iosTabBar}
-                          role="tablist"
-                          aria-label={item.category}
-                        >
-                          {item.tabs.map((tab) => {
-                            const isActive = tab.id === currentTab.id;
-                            return (
-                              <button
-                                key={tab.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                className={`${styles.iosTabBtn} ${
-                                  isActive ? styles.iosTabBtnActive : ""
-                                }`}
-                                onClick={() => handleSelectTab(item.id, tab.id)}
-                              >
-                                <TabIcon icon={tab.icon} size={15} />
-                                <span className={styles.iosTabLabel}>
-                                  {tab.label}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
+                            <div
+                              className={styles.nativeHotspotBar}
+                              role="tablist"
+                              aria-label={item.category}
+                              style={{
+                                gridTemplateColumns: `repeat(${item.tabs.length}, minmax(0, 1fr))`,
+                              }}
+                            >
+                              {item.tabs.map((tab) => {
+                                const isActive = tab.id === currentTab.id;
+                                return (
+                                  <button
+                                    key={tab.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={isActive}
+                                    aria-label={tab.label}
+                                    title={tab.label}
+                                    className={styles.nativeHotspotBtn}
+                                    onClick={() =>
+                                      handleSelectTab(item.id, tab.id)
+                                    }
+                                  />
+                                );
+                              })}
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <div
+                              className={styles.phoneViewport}
+                              role="tabpanel"
+                              aria-label={`${item.category} — ${currentTab.label}`}
+                            >
+                              <CaseAppScreen
+                                caseId={item.id}
+                                tabId={currentTab.id}
+                                mode="mobile"
+                                locale={locale}
+                                imageSrc={currentTab.mobileImage}
+                                alt={`${item.category} — ${currentTab.label}`}
+                              />
+                            </div>
+
+                            <div
+                              className={styles.iosTabBar}
+                              role="tablist"
+                              aria-label={item.category}
+                            >
+                              {item.tabs.map((tab) => {
+                                const isActive = tab.id === currentTab.id;
+                                return (
+                                  <button
+                                    key={tab.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={isActive}
+                                    className={`${styles.iosTabBtn} ${
+                                      isActive ? styles.iosTabBtnActive : ""
+                                    }`}
+                                    onClick={() =>
+                                      handleSelectTab(item.id, tab.id)
+                                    }
+                                  >
+                                    <TabIcon icon={tab.icon} size={15} />
+                                    <span className={styles.iosTabLabel}>
+                                      {tab.label}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </>
+                        )}
                       </div>
                     </div>
 

@@ -79,6 +79,7 @@ export function CaseAppScreen({
   });
 
   const [portfolioRange, setPortfolioRange] = useState<PortfolioRange>("6M");
+  const [valoraCurrency, setValoraCurrency] = useState<"ARS" | "USD">("ARS");
 
   if (imageSrc && imageSrc.trim().length > 0) {
     return (
@@ -915,124 +916,116 @@ export function CaseAppScreen({
   }
 
   // =========================================================================
-  // 3. INVERSIONES (portfolio | assets | activity)
+  // 3. VALORA · INVERSIONES (dashboard | portfolio | activity | history | wealth)
   // =========================================================================
-  if (tabId === "portfolio") {
+  if (tabId === "dashboard") {
+    const isArs = valoraCurrency === "ARS";
     const series = PORTFOLIO_SERIES[portfolioRange];
     const ranges: { key: PortfolioRange; label: string }[] = [
       { key: "3M", label: "3M" },
       { key: "6M", label: "6M" },
       { key: "1Y", label: isEs ? "1A" : "1Y" },
     ];
-    const gradId = `inv-grad-${mode}-${portfolioRange}`;
+    const gradId = `valora-dash-${mode}-${portfolioRange}`;
 
     return (
       <div key={`${caseId}-${tabId}-${mode}`} className={rootClass}>
         <div className={styles.appHeader}>
           <div>
-            <h4 className={styles.appTitle}>
-              {isEs ? "Cartera total" : "Total Portfolio"}
-            </h4>
+            <h4 className={styles.appTitle}>Valora · Dashboard</h4>
             {isDesktop && (
               <p className={styles.appSubtitle}>
-                {isEs ? series.gainEs : series.gainEn}
+                {isEs ? "MEP $1.667,50 · Actualizado hoy" : "MEP $1,667.50 · Updated today"}
               </p>
             )}
           </div>
-          <div className={styles.rangeSwitch} role="group" aria-label="Timeframe">
-            {ranges.map((r) => (
+          <div className={styles.rangeSwitch} role="group" aria-label="Currency">
+            {(["ARS", "USD"] as const).map((curr) => (
               <button
-                key={r.key}
+                key={curr}
                 type="button"
-                onClick={() => setPortfolioRange(r.key)}
+                onClick={() => setValoraCurrency(curr)}
                 className={`${styles.rangeBtn} ${
-                  portfolioRange === r.key ? styles.rangeBtnActive : ""
+                  valoraCurrency === curr ? styles.rangeBtnActive : ""
                 }`}
               >
-                {r.label}
+                {curr}
               </button>
             ))}
           </div>
         </div>
 
-        {isDesktop ? (
-          <div className={styles.desktopGrid}>
-            <div className={`${styles.panel} ${styles.panelGrow}`}>
-              <div className={styles.appHeader}>
-                <span className={`${styles.heroFigure} tabular`}>US$ 48.250</span>
-                <span className={`${styles.pill} ${styles.pillSuccess} tabular`}>
-                  {series.delta}
+        <div className={styles.desktopGrid}>
+          <div className={styles.desktopCol}>
+            <div className={styles.kpiPair}>
+              <div className={styles.kpiCard}>
+                <span className={styles.kpiLabel}>
+                  {isEs ? "Total Invertido" : "Total Invested"}
+                </span>
+                <span className={`${styles.kpiValue} tabular`}>
+                  {isArs ? "$3.076.333" : "US$ 1.845"}
                 </span>
               </div>
-              <svg
-                viewBox="0 0 240 68"
-                preserveAspectRatio="none"
-                className={styles.sparkline}
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d={series.area} fill={`url(#${gradId})`} />
-                <path
-                  d={series.line}
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-                <circle cx="236" cy={series.endY} r="3.6" fill="var(--accent)" />
-              </svg>
+              <div className={styles.kpiCard}>
+                <span className={styles.kpiLabel}>
+                  {isEs ? "Ganancia Tenencias" : "Holdings Gain"}
+                </span>
+                <span className={`${styles.kpiValue} ${styles.amountPositive} tabular`}>
+                  {isArs ? "+$355.153" : "+US$ 213"}
+                </span>
+              </div>
             </div>
 
-            <div className={`${styles.panel} ${styles.panelGrow}`}>
-              <span className={styles.kpiLabel}>
-                {isEs ? "Distribución actual" : "Current allocation"}
-              </span>
-              <div className={styles.barGroup}>
-                <div className={styles.barRow}>
-                  <div className={styles.barMeta}>
-                    <span>{isEs ? "Renta fija" : "Fixed income"}</span>
-                    <span className="tabular">45%</span>
-                  </div>
-                  <div className={styles.track}>
-                    <div className={`${styles.fill} ${styles.fillAccent}`} style={{ width: "45%" }} />
-                  </div>
-                </div>
-                <div className={styles.barRow}>
-                  <div className={styles.barMeta}>
-                    <span>{isEs ? "Acciones / ETF" : "Equities / ETF"}</span>
-                    <span className="tabular">35%</span>
-                  </div>
-                  <div className={styles.track}>
-                    <div className={`${styles.fill} ${styles.fillSuccess}`} style={{ width: "35%" }} />
-                  </div>
-                </div>
-                <div className={styles.barRow}>
-                  <div className={styles.barMeta}>
-                    <span>{isEs ? "Liquidez USD" : "USD Cash"}</span>
-                    <span className="tabular">20%</span>
-                  </div>
-                  <div className={styles.track}>
-                    <div className={`${styles.fill} ${styles.fillAccent}`} style={{ width: "20%" }} />
-                  </div>
-                </div>
+            <div className={styles.kpiPair}>
+              <div className={styles.kpiCard}>
+                <span className={styles.kpiLabel}>
+                  {isEs ? "Fondo Emergencia" : "Emergency Fund"}
+                </span>
+                <span className={`${styles.kpiValue} tabular`}>
+                  {isArs ? "$1.172.859" : "US$ 703"}
+                </span>
               </div>
-              <p className={styles.hintLine}>
-                {isEs ? "Cambiá el período (3M / 6M / 1A)." : "Switch timeframe (3M / 6M / 1Y)."}
-              </p>
+              <div className={styles.kpiCard}>
+                <span className={styles.kpiLabel}>
+                  {isEs ? "Patrimonio Neto" : "Net Worth"}
+                </span>
+                <span className={`${styles.kpiValue} tabular`}>
+                  {isArs ? "$7.752.978" : "US$ 4.650"}
+                </span>
+              </div>
             </div>
+
+            <p className={styles.hintLine}>
+              {isEs
+                ? "Alterná entre ARS y USD en un clic."
+                : "Switch between ARS and USD in one click."}
+            </p>
           </div>
-        ) : (
+
           <div className={`${styles.panel} ${styles.panelGrow}`}>
             <div className={styles.appHeader}>
-              <span className={`${styles.heroFigure} tabular`}>US$ 48.250</span>
-              <span className={`${styles.pill} ${styles.pillSuccess} tabular`}>
-                {series.delta}
-              </span>
+              <div>
+                <span className={styles.kpiLabel}>
+                  {isEs ? "Evolución · Total Cartera" : "Evolution · Portfolio"}
+                </span>
+                <div className={`${styles.kpiValue} tabular`}>
+                  {isArs ? "$4.249.192" : "US$ 2.548"}
+                </div>
+              </div>
+              <div className={styles.rangeSwitch} role="group" aria-label="Timeframe">
+                {ranges.map((r) => (
+                  <button
+                    key={r.key}
+                    type="button"
+                    onClick={() => setPortfolioRange(r.key)}
+                    className={`${styles.rangeBtn} ${
+                      portfolioRange === r.key ? styles.rangeBtnActive : ""
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
             </div>
             <svg
               viewBox="0 0 240 68"
@@ -1054,40 +1047,26 @@ export function CaseAppScreen({
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
-              <circle cx="236" cy={series.endY} r="3.4" fill="var(--accent)" />
+              <circle cx="236" cy={series.endY} r="3.6" fill="var(--accent)" />
             </svg>
-            <div className={styles.mixGrid}>
-              <div className={styles.mixItem}>
-                <span className={styles.mixLabel}>
-                  {isEs ? "Renta fija" : "Fixed inc."}
-                </span>
-                <span className={`${styles.mixValue} tabular`}>45%</span>
-              </div>
-              <div className={styles.mixItem}>
-                <span className={styles.mixLabel}>
-                  {isEs ? "Acciones" : "Equities"}
-                </span>
-                <span className={`${styles.mixValue} tabular`}>35%</span>
-              </div>
-              <div className={styles.mixItem}>
-                <span className={styles.mixLabel}>
-                  {isEs ? "Liquidez" : "Cash"}
-                </span>
-                <span className={`${styles.mixValue} tabular`}>20%</span>
-              </div>
+            <div className={styles.summaryRow}>
+              <span>{isEs ? "Rendimiento período" : "Period return"}</span>
+              <strong className={`${styles.amountPositive} tabular`}>
+                {series.delta}
+              </strong>
             </div>
           </div>
-        )}
+        </div>
       </div>
     );
   }
 
-  if (tabId === "assets") {
+  if (tabId === "portfolio" || tabId === "assets") {
     const holdings = [
-      { code: "SPY", name: "S&P 500 ETF", share: "35%", value: "US$ 16.888", ret: "+18,2%" },
-      { code: "UST", name: isEs ? "Bonos del Tesoro" : "US Treasuries", share: "30%", value: "US$ 14.475", ret: "+5,4%" },
-      { code: "CORP", name: isEs ? "ON Corporativas" : "Corp. Bonds", share: "15%", value: "US$ 7.237", ret: "+8,1%" },
-      { code: "USD", name: isEs ? "Liquidez USD" : "USD Liquidity", share: "20%", value: "US$ 9.650", ret: "+4,2%" },
+      { code: "SPY", name: "CEDEAR S&P 500", share: "38%", value: "$1.168.900", ret: "+14,2%" },
+      { code: "AL30", name: isEs ? "Bonos Soberanos" : "Sovereign Bonds", share: "24%", value: "$738.320", ret: "+9,8%" },
+      { code: "ON", name: isEs ? "ON Corporativas USD" : "USD Corp. Bonds", share: "20%", value: "$615.266", ret: "+7,6%" },
+      { code: "FCI", name: isEs ? "Fondo Money Market" : "Money Market Fund", share: "18%", value: "$553.847", ret: "+4,1%" },
     ];
 
     return (
@@ -1095,71 +1074,20 @@ export function CaseAppScreen({
         <div className={styles.appHeader}>
           <div>
             <h4 className={styles.appTitle}>
-              {isEs ? "Activos en cartera" : "Portfolio Holdings"}
+              {isEs ? "Valora · Cartera" : "Valora · Portfolio"}
             </h4>
             {isDesktop && (
               <p className={styles.appSubtitle}>
-                {isEs ? "Valuación consolidada en dólares" : "Consolidated USD valuation"}
+                {isEs ? "Tenencias activas valuadas en ARS y USD MEP" : "Active holdings valued in ARS & USD MEP"}
               </p>
             )}
           </div>
-          <span className={`${styles.pill} ${styles.pillNeutral}`}>
-            {isEs ? "4 instrumentos" : "4 holdings"}
+          <span className={`${styles.pill} ${styles.pillSuccess} tabular`}>
+            +9,12%
           </span>
         </div>
 
-        {isDesktop ? (
-          <div className={styles.desktopGrid}>
-            <div className={styles.list}>
-              {holdings.map((h) => (
-                <div key={h.code} className={styles.row}>
-                  <div className={styles.rowLead}>
-                    <span className={styles.rowCode}>{h.code}</span>
-                    <div className={styles.rowMain}>
-                      <span className={styles.rowTitle}>{h.name}</span>
-                      <span className={styles.rowMeta}>
-                        {h.share} · {h.value}
-                      </span>
-                    </div>
-                  </div>
-                  <span className={`${styles.pill} ${styles.pillSuccess} tabular`}>
-                    {h.ret}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className={`${styles.panel} ${styles.panelGrow}`}>
-              <span className={styles.kpiLabel}>
-                {isEs ? "Exposición por moneda" : "Currency exposure"}
-              </span>
-              <div className={styles.barGroup}>
-                <div className={styles.barRow}>
-                  <div className={styles.barMeta}>
-                    <span>USD</span>
-                    <span className="tabular">88%</span>
-                  </div>
-                  <div className={styles.track}>
-                    <div className={`${styles.fill} ${styles.fillAccent}`} style={{ width: "88%" }} />
-                  </div>
-                </div>
-                <div className={styles.barRow}>
-                  <div className={styles.barMeta}>
-                    <span>ARS</span>
-                    <span className="tabular">12%</span>
-                  </div>
-                  <div className={styles.track}>
-                    <div className={`${styles.fill} ${styles.fillSuccess}`} style={{ width: "12%" }} />
-                  </div>
-                </div>
-              </div>
-              <div className={styles.summaryRow}>
-                <span>{isEs ? "Cuentas unificadas" : "Unified accounts"}</span>
-                <strong>3 brokers</strong>
-              </div>
-            </div>
-          </div>
-        ) : (
+        <div className={styles.desktopGrid}>
           <div className={styles.list}>
             {holdings.map((h) => (
               <div key={h.code} className={styles.row}>
@@ -1167,7 +1095,9 @@ export function CaseAppScreen({
                   <span className={styles.rowCode}>{h.code}</span>
                   <div className={styles.rowMain}>
                     <span className={styles.rowTitle}>{h.name}</span>
-                    <span className={styles.rowMeta}>{h.share}</span>
+                    <span className={styles.rowMeta}>
+                      {h.share} · {h.value}
+                    </span>
                   </div>
                 </div>
                 <span className={`${styles.pill} ${styles.pillSuccess} tabular`}>
@@ -1176,7 +1106,190 @@ export function CaseAppScreen({
               </div>
             ))}
           </div>
-        )}
+
+          <div className={`${styles.panel} ${styles.panelGrow}`}>
+            <span className={styles.kpiLabel}>
+              {isEs ? "Exposición por moneda" : "Currency exposure"}
+            </span>
+            <div className={styles.barGroup}>
+              <div className={styles.barRow}>
+                <div className={styles.barMeta}>
+                  <span>USD / CEDEAR</span>
+                  <span className="tabular">68%</span>
+                </div>
+                <div className={styles.track}>
+                  <div className={`${styles.fill} ${styles.fillAccent}`} style={{ width: "68%" }} />
+                </div>
+              </div>
+              <div className={styles.barRow}>
+                <div className={styles.barMeta}>
+                  <span>ARS / FCI</span>
+                  <span className="tabular">32%</span>
+                </div>
+                <div className={styles.track}>
+                  <div className={`${styles.fill} ${styles.fillSuccess}`} style={{ width: "32%" }} />
+                </div>
+              </div>
+            </div>
+            <div className={styles.summaryRow}>
+              <span>{isEs ? "Total invertido" : "Total invested"}</span>
+              <strong className="tabular">$3.076.333</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (tabId === "history") {
+    const months = [
+      {
+        month: isEs ? "Octubre '26" : "October '26",
+        meta: isEs ? "IPC +2,7%" : "CPI +2.7%",
+        perf: "+4,8%",
+        real: "+2,1% real",
+      },
+      {
+        month: isEs ? "Septiembre '26" : "September '26",
+        meta: isEs ? "IPC +3,1%" : "CPI +3.1%",
+        perf: "+5,2%",
+        real: "+2,0% real",
+      },
+      {
+        month: isEs ? "Agosto '26" : "August '26",
+        meta: isEs ? "IPC +3,4%" : "CPI +3.4%",
+        perf: "+3,9%",
+        real: "+0,5% real",
+      },
+      {
+        month: isEs ? "Julio '26" : "July '26",
+        meta: isEs ? "IPC +3,8%" : "CPI +3.8%",
+        perf: "+6,1%",
+        real: "+2,2% real",
+      },
+    ];
+
+    return (
+      <div key={`${caseId}-${tabId}-${mode}`} className={rootClass}>
+        <div className={styles.appHeader}>
+          <div>
+            <h4 className={styles.appTitle}>
+              {isEs ? "Historial · Rendimiento vs. IPC" : "History · Returns vs. CPI"}
+            </h4>
+            {isDesktop && (
+              <p className={styles.appSubtitle}>
+                {isEs ? "Comparativa mensual contra inflación oficial" : "Monthly benchmark against official inflation"}
+              </p>
+            )}
+          </div>
+          <span className={`${styles.pill} ${styles.pillSuccess}`}>
+            {isEs ? "Sobre IPC" : "Beats CPI"}
+          </span>
+        </div>
+
+        <div className={styles.desktopGrid}>
+          <div className={styles.list}>
+            {months.map((m) => (
+              <div key={m.month} className={styles.row}>
+                <div className={styles.rowMain}>
+                  <span className={styles.rowTitle}>{m.month}</span>
+                  <span className={styles.rowMeta}>
+                    {m.meta} · {m.real}
+                  </span>
+                </div>
+                <span className={`${styles.pill} ${styles.pillSuccess} tabular`}>
+                  {m.perf}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className={`${styles.panel} ${styles.panelGrow}`}>
+            <span className={styles.kpiLabel}>
+              {isEs ? "Rendimiento real acumulado" : "Cumulative real return"}
+            </span>
+            <div className={`${styles.heroFigure} ${styles.amountPositive} tabular`}>
+              +11,4%
+            </div>
+            <div className={styles.summaryRow}>
+              <span>{isEs ? "Cartera nominal 6M" : "6M nominal return"}</span>
+              <strong className="tabular">+32,6%</strong>
+            </div>
+            <div className={styles.summaryRow}>
+              <span>{isEs ? "Inflación IPC 6M" : "6M CPI inflation"}</span>
+              <strong className="tabular">+19,0%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (tabId === "wealth") {
+    const blocks = [
+      { label: isEs ? "Inversiones financieras" : "Financial investments", pct: 40, val: "$3.076.333" },
+      { label: isEs ? "Fondo de emergencia" : "Emergency fund", pct: 15, val: "$1.172.859" },
+      { label: isEs ? "Otros activos y liquidez" : "Other assets & cash", pct: 45, val: "$3.503.786" },
+    ];
+
+    return (
+      <div key={`${caseId}-${tabId}-${mode}`} className={rootClass}>
+        <div className={styles.appHeader}>
+          <div>
+            <h4 className={styles.appTitle}>
+              {isEs ? "Patrimonio Neto" : "Net Worth"}
+            </h4>
+            {isDesktop && (
+              <p className={styles.appSubtitle}>
+                {isEs ? "Consolidado de activos, liquidez y pasivos" : "Consolidated assets, liquidity & liabilities"}
+              </p>
+            )}
+          </div>
+          <span className={`${styles.pill} ${styles.pillSuccess}`}>
+            {isEs ? "Sin pasivos" : "Zero debt"}
+          </span>
+        </div>
+
+        <div className={styles.desktopGrid}>
+          <div className={`${styles.panel} ${styles.panelGrow}`}>
+            <span className={styles.kpiLabel}>
+              {isEs ? "Composición del patrimonio" : "Net worth breakdown"}
+            </span>
+            <div className={styles.barGroup}>
+              {blocks.map((b) => (
+                <div key={b.label} className={styles.barRow}>
+                  <div className={styles.barMeta}>
+                    <span>{b.label}</span>
+                    <span className="tabular">{b.val}</span>
+                  </div>
+                  <div className={styles.track}>
+                    <div
+                      className={`${styles.fill} ${styles.fillAccent}`}
+                      style={{ width: `${b.pct}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className={`${styles.panel} ${styles.panelGrow}`}>
+            <div>
+              <span className={styles.kpiLabel}>
+                {isEs ? "Patrimonio neto total" : "Total net worth"}
+              </span>
+              <div className={`${styles.heroFigure} tabular`}>$7.752.978</div>
+            </div>
+            <div className={styles.summaryRow}>
+              <span>{isEs ? "Equivalente USD MEP" : "USD MEP equivalent"}</span>
+              <strong className="tabular">US$ 4.650</strong>
+            </div>
+            <div className={styles.summaryRow}>
+              <span>{isEs ? "Pasivos registrados" : "Total liabilities"}</span>
+              <strong className="tabular">$0</strong>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -1185,26 +1298,26 @@ export function CaseAppScreen({
   const moves = [
     {
       title: isEs ? "Aporte mensual" : "Monthly deposit",
-      date: isEs ? "14 Mar · Cuenta USD" : "Mar 14 · USD Account",
-      amount: "+US$ 1.500",
+      date: isEs ? "14 Oct · Cuenta MEP" : "Oct 14 · MEP Account",
+      amount: "+$450.000",
       positive: true,
     },
     {
-      title: isEs ? "Dividendo S&P 500" : "S&P 500 Dividend",
-      date: isEs ? "10 Mar · Rendimiento" : "Mar 10 · Yield",
-      amount: "+US$ 185",
-      positive: true,
-    },
-    {
-      title: isEs ? "Compra Bonos UST" : "UST Bond Purchase",
-      date: isEs ? "04 Mar · Rebalanceo" : "Mar 04 · Rebalance",
-      amount: "US$ 2.000",
+      title: isEs ? "Compra CEDEAR SPY" : "CEDEAR SPY Buy",
+      date: isEs ? "10 Oct · Cartera" : "Oct 10 · Portfolio",
+      amount: "$320.000",
       positive: false,
     },
     {
-      title: isEs ? "Retiro parcial" : "Partial withdrawal",
-      date: isEs ? "28 Feb · Banco" : "Feb 28 · Bank",
-      amount: "-US$ 600",
+      title: isEs ? "Cupón ON Corporativa" : "Corp. Bond Coupon",
+      date: isEs ? "04 Oct · Rendimiento" : "Oct 04 · Yield",
+      amount: "+US$ 42,50",
+      positive: true,
+    },
+    {
+      title: isEs ? "Rescate Fondo FCI" : "MMF Redemption",
+      date: isEs ? "28 Sep · Liquidez" : "Sep 28 · Liquidity",
+      amount: "-$120.000",
       positive: false,
     },
   ];
@@ -1218,7 +1331,7 @@ export function CaseAppScreen({
           </h4>
           {isDesktop && (
             <p className={styles.appSubtitle}>
-              {isEs ? "Aportes, dividendos y retiros registrados" : "Deposits, dividends & withdrawals log"}
+              {isEs ? "Aportes, compras, cupones y rescates" : "Deposits, buys, coupons & withdrawals"}
             </p>
           )}
         </div>
@@ -1227,46 +1340,7 @@ export function CaseAppScreen({
         </span>
       </div>
 
-      {isDesktop ? (
-        <div className={styles.desktopGrid}>
-          <div className={styles.list}>
-            {moves.map((m) => (
-              <div key={m.title} className={styles.row}>
-                <div className={styles.rowMain}>
-                  <span className={styles.rowTitle}>{m.title}</span>
-                  <span className={styles.rowMeta}>{m.date}</span>
-                </div>
-                <span
-                  className={`${styles.rowAmount} tabular ${
-                    m.positive ? styles.amountPositive : styles.amountNegative
-                  }`}
-                >
-                  {m.amount}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className={`${styles.panel} ${styles.panelGrow}`}>
-            <span className={styles.kpiLabel}>
-              {isEs ? "Flujo neto del trimestre" : "Quarterly net flow"}
-            </span>
-            <div className={`${styles.heroFigure} tabular`}>+US$ 4.790</div>
-            <div className={styles.summaryRow}>
-              <span>{isEs ? "Aportes" : "Deposits"}</span>
-              <strong className="tabular">+US$ 4.500</strong>
-            </div>
-            <div className={styles.summaryRow}>
-              <span>{isEs ? "Rendimientos" : "Dividends"}</span>
-              <strong className="tabular">+US$ 890</strong>
-            </div>
-            <div className={styles.summaryRow}>
-              <span>{isEs ? "Retiros" : "Withdrawals"}</span>
-              <strong className="tabular">-US$ 600</strong>
-            </div>
-          </div>
-        </div>
-      ) : (
+      <div className={styles.desktopGrid}>
         <div className={styles.list}>
           {moves.map((m) => (
             <div key={m.title} className={styles.row}>
@@ -1284,7 +1358,26 @@ export function CaseAppScreen({
             </div>
           ))}
         </div>
-      )}
+
+        <div className={`${styles.panel} ${styles.panelGrow}`}>
+          <span className={styles.kpiLabel}>
+            {isEs ? "Flujo neto del mes" : "Monthly net flow"}
+          </span>
+          <div className={`${styles.heroFigure} tabular`}>+$400.860</div>
+          <div className={styles.summaryRow}>
+            <span>{isEs ? "Aportes" : "Deposits"}</span>
+            <strong className="tabular">+$450.000</strong>
+          </div>
+          <div className={styles.summaryRow}>
+            <span>{isEs ? "Cupones / Renta" : "Coupons / Yield"}</span>
+            <strong className="tabular">+$70.860</strong>
+          </div>
+          <div className={styles.summaryRow}>
+            <span>{isEs ? "Rescates" : "Withdrawals"}</span>
+            <strong className="tabular">-$120.000</strong>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
