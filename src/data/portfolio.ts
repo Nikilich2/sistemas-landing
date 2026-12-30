@@ -88,68 +88,43 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
     },
     cases: {
       sectionLabel: "Casos de éxito",
-      title: "Tres sistemas reales y el impacto concreto en cada negocio",
-      subtitle:
-        "Ejemplos claros de cómo pasar del trabajo manual y el desorden a tener todo bajo control.",
-      beforeLabel: "El problema",
-      afterLabel: "Lo que se logró",
-      includesLabel: "Qué incluye",
+      title: "Tres sistemas reales, resultados concretos.",
+      subtitle: "Del trabajo manual al control diario en un solo lugar.",
       items: [
         {
           id: "cafe",
           category: "Cafetería",
-          title: "Pedidos rápidos, caja diaria y control de insumos",
-          problem:
-            "En hora pico se demoraban los pedidos, se perdían anotaciones y cerrar la caja al final del día llevaba más de una hora con diferencias.",
-          solution:
-            "Sistema ágil de toma de pedidos y caja conectado al descuento automático de café, leche e insumos con alertas cuando falta stock.",
+          title: "Pedidos, caja y control de insumos",
+          summary:
+            "Toma de pedidos ágil con cierre de caja rápido y alertas automáticas de stock.",
           metrics: [
-            { value: "-60%", label: "Tiempo al cerrar caja" },
-            { value: "2×", label: "Más rápido en hora pico" },
-            { value: "0", label: "Quiebres sorpresa de stock" },
-          ],
-          includes: [
-            "Toma de pedidos y cobro en 3 clics",
-            "Aviso automático de insumos bajos",
-            "Resumen diario de ventas y ganancia",
+            { value: "-60%", label: "Cierre de caja" },
+            { value: "2×", label: "Hora pico" },
+            { value: "0", label: "Faltantes" },
           ],
         },
         {
           id: "beauty",
           category: "Belleza y Estética",
-          title: "Agenda de turnos, clientes y comisiones del equipo",
-          problem:
-            "Turnos superpuestos por WhatsApp, clientes que olvidaban su cita y horas perdidas calculando a mano qué cobraba cada profesional.",
-          solution:
-            "Agenda visual por profesional, recordatorios automáticos antes del turno, ficha de cada cliente y cálculo automático de caja y comisiones.",
+          title: "Agenda, clientes y comisiones",
+          summary:
+            "Turnos por profesional con recordatorios automáticos y liquidación del equipo.",
           metrics: [
-            { value: "-45%", label: "Ausencias de clientes" },
-            { value: "5 hs", label: "Ahorradas por semana" },
-            { value: "+28%", label: "Turnos mejor aprovechados" },
-          ],
-          includes: [
-            "Agenda clara por día y profesional",
-            "Historial de servicios de cada cliente",
-            "Liquidación automática de comisiones",
+            { value: "-45%", label: "Ausencias" },
+            { value: "5 hs/sem", label: "Ahorradas" },
+            { value: "+28%", label: "Ocupación" },
           ],
         },
         {
           id: "investments",
           category: "Inversiones",
-          title: "Seguimiento claro de cartera, movimientos y rendimientos",
-          problem:
-            "Inversiones repartidas en distintas cuentas y planillas que había que actualizar a mano, sin ver rápido cuánto se ganaba o perdía realmente.",
-          solution:
-            "Panel ordenado que reúne activos, aportes, retiros y evolución mensual en un solo lugar, con reportes listos para revisar en segundos.",
+          title: "Cartera y rendimientos claros",
+          summary:
+            "Activos, aportes, retiros y evolución mensual reunidos en un solo panel.",
           metrics: [
-            { value: "100%", label: "Visibilidad en un solo lugar" },
-            { value: "1 clic", label: "Para ver el rendimiento real" },
-            { value: "-80%", label: "Tiempo cargando planillas" },
-          ],
-          includes: [
-            "Resumen claro de cartera y evolución",
-            "Registro ordenado de aportes y retiros",
-            "Reportes simples listos para compartir",
+            { value: "100%", label: "En un lugar" },
+            { value: "1 clic", label: "Rendimiento" },
+            { value: "-80%", label: "Planillas" },
           ],
         },
       ],
@@ -308,68 +283,43 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
     },
     cases: {
       sectionLabel: "Success cases",
-      title: "Three real systems and their measurable impact",
-      subtitle:
-        "Straightforward examples of turning manual work and chaos into daily clarity.",
-      beforeLabel: "The problem",
-      afterLabel: "The outcome",
-      includesLabel: "What it includes",
+      title: "Three real systems, concrete results.",
+      subtitle: "From manual spreadsheets to daily clarity in one place.",
       items: [
         {
           id: "cafe",
           category: "Coffee Shop",
-          title: "Fast ordering, daily cash register & ingredient tracking",
-          problem:
-            "Rush hours created order bottlenecks, lost tickets, and over an hour of manual cash reconciliation every evening.",
-          solution:
-            "Streamlined order & register system linked to automatic ingredient deduction with low-stock alerts before items run out.",
+          title: "Orders, register & stock control",
+          summary:
+            "Fast order entry with quick cash closing and automatic low-stock alerts.",
           metrics: [
-            { value: "-60%", label: "Cash closing time" },
-            { value: "2×", label: "Faster rush-hour flow" },
-            { value: "0", label: "Surprise stockouts" },
-          ],
-          includes: [
-            "3-click order entry and checkout",
-            "Automatic low-ingredient alerts",
-            "Daily sales and margin summary",
+            { value: "-60%", label: "Cash closing" },
+            { value: "2×", label: "Rush hour" },
+            { value: "0", label: "Stockouts" },
           ],
         },
         {
           id: "beauty",
           category: "Beauty & Wellness",
-          title: "Appointment calendar, client cards & staff commissions",
-          problem:
-            "Double-booked WhatsApp appointments, frequent no-shows, and hours spent manually calculating team commissions.",
-          solution:
-            "Visual calendar per specialist, automatic reminders before appointments, client history, and instant commission payouts.",
+          title: "Bookings, clients & commissions",
+          summary:
+            "Visual staff calendar with automatic reminders and instant team payouts.",
           metrics: [
-            { value: "-45%", label: "Client no-shows" },
-            { value: "5 hrs", label: "Saved every week" },
-            { value: "+28%", label: "Better schedule fill" },
-          ],
-          includes: [
-            "Clear daily calendar per specialist",
-            "Service history for every client",
-            "Automated staff commission totals",
+            { value: "-45%", label: "No-shows" },
+            { value: "5 hrs/wk", label: "Saved" },
+            { value: "+28%", label: "Schedule fill" },
           ],
         },
         {
           id: "investments",
           category: "Investments",
-          title: "Clear portfolio tracking, cash flows & performance",
-          problem:
-            "Holdings spread across accounts and manual spreadsheets made it slow to see real returns at a glance.",
-          solution:
-            "Clean dashboard uniting holdings, deposits, withdrawals, and monthly performance in one place with instant reports.",
+          title: "Clear portfolio & performance",
+          summary:
+            "Holdings, deposits, withdrawals, and monthly returns unified in one dashboard.",
           metrics: [
-            { value: "100%", label: "All accounts in one view" },
-            { value: "1 click", label: "To check real returns" },
-            { value: "-80%", label: "Less manual spreadsheet work" },
-          ],
-          includes: [
-            "Clear portfolio & performance overview",
-            "Structured deposit & withdrawal log",
-            "Simple share-ready summaries",
+            { value: "100%", label: "In one view" },
+            { value: "1 click", label: "Real returns" },
+            { value: "-80%", label: "Spreadsheets" },
           ],
         },
       ],

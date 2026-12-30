@@ -1,6 +1,5 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { CasePreview } from "./CasePreview";
 import { Reveal } from "./Reveal";
@@ -40,6 +39,7 @@ export function CaseStudies() {
                 <CasePreview id={item.id} locale={locale} />
 
                 <h3 className={styles.cardTitle}>{item.title}</h3>
+                <p className={styles.cardSummary}>{item.summary}</p>
 
                 <div className={styles.impactStrip}>
                   {item.metrics.map((metric) => (
@@ -50,39 +50,6 @@ export function CaseStudies() {
                       <span className={styles.impactLabel}>{metric.label}</span>
                     </div>
                   ))}
-                </div>
-
-                <div className={styles.storyBlock}>
-                  <div className={styles.storyRow}>
-                    <span className={styles.storyTag}>{t.cases.beforeLabel}</span>
-                    <p className={styles.storyText}>{item.problem}</p>
-                  </div>
-
-                  <div className={styles.storyRow}>
-                    <span className={`${styles.storyTag} ${styles.storyTagAfter}`}>
-                      {t.cases.afterLabel}
-                    </span>
-                    <p className={styles.storyText}>{item.solution}</p>
-                  </div>
-                </div>
-
-                <div className={styles.includesBlock}>
-                  <span className={styles.includesLabel}>
-                    {t.cases.includesLabel}
-                  </span>
-                  <ul className={styles.includesList}>
-                    {item.includes.map((point) => (
-                      <li key={point} className={styles.includesItem}>
-                        <Check
-                          size={15}
-                          strokeWidth={2.2}
-                          className={styles.checkIcon}
-                          aria-hidden="true"
-                        />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </article>
             </Reveal>

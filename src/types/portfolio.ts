@@ -39,13 +39,11 @@ export interface CaseStudy {
   id: string;
   category: string;
   title: string;
-  problem: string;
-  solution: string;
+  summary: string;
   metrics: {
     value: string;
     label: string;
   }[];
-  includes: string[];
 }
 
 export interface StackItem {
@@ -92,9 +90,6 @@ export interface PortfolioDictionary {
     sectionLabel: string;
     title: string;
     subtitle: string;
-    beforeLabel: string;
-    afterLabel: string;
-    includesLabel: string;
     items: CaseStudy[];
   };
   stack: {
