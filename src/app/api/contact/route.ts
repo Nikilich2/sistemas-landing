@@ -3,7 +3,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import type { ContactApiResponse, Locale } from "@/types/portfolio";
 import { formatZodFieldErrors, leadSchema } from "@/lib/validation";
-import { getFirestoreDb, isFirebaseConfigured } from "@/lib/firebase-admin";
+import {
+  getFirebaseDiagnostics,
+  getFirestoreDb,
+  isFirebaseConfigured,
+} from "@/lib/firebase-admin";
 import { sendLeadNotification } from "@/lib/notifications";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -230,7 +234,8 @@ export async function POST(request: NextRequest) {
     } catch (error) {
       console.error(
         "[api/contact] Firestore write failed:",
-        error instanceof Error ? error.message : "unknown"
+        error instanceof Error ? error.message : "unknown",
+        getFirebaseDiagnostics()
       );
       return jsonResponse({ ok: false, error: API_MESSAGES[locale].serverError }, 500);
     }

@@ -21,11 +21,15 @@ interface FirebaseAdminEnv {
 }
 
 /**
- * Strips accidental whitespace, trailing commas (when copied directly from
- * a JSON file), and matching outer quotes.
+ * Strips accidental whitespace, JSON key labels (e.g. `"project_id":`),
+ * trailing commas, and matching outer quotes.
  */
-function cleanEnvValue(raw: string): string {
+function cleanEnvValue(raw: string, jsonKeyPrefix?: string): string {
   let value = raw.trim();
+  if (jsonKeyPrefix) {
+    const prefixRegex = new RegExp(`^["']?${jsonKeyPrefix}["']?\\s*:\\s*`, "i");
+    value = value.replace(prefixRegex, "").trim();
+  }
   if (value.endsWith(",")) {
     value = value.slice(0, -1).trim();
   }
@@ -39,14 +43,52 @@ function cleanEnvValue(raw: string): string {
 }
 
 function normalizePrivateKey(rawKey: string): string {
-  const cleaned = cleanEnvValue(rawKey);
+  const cleaned = cleanEnvValue(rawKey, "private_key");
   return cleaned
     .replace(/\\\\n/g, "\n")
     .replace(/\\n/g, "\n")
     .replace(/\r\n/g, "\n");
 }
 
+function readFromServiceAccountJson(): FirebaseAdminEnv | null {
+  const rawJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+  if (!rawJson) return null;
+
+  try {
+    const decoded = rawJson.startsWith("{")
+      ? rawJson
+      : Buffer.from(rawJson, "base64").toString("utf8");
+    const parsed = JSON.parse(decoded) as Record<string, unknown>;
+    const projectId =
+      typeof parsed.project_id === "string" ? parsed.project_id.trim() : "";
+    const clientEmail =
+      typeof parsed.client_email === "string" ? parsed.client_email.trim() : "";
+    const privateKey =
+      typeof parsed.private_key === "string"
+        ? normalizePrivateKey(parsed.private_key)
+        : "";
+    const databaseId = process.env.FIREBASE_DATABASE_ID
+      ? cleanEnvValue(process.env.FIREBASE_DATABASE_ID)
+      : undefined;
+
+    if (!projectId || !clientEmail || !privateKey.includes("BEGIN PRIVATE KEY")) {
+      return null;
+    }
+
+    return { projectId, clientEmail, privateKey, databaseId };
+  } catch (err) {
+    console.error(
+      "[firebase-admin] Failed to parse FIREBASE_SERVICE_ACCOUNT_JSON:",
+      err instanceof Error ? err.message : "unknown"
+    );
+    return null;
+  }
+}
+
 function readFirebaseEnv(): FirebaseAdminEnv | null {
+  const fromJson = readFromServiceAccountJson();
+  if (fromJson) return fromJson;
+
   const rawProjectId = process.env.FIREBASE_PROJECT_ID;
   const rawClientEmail = process.env.FIREBASE_CLIENT_EMAIL;
   const rawPrivateKey = process.env.FIREBASE_PRIVATE_KEY;
@@ -55,8 +97,8 @@ function readFirebaseEnv(): FirebaseAdminEnv | null {
     return null;
   }
 
-  const projectId = cleanEnvValue(rawProjectId);
-  const clientEmail = cleanEnvValue(rawClientEmail);
+  const projectId = cleanEnvValue(rawProjectId, "project_id");
+  const clientEmail = cleanEnvValue(rawClientEmail, "client_email");
   const privateKey = normalizePrivateKey(rawPrivateKey);
   const databaseId = process.env.FIREBASE_DATABASE_ID
     ? cleanEnvValue(process.env.FIREBASE_DATABASE_ID)
@@ -71,6 +113,27 @@ function readFirebaseEnv(): FirebaseAdminEnv | null {
     clientEmail,
     privateKey,
     databaseId: databaseId || undefined,
+  };
+}
+
+/**
+ * Returns non-secret structural diagnostics for server-side logs on auth errors.
+ */
+export function getFirebaseDiagnostics(): Record<string, unknown> {
+  const env = readFirebaseEnv();
+  if (!env) return { configured: false };
+  const emailParts = env.clientEmail.split("@");
+  return {
+    configured: true,
+    source: process.env.FIREBASE_SERVICE_ACCOUNT_JSON ? "json" : "individual_vars",
+    projectId: env.projectId,
+    clientEmailDomain: emailParts[1] ?? "invalid",
+    clientEmailLooksValid:
+      emailParts.length === 2 && emailParts[1].endsWith(".iam.gserviceaccount.com"),
+    privateKeyLines: env.privateKey.split("\n").length,
+    privateKeyHasBegin: env.privateKey.includes("-----BEGIN PRIVATE KEY-----"),
+    privateKeyHasEnd: env.privateKey.includes("-----END PRIVATE KEY-----"),
+    privateKeyLength: env.privateKey.length,
   };
 }
 
@@ -113,7 +176,8 @@ function getOrInitializeApp(): { app: App; databaseId?: string } | null {
 
     console.error(
       "[firebase-admin] Initialization failed:",
-      error instanceof Error ? error.message : "Unknown initialization error"
+      error instanceof Error ? error.message : "Unknown initialization error",
+      getFirebaseDiagnostics()
     );
     return null;
   }
@@ -146,7 +210,6 @@ export function getFirestoreDb(): Firestore | null {
     cachedDb = db;
     return db;
   } catch (error) {
-    // If Firestore was already initialized on this app instance, reuse it
     try {
       const db = resolved.databaseId
         ? getFirestore(resolved.app, resolved.databaseId)
