@@ -11,12 +11,12 @@ export function ParticleBackdrop() {
   return (
     <div className={styles.backdrop} aria-hidden="true">
       <Floating3DParticles
-        color={isLight ? "#0071E3" : "#4CA6FF"}
-        opacity={isLight ? 0.22 : 0.34}
-        quantity={260}
-        size={3.6}
-        drift={0.45}
-        depth={0.62}
+        color={isLight ? "#0055B8" : "#4CA6FF"}
+        opacity={isLight ? 0.55 : 0.42}
+        quantity={280}
+        size={4.2}
+        drift={0.48}
+        depth={0.65}
       />
     </div>
   );

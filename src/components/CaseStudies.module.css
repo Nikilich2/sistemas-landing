@@ -1,7 +1,10 @@
 section.section {
   position: relative;
-  z-index: 1;
-  background-color: transparent;
+  z-index: 2;
+  background-color: var(--bg-canvas);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--curtain-shadow-both);
   min-height: calc(100dvh - var(--header-height));
   display: flex;
   align-items: center;
@@ -55,9 +58,7 @@ section.section {
   display: flex;
   flex-direction: column;
   padding: 1.45rem 1.5rem;
-  background-color: var(--window-card-bg);
-  backdrop-filter: saturate(160%) blur(18px);
-  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  background-color: var(--curtain-card-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow:
@@ -126,7 +127,7 @@ section.section {
   gap: 0.55rem;
   padding: 0.88rem 0.95rem;
   border-radius: var(--radius-md);
-  background-color: var(--bg-surface-subtle);
+  background-color: var(--curtain-inner-bg);
   border: 1px solid var(--border-subtle);
 }
 

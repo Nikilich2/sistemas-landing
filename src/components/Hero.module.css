@@ -1,13 +1,11 @@
 .hero {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   overflow: hidden;
   min-height: calc(100dvh - var(--header-height));
   display: flex;
   align-items: center;
-  background-color: var(--bg-canvas);
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: var(--curtain-shadow);
+  background-color: transparent;
   padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 5vw, 4.5rem);
 }
 
@@ -97,7 +95,9 @@
   align-items: center;
   gap: 0.95rem;
   padding: 1.1rem 1.3rem;
-  background: var(--card-surface-gradient);
+  background: var(--window-card-bg);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow:
