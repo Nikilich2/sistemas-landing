@@ -432,6 +432,19 @@ section.section {
   }
 }
 
+@media (max-width: 780px) {
+  .leftColumn,
+  .formTitle {
+    display: none;
+  }
+
+  .formCard {
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 600px) {
   .fieldRow {
     grid-template-columns: 1fr;

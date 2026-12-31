@@ -27,7 +27,7 @@
 
 @media (max-width: 640px) {
   .bottom {
-    padding-block: 1.25rem;
+    padding-block: 1.25rem 4.25rem;
   }
 
   .bottomInner {
