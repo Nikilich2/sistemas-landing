@@ -11,7 +11,7 @@ const trackSchema = z.object({
     "github_click",
     "email_click",
   ]),
-  source: z.enum(["hero", "contact", "footer"]),
+  source: z.enum(["hero", "contact", "footer", "floating"]),
   locale: z.enum(["es", "en"]).default("es"),
 });
 

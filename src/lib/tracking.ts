@@ -11,7 +11,7 @@ export type ConversionEventName =
 
 export interface ConversionPayload {
   event: ConversionEventName;
-  source: "hero" | "contact" | "footer";
+  source: "hero" | "contact" | "footer" | "floating";
   locale: Locale;
 }
 

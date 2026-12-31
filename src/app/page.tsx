@@ -4,6 +4,7 @@ import { CaseStudies } from "@/components/CaseStudies";
 import { TechStack } from "@/components/TechStack";
 import ContactSection from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { ParticleBackdrop } from "@/components/ParticleBackdrop";
 
 export default function HomePage() {
@@ -18,6 +19,7 @@ export default function HomePage() {
         <ContactSection />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }
