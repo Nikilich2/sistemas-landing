@@ -103,22 +103,13 @@ export function Header() {
 
       <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
         <div className={`container ${styles.inner}`}>
-          {/* Izquierda: Logo Khipu */}
+          {/* Izquierda: Marca Khipu */}
           <a
             href="#hero"
             className={styles.brand}
             onClick={(e) => handleNavClick(e, "hero")}
             aria-label={profile.name}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/khipu-mark.webp"
-              alt=""
-              width={34}
-              height={34}
-              className={styles.logoMark}
-              aria-hidden="true"
-            />
             <span className={styles.brandName}>{profile.name}</span>
           </a>
 

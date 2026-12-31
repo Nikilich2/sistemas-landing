@@ -47,28 +47,19 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.25rem 0.45rem 0.25rem 0.25rem;
-  border-radius: var(--radius-full);
+  padding: 0.25rem 0.2rem;
+  border-radius: var(--radius-sm);
   transition: opacity 160ms var(--ease-out);
 }
 
 .brand:hover {
-  opacity: 0.8;
-}
-
-.logoMark {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  object-fit: contain;
-  display: block;
+  opacity: 0.78;
 }
 
 .brandName {
-  font-size: 1.08rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.032em;
   color: var(--text-primary);
   white-space: nowrap;
 }
