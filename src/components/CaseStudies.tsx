@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import {
   ArrowLeftRight,
   BadgeDollarSign,
+  BookOpen,
   CalendarClock,
   CalendarDays,
   Landmark,
@@ -30,6 +31,10 @@ function TabIcon({ icon, size = 15 }: { icon: CaseTabIcon; size?: number }) {
   switch (icon) {
     case "orders":
       return <ShoppingBag size={size} strokeWidth={1.85} aria-hidden="true" />;
+    case "tables":
+      return <LayoutGrid size={size} strokeWidth={1.85} aria-hidden="true" />;
+    case "menu":
+      return <BookOpen size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "cash":
       return <Wallet size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "stock":
@@ -62,7 +67,7 @@ export function CaseStudies() {
   const [mode, setMode] = useState<ShowcaseMode>("mobile");
   const [selectedCaseId, setSelectedCaseId] = useState<string>("cafe");
   const [activeTabsByCase, setActiveTabsByCase] = useState<Record<string, string>>({
-    cafe: "orders",
+    cafe: "tables",
     beauty: "calendar",
     investments: "dashboard",
   });

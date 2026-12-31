@@ -91,33 +91,33 @@ export function CaseAppScreen({
   const rootClass = `${styles.screen} ${isDesktop ? styles.screenDesktop : ""}`;
 
   // =========================================================================
-  // 1. CAFETERÍA (orders | cash | stock)
+  // 1. CALU · CAFETERÍA (orders | tables | menu | cash)
   // =========================================================================
   if (caseId === "cafe") {
     if (tabId === "orders") {
       const orders = [
         {
           id: "104",
-          items: isEs ? "2× Flat White · Medialuna" : "2× Flat White · Croissant",
+          items: isEs ? "2× Flat White · Cookies nuez" : "2× Flat White · Walnut Cookie",
           channel: isEs ? "Mesa 4" : "Table 4",
           total: "$9.800",
         },
         {
           id: "105",
-          items: isEs ? "Latte + Tostado" : "Latte + Grilled Toast",
-          channel: isEs ? "Barra" : "Counter",
-          total: "$8.400",
+          items: isEs ? "Latte + Sanguche de Chipa" : "Latte + Chipa Sandwich",
+          channel: isEs ? "Mesa 2" : "Table 2",
+          total: "$9.400",
         },
         {
           id: "106",
-          items: isEs ? "Cold Brew · Cookie" : "Cold Brew · Cookie",
-          channel: isEs ? "Llevar" : "Takeaway",
+          items: isEs ? "Cold Brew · Alfajor Oreo" : "Cold Brew · Oreo Alfajor",
+          channel: isEs ? "Sin mesa" : "Counter",
           total: "$6.900",
         },
         {
           id: "107",
-          items: isEs ? "Capuccino + Jugo" : "Cappuccino + Juice",
-          channel: isEs ? "Mesa 2" : "Table 2",
+          items: isEs ? "Capuccino + Roll Provenzal" : "Cappuccino + Savory Roll",
+          channel: isEs ? "Mesa 1" : "Table 1",
           total: "$7.600",
         },
       ];
@@ -131,13 +131,13 @@ export function CaseAppScreen({
           <div className={styles.appHeader}>
             <div>
               <h4 className={styles.appTitle}>
-                {isEs ? "Pedidos · Turno Mañana" : "Orders · Morning Shift"}
+                {isEs ? "Calu · Pedidos activos" : "Calu · Active Orders"}
               </h4>
               {isDesktop && (
                 <p className={styles.appSubtitle}>
                   {isEs
-                    ? "Cola en vivo sincronizada entre barra y cocina"
-                    : "Live queue synced between counter and kitchen"}
+                    ? "Comandas sincronizadas entre salón, barra y cocina"
+                    : "Live orders synced across floor, bar, and kitchen"}
                 </p>
               )}
             </div>
@@ -229,64 +229,168 @@ export function CaseAppScreen({
               </div>
             </div>
           ) : (
-            <>
-              <div className={styles.kpiPair}>
-                <div className={styles.kpiCard}>
-                  <span className={styles.kpiLabel}>
-                    {isEs ? "Activos" : "Active"}
-                  </span>
-                  <span className={`${styles.kpiValue} tabular`}>142</span>
-                </div>
-                <div className={styles.kpiCard}>
-                  <span className={styles.kpiLabel}>
-                    {isEs ? "Listos" : "Ready"}
-                  </span>
-                  <span className={`${styles.kpiValue} tabular`}>
-                    {readyCount}/{orders.length}
-                  </span>
+            <div className={styles.list}>
+              {orders.map((order) => {
+                const isReady = Boolean(readyOrders[order.id]);
+                return (
+                  <button
+                    key={order.id}
+                    type="button"
+                    onClick={() => toggleOrder(order.id)}
+                    className={styles.rowButton}
+                  >
+                    <div className={styles.rowLead}>
+                      <span className={`${styles.rowCode} tabular`}>
+                        #{order.id}
+                      </span>
+                      <div className={styles.rowMain}>
+                        <span className={styles.rowTitle}>{order.items}</span>
+                        <span className={styles.rowMeta}>{order.channel}</span>
+                      </div>
+                    </div>
+                    <span
+                      className={`${styles.pill} ${
+                        isReady ? styles.pillSuccess : styles.pillAccent
+                      }`}
+                    >
+                      {isReady ? (isEs ? "Listo" : "Ready") : "Prep."}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    if (tabId === "tables") {
+      const tables = [
+        { id: "104", name: isEs ? "Mesa 1 · Salón" : "Table 1 · Main", detail: isEs ? "2 pers. · Comanda #107" : "2 guests · Order #107", total: "$7.600" },
+        { id: "105", name: isEs ? "Mesa 2 · Salón" : "Table 2 · Main", detail: isEs ? "3 pers. · Comanda #105" : "3 guests · Order #105", total: "$9.400" },
+        { id: "106", name: isEs ? "Mesa 4 · Central" : "Table 4 · Center", detail: isEs ? "4 pers. · Comanda #104" : "4 guests · Order #104", total: "$9.800" },
+        { id: "107", name: isEs ? "Mesa 8 · Ventana" : "Table 8 · Window", detail: isEs ? "Disponible para abrir" : "Available to seat", total: "$0" },
+      ];
+      const occupiedCount = Object.values(readyOrders).filter(Boolean).length;
+      const toggleTable = (id: string) =>
+        setReadyOrders((prev) => ({ ...prev, [id]: !prev[id] }));
+
+      return (
+        <div key={`${caseId}-${tabId}-${mode}`} className={rootClass}>
+          <div className={styles.appHeader}>
+            <div>
+              <h4 className={styles.appTitle}>
+                {isEs ? "Calu · Salón principal" : "Calu · Main Floor Plan"}
+              </h4>
+              {isDesktop && (
+                <p className={styles.appSubtitle}>
+                  {isEs
+                    ? "Plano visual con 9 mesas y apertura de comanda en un toque"
+                    : "Visual 9-table floor plan with one-tap order opening"}
+                </p>
+              )}
+            </div>
+            <span className={`${styles.pill} ${styles.pillNeutral}`}>
+              {occupiedCount}/9 {isEs ? "ocupadas" : "occupied"}
+            </span>
+          </div>
+
+          {isDesktop ? (
+            <div className={styles.desktopGrid}>
+              <div className={styles.desktopCol}>
+                <div className={styles.list}>
+                  {tables.map((tb) => {
+                    const isOccupied = Boolean(readyOrders[tb.id]);
+                    return (
+                      <button
+                        key={tb.id}
+                        type="button"
+                        onClick={() => toggleTable(tb.id)}
+                        className={styles.rowButton}
+                      >
+                        <div className={styles.rowMain}>
+                          <span className={styles.rowTitle}>{tb.name}</span>
+                          <span className={styles.rowMeta}>
+                            {isOccupied ? tb.detail : isEs ? "Lista para abrir comanda" : "Ready to open tab"}
+                          </span>
+                        </div>
+                        <span
+                          className={`${styles.pill} ${
+                            isOccupied ? styles.pillAccent : styles.pillSuccess
+                          }`}
+                        >
+                          {isOccupied
+                            ? isEs
+                              ? "Ocupada"
+                              : "Seated"
+                            : isEs
+                              ? "Libre"
+                              : "Free"}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className={styles.list}>
-                {orders.map((order) => {
-                  const isReady = Boolean(readyOrders[order.id]);
-                  return (
-                    <button
-                      key={order.id}
-                      type="button"
-                      onClick={() => toggleOrder(order.id)}
-                      className={styles.rowButton}
-                    >
-                      <div className={styles.rowLead}>
-                        <span className={`${styles.rowCode} tabular`}>
-                          #{order.id}
-                        </span>
-                        <div className={styles.rowMain}>
-                          <span className={styles.rowTitle}>{order.items}</span>
-                          <span className={styles.rowMeta}>{order.channel}</span>
-                        </div>
-                      </div>
-                      <span
-                        className={`${styles.pill} ${
-                          isReady ? styles.pillSuccess : styles.pillAccent
-                        }`}
-                      >
-                        {isReady
-                          ? isEs
-                            ? "Listo"
-                            : "Ready"
-                          : isEs
-                            ? "Prep."
-                            : "Prep."}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className={styles.desktopCol}>
+                <div className={styles.kpiPair}>
+                  <div className={styles.kpiCard}>
+                    <span className={styles.kpiLabel}>
+                      {isEs ? "Mesas totales" : "Total tables"}
+                    </span>
+                    <span className={`${styles.kpiValue} tabular`}>9</span>
+                  </div>
+                  <div className={styles.kpiCard}>
+                    <span className={styles.kpiLabel}>
+                      {isEs ? "Sin mesa / Barra" : "Counter tabs"}
+                    </span>
+                    <span className={`${styles.kpiValue} tabular`}>3</span>
+                  </div>
+                </div>
+                <div className={`${styles.panel} ${styles.panelGrow}`}>
+                  <div className={styles.summaryRow}>
+                    <span>{isEs ? "Salones activos" : "Active rooms"}</span>
+                    <strong>{isEs ? "Salón + Patio" : "Main + Patio"}</strong>
+                  </div>
+                  <div className={styles.summaryRow}>
+                    <span>{isEs ? "Rotación promedio" : "Avg table turn"}</span>
+                    <strong className="tabular">38 min</strong>
+                  </div>
+                  <p className={styles.hintLine}>
+                    {isEs
+                      ? "Tocá una mesa para alternar entre libre y ocupada."
+                      : "Click a table to toggle between free and seated."}
+                  </p>
+                </div>
               </div>
-              <p className={styles.hintLine}>
-                {isEs ? "Tocá un pedido para marcar listo" : "Tap an order to mark ready"}
-              </p>
-            </>
+            </div>
+          ) : (
+            <div className={styles.list}>
+              {tables.map((tb) => {
+                const isOccupied = Boolean(readyOrders[tb.id]);
+                return (
+                  <button
+                    key={tb.id}
+                    type="button"
+                    onClick={() => toggleTable(tb.id)}
+                    className={styles.rowButton}
+                  >
+                    <div className={styles.rowMain}>
+                      <span className={styles.rowTitle}>{tb.name}</span>
+                      <span className={styles.rowMeta}>{tb.total}</span>
+                    </div>
+                    <span
+                      className={`${styles.pill} ${
+                        isOccupied ? styles.pillAccent : styles.pillSuccess
+                      }`}
+                    >
+                      {isOccupied ? (isEs ? "Ocup." : "Busy") : isEs ? "Libre" : "Free"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           )}
         </div>
       );
@@ -294,9 +398,9 @@ export function CaseAppScreen({
 
     if (tabId === "cash") {
       const methods = [
-        { label: isEs ? "Mercado Pago / QR" : "Digital Wallet", pct: 54, amount: "$262.710" },
-        { label: isEs ? "Tarjeta débito/crédito" : "Debit / Credit", pct: 31, amount: "$150.815" },
-        { label: isEs ? "Efectivo" : "Cash", pct: 15, amount: "$72.975" },
+        { label: isEs ? "Transferencia" : "Bank Transfer", pct: 46, amount: "$223.790" },
+        { label: isEs ? "Débito / Postnet" : "Debit / Card", pct: 36, amount: "$175.140" },
+        { label: isEs ? "Efectivo" : "Cash", pct: 18, amount: "$87.570" },
       ];
       const hourly = [
         { h: "08h", v: 46, peak: false },
@@ -312,11 +416,11 @@ export function CaseAppScreen({
           <div className={styles.appHeader}>
             <div>
               <h4 className={styles.appTitle}>
-                {isEs ? "Caja diaria" : "Daily Register"}
+                {isEs ? "Calu · Caja del día" : "Calu · Daily Register"}
               </h4>
               {isDesktop && (
                 <p className={styles.appSubtitle}>
-                  {isEs ? "Arqueo automático por medio de pago" : "Automatic payout split & closing"}
+                  {isEs ? "Resumen por medio de pago, caja chica y exportación CSV" : "Payment split, petty cash & CSV export"}
                 </p>
               )}
             </div>
@@ -331,7 +435,7 @@ export function CaseAppScreen({
                 <div className={styles.appHeader}>
                   <div>
                     <span className={styles.kpiLabel}>
-                      {isEs ? "Facturación de hoy" : "Today's revenue"}
+                      {isEs ? "Cobrado hoy" : "Collected today"}
                     </span>
                     <div className={`${styles.heroFigure} tabular`}>$486.500</div>
                   </div>
@@ -376,56 +480,28 @@ export function CaseAppScreen({
                 </div>
                 <div className={styles.summaryRow}>
                   <span>{isEs ? "Cierre de caja" : "Shift closing"}</span>
-                  <strong>{isEs ? "4 min · Automático" : "4 min · Automatic"}</strong>
+                  <strong>{isEs ? "4 min · Exporta CSV" : "4 min · CSV export"}</strong>
                 </div>
               </div>
             </div>
           ) : (
-            <>
-              <div className={styles.panel}>
-                <span className={styles.kpiLabel}>
-                  {isEs ? "Caja del día" : "Today's total"}
-                </span>
-                <div className={styles.appHeader}>
-                  <span className={`${styles.heroFigure} tabular`}>$486.500</span>
-                  <span className={`${styles.pill} ${styles.pillSuccess}`}>+18%</span>
-                </div>
-              </div>
-
-              <div className={`${styles.panel} ${styles.panelGrow}`}>
-                <div className={styles.barGroup}>
-                  {methods.map((m) => (
-                    <div key={m.label} className={styles.barRow}>
-                      <div className={styles.barMeta}>
-                        <span>{m.label}</span>
-                        <span className="tabular">{m.pct}%</span>
-                      </div>
-                      <div className={styles.track}>
-                        <div
-                          className={`${styles.fill} ${styles.fillAccent}`}
-                          style={{ width: `${m.pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className={styles.summaryRow}>
-                  <span>{isEs ? "Cierre estimado" : "Closing time"}</span>
-                  <strong>4 min</strong>
-                </div>
-              </div>
-            </>
+            <div className={`${styles.panel} ${styles.panelGrow}`}>
+              <span className={styles.kpiLabel}>
+                {isEs ? "Cobrado hoy" : "Today's total"}
+              </span>
+              <span className={`${styles.heroFigure} tabular`}>$486.500</span>
+            </div>
           )}
         </div>
       );
     }
 
-    // cafe -> stock
-    const items = [
-      { name: isEs ? "Café en grano" : "Coffee beans", level: 82, qty: "16,4 kg", low: false },
-      { name: isEs ? "Leche entera" : "Whole milk", level: 18, qty: "9 L", low: true },
-      { name: isEs ? "Leche almendras" : "Almond milk", level: 64, qty: "14 L", low: false },
-      { name: isEs ? "Vasos 12 oz" : "12oz cups", level: 14, qty: "70 u.", low: true },
+    // cafe -> menu (Carta del día, Recetas e Insumos)
+    const menuItems = [
+      { name: isEs ? "Cookies chocolate y nuez" : "Chocolate Walnut Cookie", price: "$2.800", stock: "2 u.", level: 24, low: true },
+      { name: isEs ? "Alfajor Oreo · Sin Gluten" : "Oreo Alfajor · GF", price: "$3.000", stock: "2 u.", level: 24, low: true },
+      { name: isEs ? "Sanguche de Chipa Vegano" : "Vegan Chipa Sandwich", price: "$6.000", stock: "3 u.", level: 45, low: false },
+      { name: isEs ? "Roll Provenzal y Cebolla" : "Herbed Onion Roll", price: "$3.000", stock: isEs ? "Última" : "Last 1", level: 12, low: true },
     ];
 
     return (
@@ -433,108 +509,87 @@ export function CaseAppScreen({
         <div className={styles.appHeader}>
           <div>
             <h4 className={styles.appTitle}>
-              {isEs ? "Control de insumos" : "Ingredient Stock"}
+              {isEs ? "Calu · Carta del día" : "Calu · Daily Menu & Stock"}
             </h4>
             {isDesktop && (
               <p className={styles.appSubtitle}>
-                {isEs ? "Descuento automático con cada venta" : "Auto-deducted with every order"}
+                {isEs ? "35 productos hoy · 61 recetas · Stock en vivo por unidad" : "35 daily items · 61 recipes · Live unit stock"}
               </p>
             )}
           </div>
           <span className={`${styles.pill} ${styles.pillDanger}`}>
-            {isEs ? "2 alertas" : "2 alerts"}
+            {isEs ? "9 bajos" : "9 low"}
           </span>
         </div>
 
         {isDesktop ? (
           <div className={styles.desktopGrid}>
-            <div className={`${styles.panel} ${styles.panelGrow}`}>
-              <div className={styles.barGroup}>
-                {items.map((item) => (
-                  <div key={item.name} className={styles.barRow}>
-                    <div className={styles.barMeta}>
-                      <span>{item.name}</span>
-                      <span className={`${item.low ? styles.barWarn : ""} tabular`}>
-                        {item.qty} · {item.level}%
-                      </span>
-                    </div>
-                    <div className={styles.track}>
-                      <div
-                        className={`${styles.fill} ${
-                          item.low ? styles.fillDanger : styles.fillAccent
-                        }`}
-                        style={{ width: `${item.level}%` }}
-                      />
-                    </div>
+            <div className={styles.list}>
+              {menuItems.map((item) => (
+                <div key={item.name} className={styles.row}>
+                  <div className={styles.rowMain}>
+                    <span className={styles.rowTitle}>{item.name}</span>
+                    <span className={styles.rowMeta}>{item.price}</span>
                   </div>
-                ))}
-              </div>
+                  <span
+                    className={`${styles.pill} ${
+                      item.low ? styles.pillDanger : styles.pillSuccess
+                    }`}
+                  >
+                    {item.stock}
+                  </span>
+                </div>
+              ))}
             </div>
 
-            <div className={`${styles.panel} ${styles.panelGrow}`}>
-              <span className={styles.kpiLabel}>
-                {isEs ? "Reposición sugerida" : "Suggested restock"}
-              </span>
-              <div className={styles.list}>
-                <div className={`${styles.row} ${styles.rowInPanel}`}>
-                  <div className={styles.rowMain}>
-                    <span className={styles.rowTitle}>
-                      {isEs ? "Leche entera" : "Whole milk"}
-                    </span>
-                    <span className={styles.rowMeta}>
-                      {isEs ? "Pedir 36 L hoy" : "Order 36 L today"}
-                    </span>
-                  </div>
-                  <span className={`${styles.pill} ${styles.pillDanger}`}>
-                    {isEs ? "Bajo" : "Low"}
+            <div className={styles.desktopCol}>
+              <div className={styles.kpiPair}>
+                <div className={styles.kpiCard}>
+                  <span className={styles.kpiLabel}>
+                    {isEs ? "Carta hoy" : "Today's menu"}
                   </span>
+                  <span className={`${styles.kpiValue} tabular`}>35</span>
                 </div>
-                <div className={`${styles.row} ${styles.rowInPanel}`}>
-                  <div className={styles.rowMain}>
-                    <span className={styles.rowTitle}>
-                      {isEs ? "Vasos 12 oz" : "12oz cups"}
-                    </span>
-                    <span className={styles.rowMeta}>
-                      {isEs ? "Pedir 500 u." : "Order 500 pcs"}
-                    </span>
-                  </div>
-                  <span className={`${styles.pill} ${styles.pillDanger}`}>
-                    {isEs ? "Reponer" : "Restock"}
+                <div className={styles.kpiCard}>
+                  <span className={styles.kpiLabel}>
+                    {isEs ? "Recetas" : "Recipes"}
                   </span>
+                  <span className={`${styles.kpiValue} tabular`}>61</span>
                 </div>
               </div>
-              <div className={styles.summaryRow}>
-                <span>{isEs ? "Quiebres del mes" : "Monthly stockouts"}</span>
-                <strong>0</strong>
+              <div className={`${styles.panel} ${styles.panelGrow}`}>
+                <div className={styles.summaryRow}>
+                  <span>{isEs ? "Descuento al vender" : "Auto deduction"}</span>
+                  <strong>{isEs ? "Por unidad y receta" : "Per unit & recipe"}</strong>
+                </div>
+                <div className={styles.summaryRow}>
+                  <span>{isEs ? "Categorías activas" : "Active categories"}</span>
+                  <strong>{isEs ? "Sin Gluten · Salado · Café" : "GF · Savory · Coffee"}</strong>
+                </div>
+                <div className={styles.summaryRow}>
+                  <span>{isEs ? "Quiebres del mes" : "Monthly stockouts"}</span>
+                  <strong>0</strong>
+                </div>
               </div>
             </div>
           </div>
         ) : (
-          <div className={`${styles.panel} ${styles.panelGrow}`}>
-            <div className={styles.barGroup}>
-              {items.map((item) => (
-                <div key={item.name} className={styles.barRow}>
-                  <div className={styles.barMeta}>
-                    <span>{item.name}</span>
-                    <span className={`${item.low ? styles.barWarn : ""} tabular`}>
-                      {item.low ? (isEs ? `Bajo · ${item.level}%` : `Low · ${item.level}%`) : `${item.level}%`}
-                    </span>
-                  </div>
-                  <div className={styles.track}>
-                    <div
-                      className={`${styles.fill} ${
-                        item.low ? styles.fillDanger : styles.fillAccent
-                      }`}
-                      style={{ width: `${item.level}%` }}
-                    />
-                  </div>
+          <div className={styles.list}>
+            {menuItems.map((item) => (
+              <div key={item.name} className={styles.row}>
+                <div className={styles.rowMain}>
+                  <span className={styles.rowTitle}>{item.name}</span>
+                  <span className={styles.rowMeta}>{item.price}</span>
                 </div>
-              ))}
-            </div>
-            <div className={styles.summaryRow}>
-              <span>{isEs ? "Aviso a proveedor" : "Supplier alert"}</span>
-              <strong>{isEs ? "Automático" : "Automatic"}</strong>
-            </div>
+                <span
+                  className={`${styles.pill} ${
+                    item.low ? styles.pillDanger : styles.pillSuccess
+                  }`}
+                >
+                  {item.stock}
+                </span>
+              </div>
+            ))}
           </div>
         )}
       </div>

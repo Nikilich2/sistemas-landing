@@ -97,11 +97,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       items: [
         {
           id: "cafe",
-          category: "Cafetería",
-          domainLabel: "cafeteria.app",
-          title: "Pedidos, caja y control de insumos",
+          category: "Calu · Cafetería",
+          domainLabel: "calu.app",
+          title: "Calu — Mesas, pedidos, carta y caja",
           summary:
-            "Toma de pedidos ágil con cierre de caja rápido y alertas automáticas de stock.",
+            "Plano interactivo de salón, comandas por mesa, carta del día con stock y arqueo de caja.",
+          hasNativeMobileNav: true,
+          nativeStatusBarBg: "#FDFFFC",
+          nativeStatusBarInk: "#2A1F18",
+          nativeSurfaceTone: "light",
           metrics: [
             { value: "-60%", label: "Cierre de caja" },
             { value: "2×", label: "Hora pico" },
@@ -112,27 +116,32 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
               id: "orders",
               label: "Pedidos",
               icon: "orders",
-              // EDITAR: podés poner "/cases/cafe-orders-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/cafe-orders-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/calu/mobile-pedidos.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-pedidos.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "tables",
+              label: "Mesas",
+              icon: "tables",
+              mobileImage: "/cases/calu/mobile-mesas.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-mesas.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "menu",
+              label: "Carta",
+              icon: "menu",
+              mobileImage: "/cases/calu/mobile-carta.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-carta.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
               id: "cash",
               label: "Caja",
               icon: "cash",
-              // EDITAR: podés poner "/cases/cafe-cash-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/cafe-cash-desktop.png" cuando tengas tus capturas reales
-              desktopImage: "",
-            },
-            {
-              id: "stock",
-              label: "Stock",
-              icon: "stock",
-              // EDITAR: podés poner "/cases/cafe-stock-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/cafe-stock-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/calu/mobile-caja.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-caja.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
           ],
@@ -410,11 +419,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
       items: [
         {
           id: "cafe",
-          category: "Coffee Shop",
-          domainLabel: "cafeteria.app",
-          title: "Orders, register & stock control",
+          category: "Calu · Coffee Shop",
+          domainLabel: "calu.app",
+          title: "Calu — Tables, orders, menu & cash",
           summary:
-            "Fast order entry with quick cash closing and automatic low-stock alerts.",
+            "Interactive floor plan, table orders, live daily menu stock, and cash register closing.",
+          hasNativeMobileNav: true,
+          nativeStatusBarBg: "#FDFFFC",
+          nativeStatusBarInk: "#2A1F18",
+          nativeSurfaceTone: "light",
           metrics: [
             { value: "-60%", label: "Cash closing" },
             { value: "2×", label: "Rush hour" },
@@ -425,27 +438,32 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
               id: "orders",
               label: "Orders",
               icon: "orders",
-              // EDITAR: podés poner "/cases/cafe-orders-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/cafe-orders-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/calu/mobile-pedidos.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-pedidos.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "tables",
+              label: "Tables",
+              icon: "tables",
+              mobileImage: "/cases/calu/mobile-mesas.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-mesas.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "menu",
+              label: "Menu",
+              icon: "menu",
+              mobileImage: "/cases/calu/mobile-carta.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-carta.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
               id: "cash",
               label: "Cash",
               icon: "cash",
-              // EDITAR: podés poner "/cases/cafe-cash-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/cafe-cash-desktop.png" cuando tengas tus capturas reales
-              desktopImage: "",
-            },
-            {
-              id: "stock",
-              label: "Stock",
-              icon: "stock",
-              // EDITAR: podés poner "/cases/cafe-stock-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/cafe-stock-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/calu/mobile-caja.webp",
+              // EDITAR: podés poner "/cases/calu/desktop-caja.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
           ],

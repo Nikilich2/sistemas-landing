@@ -37,6 +37,8 @@ export interface HeroHighlight {
 
 export type CaseTabIcon =
   | "orders"
+  | "tables"
+  | "menu"
   | "cash"
   | "stock"
   | "calendar"
