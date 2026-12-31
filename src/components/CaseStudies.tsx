@@ -332,78 +332,164 @@ export function CaseStudies() {
               })}
             </div>
 
-            <div className={styles.macWindow}>
-              <div className={styles.macTitleBar}>
-                <div className={styles.trafficLights} aria-hidden="true">
-                  <span className={styles.dot} />
-                  <span className={styles.dot} />
-                  <span className={styles.dot} />
-                </div>
+            {(() => {
+              const usesNativeDesktopNav = Boolean(
+                selectedCase.hasNativeDesktopNav &&
+                  selectedCase.tabs.every(
+                    (tab) => tab.desktopImage && tab.desktopImage.trim().length > 0
+                  )
+              );
 
-                <div className={styles.addressBar}>{selectedCase.domainLabel}</div>
+              return (
+                <div
+                  className={`${styles.macWindow} ${
+                    usesNativeDesktopNav ? styles.macWindowNative : ""
+                  }`}
+                >
+                  <div className={styles.macTitleBar}>
+                    <div className={styles.trafficLights} aria-hidden="true">
+                      <span className={styles.dot} />
+                      <span className={styles.dot} />
+                      <span className={styles.dot} />
+                    </div>
 
-                <span className={styles.windowCategory}>
-                  {selectedCase.category}
-                </span>
-              </div>
+                    <div className={styles.addressBar}>
+                      {selectedCase.domainLabel}
+                    </div>
 
-              <div className={styles.macBody}>
-                <aside className={styles.macSidebar}>
-                  <div className={styles.sidebarBrand}>
-                    <span className={styles.sidebarDot} aria-hidden="true" />
-                    <span className={styles.sidebarTitle}>
+                    <span className={styles.windowCategory}>
                       {selectedCase.category}
                     </span>
                   </div>
 
-                  <nav
-                    className={styles.sidebarNav}
-                    role="tablist"
-                    aria-label={selectedCase.category}
-                  >
-                    {selectedCase.tabs.map((tab) => {
-                      const isActive = tab.id === selectedDesktopTab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`${styles.sidebarTabBtn} ${
-                            isActive ? styles.sidebarTabBtnActive : ""
-                          }`}
-                          onClick={() =>
-                            handleSelectTab(selectedCase.id, tab.id)
-                          }
+                  {usesNativeDesktopNav ? (
+                    <div
+                      className={styles.nativeDesktopStage}
+                      style={
+                        selectedCase.nativeDesktopBg
+                          ? { backgroundColor: selectedCase.nativeDesktopBg }
+                          : undefined
+                      }
+                      role="tabpanel"
+                      aria-label={`${selectedCase.category} — ${selectedDesktopTab.label}`}
+                    >
+                      {selectedCase.tabs.map((tab) => {
+                        const isActive = tab.id === selectedDesktopTab.id;
+                        return (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            key={tab.id}
+                            src={tab.desktopImage}
+                            alt={`${selectedCase.category} — ${tab.label}`}
+                            loading="eager"
+                            decoding="async"
+                            aria-hidden={!isActive}
+                            className={`${styles.nativeDesktopImg} ${
+                              isActive ? styles.nativeDesktopImgActive : ""
+                            }`}
+                          />
+                        );
+                      })}
+
+                      <div
+                        className={`${styles.nativeDesktopHotspots} ${
+                          selectedCase.nativeSurfaceTone === "light"
+                            ? styles.nativeDesktopHotspotsLight
+                            : ""
+                        }`}
+                        role="tablist"
+                        aria-label={selectedCase.category}
+                      >
+                        {selectedCase.tabs.map((tab) => {
+                          if (!tab.desktopHotspot) return null;
+                          const isActive = tab.id === selectedDesktopTab.id;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={isActive}
+                              aria-label={tab.label}
+                              title={tab.label}
+                              className={styles.nativeDesktopHotspotBtn}
+                              style={{
+                                left: `${tab.desktopHotspot.left}%`,
+                                top: `${tab.desktopHotspot.top}%`,
+                                width: `${tab.desktopHotspot.width}%`,
+                                height: `${tab.desktopHotspot.height}%`,
+                              }}
+                              onClick={() =>
+                                handleSelectTab(selectedCase.id, tab.id)
+                              }
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className={styles.macBody}>
+                      <aside className={styles.macSidebar}>
+                        <div className={styles.sidebarBrand}>
+                          <span
+                            className={styles.sidebarDot}
+                            aria-hidden="true"
+                          />
+                          <span className={styles.sidebarTitle}>
+                            {selectedCase.category}
+                          </span>
+                        </div>
+
+                        <nav
+                          className={styles.sidebarNav}
+                          role="tablist"
+                          aria-label={selectedCase.category}
                         >
-                          <TabIcon icon={tab.icon} size={15} />
-                          <span>{tab.label}</span>
-                        </button>
-                      );
-                    })}
-                  </nav>
+                          {selectedCase.tabs.map((tab) => {
+                            const isActive = tab.id === selectedDesktopTab.id;
+                            return (
+                              <button
+                                key={tab.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                className={`${styles.sidebarTabBtn} ${
+                                  isActive ? styles.sidebarTabBtnActive : ""
+                                }`}
+                                onClick={() =>
+                                  handleSelectTab(selectedCase.id, tab.id)
+                                }
+                              >
+                                <TabIcon icon={tab.icon} size={15} />
+                                <span>{tab.label}</span>
+                              </button>
+                            );
+                          })}
+                        </nav>
 
-                  <div className={styles.sidebarFooter}>
-                    {selectedCase.title}
-                  </div>
-                </aside>
+                        <div className={styles.sidebarFooter}>
+                          {selectedCase.title}
+                        </div>
+                      </aside>
 
-                <div
-                  className={styles.macStage}
-                  role="tabpanel"
-                  aria-label={`${selectedCase.category} — ${selectedDesktopTab.label}`}
-                >
-                  <CaseAppScreen
-                    caseId={selectedCase.id}
-                    tabId={selectedDesktopTab.id}
-                    mode="desktop"
-                    locale={locale}
-                    imageSrc={selectedDesktopTab.desktopImage}
-                    alt={`${selectedCase.category} — ${selectedDesktopTab.label}`}
-                  />
+                      <div
+                        className={styles.macStage}
+                        role="tabpanel"
+                        aria-label={`${selectedCase.category} — ${selectedDesktopTab.label}`}
+                      >
+                        <CaseAppScreen
+                          caseId={selectedCase.id}
+                          tabId={selectedDesktopTab.id}
+                          mode="desktop"
+                          locale={locale}
+                          imageSrc={selectedDesktopTab.desktopImage}
+                          alt={`${selectedCase.category} — ${selectedDesktopTab.label}`}
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            </div>
+              );
+            })()}
 
             <div className={styles.desktopMetaStrip}>
               <div className={styles.desktopMetaText}>

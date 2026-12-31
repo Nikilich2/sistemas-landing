@@ -206,6 +206,8 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             "Seguimiento de inversiones en ARS/USD, rendimiento vs. inflación y patrimonio neto.",
           hasNativeMobileNav: true,
           nativeStatusBarBg: "#0D1929",
+          hasNativeDesktopNav: true,
+          nativeDesktopBg: "#0B121F",
           metrics: [
             { value: "100%", label: "En un lugar" },
             { value: "1 clic", label: "Rendimiento" },
@@ -214,43 +216,43 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
           tabs: [
             {
               id: "dashboard",
-              label: "Inicio",
+              label: "Dashboard",
               icon: "dashboard",
               mobileImage: "/cases/valora/mobile-dashboard.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-dashboard.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-dashboard.webp",
+              desktopHotspot: { left: 33.1, top: 0.4, width: 6.2, height: 6.6 },
             },
             {
               id: "portfolio",
               label: "Cartera",
               icon: "portfolio",
               mobileImage: "/cases/valora/mobile-cartera.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-cartera.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-cartera.webp",
+              desktopHotspot: { left: 39.6, top: 0.4, width: 5.4, height: 6.6 },
             },
             {
               id: "activity",
-              label: "Movim.",
+              label: "Movimientos",
               icon: "activity",
               mobileImage: "/cases/valora/mobile-movimientos.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-movimientos.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-movimientos.webp",
+              desktopHotspot: { left: 45.2, top: 0.4, width: 7.1, height: 6.6 },
             },
             {
               id: "history",
               label: "Historial",
               icon: "history",
               mobileImage: "/cases/valora/mobile-historial.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-historial.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-historial.webp",
+              desktopHotspot: { left: 52.5, top: 0.4, width: 5.5, height: 6.6 },
             },
             {
               id: "wealth",
               label: "Patrimonio",
               icon: "wealth",
               mobileImage: "/cases/valora/mobile-patrimonio.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-patrimonio.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-patrimonio.webp",
+              desktopHotspot: { left: 58.2, top: 0.4, width: 6.3, height: 6.6 },
             },
           ],
         },
@@ -528,6 +530,8 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
             "ARS/USD portfolio tracking, returns vs. inflation, and net worth in one place.",
           hasNativeMobileNav: true,
           nativeStatusBarBg: "#0D1929",
+          hasNativeDesktopNav: true,
+          nativeDesktopBg: "#0B121F",
           metrics: [
             { value: "100%", label: "In one view" },
             { value: "1 click", label: "Real returns" },
@@ -536,43 +540,43 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
           tabs: [
             {
               id: "dashboard",
-              label: "Home",
+              label: "Dashboard",
               icon: "dashboard",
               mobileImage: "/cases/valora/mobile-dashboard.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-dashboard.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-dashboard.webp",
+              desktopHotspot: { left: 33.1, top: 0.4, width: 6.2, height: 6.6 },
             },
             {
               id: "portfolio",
               label: "Portfolio",
               icon: "portfolio",
               mobileImage: "/cases/valora/mobile-cartera.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-cartera.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-cartera.webp",
+              desktopHotspot: { left: 39.6, top: 0.4, width: 5.4, height: 6.6 },
             },
             {
               id: "activity",
               label: "Activity",
               icon: "activity",
               mobileImage: "/cases/valora/mobile-movimientos.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-movimientos.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-movimientos.webp",
+              desktopHotspot: { left: 45.2, top: 0.4, width: 7.1, height: 6.6 },
             },
             {
               id: "history",
               label: "History",
               icon: "history",
               mobileImage: "/cases/valora/mobile-historial.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-historial.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-historial.webp",
+              desktopHotspot: { left: 52.5, top: 0.4, width: 5.5, height: 6.6 },
             },
             {
               id: "wealth",
               label: "Net Worth",
               icon: "wealth",
               mobileImage: "/cases/valora/mobile-patrimonio.webp",
-              // EDITAR: podés poner "/cases/valora/desktop-patrimonio.webp" cuando tengas tus capturas de PC
-              desktopImage: "",
+              desktopImage: "/cases/valora/desktop-patrimonio.webp",
+              desktopHotspot: { left: 58.2, top: 0.4, width: 6.3, height: 6.6 },
             },
           ],
         },

@@ -52,6 +52,14 @@ export type CaseTabIcon =
   | "history"
   | "wealth";
 
+export interface DesktopHotspot {
+  /** Posición y tamaño en porcentaje (%) respecto a la captura de PC */
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
 export interface CaseAppTab {
   id: string;
   label: string;
@@ -60,6 +68,8 @@ export interface CaseAppTab {
   mobileImage?: string;
   /** Opcional: ruta en public/cases/... para mostrar captura real en modo PC */
   desktopImage?: string;
+  /** Opcional: rectángulo interactivo en % sobre la barra de navegación real en modo PC */
+  desktopHotspot?: DesktopHotspot;
 }
 
 export interface CaseStudy {
@@ -81,6 +91,10 @@ export interface CaseStudy {
   nativeStatusBarInk?: string;
   /** Tono predominante de la app nativa para adaptar hover sutil de hotspots */
   nativeSurfaceTone?: "light" | "dark";
+  /** Si es true, oculta la sidebar sintética en PC y superpone hotspots interactivos sobre la navegación real de la captura */
+  hasNativeDesktopNav?: boolean;
+  /** Color de fondo del contenedor nativo en modo PC */
+  nativeDesktopBg?: string;
 }
 
 export interface StackItem {
