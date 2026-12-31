@@ -21,7 +21,9 @@ export function Footer() {
       <div className={styles.bottom}>
         <div className={`container ${styles.bottomInner}`}>
           <p className={styles.copyright}>
-            {`© ${currentYear} ${profile.name}. ${t.footer.rights}`}
+            {`© ${currentYear} ${profile.name} · ${
+              locale === "es" ? "Por" : "By"
+            } Nicolás Vincenzetti. ${t.footer.rights}`}
           </p>
           <p className={styles.builtWith}>
             {`${t.footer.tagline} · ${profile.location[locale]}`}

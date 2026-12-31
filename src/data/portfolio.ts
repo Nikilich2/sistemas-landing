@@ -6,8 +6,8 @@ import type { Locale, PortfolioDictionary, ProfileConfig } from "@/types/portfol
  * ============================================================================
  */
 export const PROFILE_CONFIG: ProfileConfig = {
-  name: "Nicolás Vincenzetti",
-  monogram: "NV",
+  name: "Khipu",
+  monogram: "K",
   role: {
     es: "Sistemas simples a medida para negocios",
     en: "Simple custom systems for growing businesses",
@@ -26,8 +26,8 @@ export const PROFILE_CONFIG: ProfileConfig = {
     // EDITAR: Cuando tengas un correo específico para este proyecto, agregalo acá
     email: "",
     whatsapp: {
-      es: "https://wa.me/5493834939140?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultarte%20por%20un%20sistema%20a%20medida.",
-      en: "https://wa.me/5493834939140?text=Hi%20Nicol%C3%A1s%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20ask%20about%20a%20custom%20system.",
+      es: "https://wa.me/5493834939140?text=Hola%20Nicol%C3%A1s%2C%20vi%20Khipu%20y%20me%20gustar%C3%ADa%20consultarte%20por%20un%20sistema%20a%20medida.",
+      en: "https://wa.me/5493834939140?text=Hi%20Nicol%C3%A1s%2C%20I%20saw%20Khipu%20and%20would%20like%20to%20ask%20about%20a%20custom%20system.",
     },
     whatsappDisplay: "+54 9 3834 93-9140",
   },
@@ -42,9 +42,9 @@ export const PROFILE_CONFIG: ProfileConfig = {
 export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
   es: {
     meta: {
-      title: "Nicolás Vincenzetti — Sistemas a medida simples y claros para tu negocio",
+      title: "Khipu — Sistemas a medida simples y claros para tu negocio",
       description:
-        "Creo sistemas web fáciles de usar para ordenar ventas, turnos, stock y finanzas. Casos reales en cafeterías, centros de belleza e inversiones.",
+        "Sistemas web fáciles de usar para ordenar ventas, turnos, stock y finanzas. Casos reales: Calu (cafetería), Aurora (estética) y Valora (inversiones).",
     },
     nav: {
       home: "Inicio",
@@ -366,9 +366,9 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
 
   en: {
     meta: {
-      title: "Nicolás Vincenzetti — Simple Custom Business Systems",
+      title: "Khipu — Simple Custom Business Systems",
       description:
-        "I build clear, easy-to-use web systems to organize sales, bookings, stock, and finances. Real cases across coffee shops, beauty studios, and investments.",
+        "Clear, easy-to-use web systems to organize sales, bookings, stock, and finances. Real cases: Calu (coffee shop), Aurora (aesthetics), and Valora (investments).",
     },
     nav: {
       home: "Home",
