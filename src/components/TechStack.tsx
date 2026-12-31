@@ -3,6 +3,7 @@
 import { Check, Cloud, Database, Layers } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { StackItem } from "@/types/portfolio";
+import { AuroraText } from "./AuroraText";
 import { Reveal } from "./Reveal";
 import styles from "./TechStack.module.css";
 
@@ -28,7 +29,9 @@ export function TechStack() {
       <div className="container">
         <Reveal>
           <div className={styles.sectionHeader}>
-            <p className={styles.sectionLabel}>{t.stack.sectionLabel}</p>
+            <p className={styles.sectionLabel}>
+              <AuroraText>{t.stack.sectionLabel}</AuroraText>
+            </p>
             <h2 id="stack-heading" className={styles.sectionTitle}>
               {t.stack.title}
             </h2>

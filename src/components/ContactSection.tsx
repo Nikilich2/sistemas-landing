@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackConversion } from "@/lib/tracking";
+import { AuroraText } from "./AuroraText";
 import { Reveal } from "./Reveal";
 import type {
   ContactApiResponse,
@@ -216,7 +217,9 @@ export default function ContactSection() {
       <div className="container">
         <Reveal>
           <div className={styles.sectionHeader}>
-            <p className={styles.sectionLabel}>{t.contact.sectionLabel}</p>
+            <p className={styles.sectionLabel}>
+              <AuroraText>{t.contact.sectionLabel}</AuroraText>
+            </p>
             <h2 id="contact-heading" className={styles.sectionTitle}>
               {t.contact.title}
             </h2>

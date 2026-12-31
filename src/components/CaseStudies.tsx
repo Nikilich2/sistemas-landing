@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { CaseTabIcon } from "@/types/portfolio";
+import { AuroraText } from "./AuroraText";
 import { CaseAppScreen } from "./CaseAppScreen";
 import { Reveal } from "./Reveal";
 import styles from "./CaseStudies.module.css";
@@ -93,7 +94,9 @@ export function CaseStudies() {
       <div className="container">
         <Reveal>
           <div className={styles.sectionHeader}>
-            <p className={styles.sectionLabel}>{t.cases.sectionLabel}</p>
+            <p className={styles.sectionLabel}>
+              <AuroraText>{t.cases.sectionLabel}</AuroraText>
+            </p>
             <h2 id="cases-heading" className={styles.sectionTitle}>
               {t.cases.title}
             </h2>

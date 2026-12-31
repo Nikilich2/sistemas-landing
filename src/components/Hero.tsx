@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackConversion } from "@/lib/tracking";
+import { AuroraText } from "./AuroraText";
 import { Reveal } from "./Reveal";
 import styles from "./Hero.module.css";
 
@@ -26,7 +27,9 @@ export function Hero() {
       <div className={`container ${styles.heroContainer}`}>
         <Reveal>
           <div className={styles.top}>
-            <p className={styles.eyebrow}>{t.hero.eyebrow}</p>
+            <p className={styles.eyebrow}>
+              <AuroraText>{t.hero.eyebrow}</AuroraText>
+            </p>
 
             <h1 id="hero-heading" className={styles.headline}>
               {t.hero.headline}
