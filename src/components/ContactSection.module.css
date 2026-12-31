@@ -414,10 +414,16 @@ section.section {
     margin-bottom: 1.35rem;
   }
 
+  .sectionTitle {
+    font-size: clamp(1.48rem, 6vw, 1.78rem);
+    line-height: 1.1;
+  }
+
   .sectionSubtitle {
     margin-top: 0.65rem;
     font-size: 0.92rem;
     line-height: 1.48;
+    text-wrap: balance;
   }
 
   .layout {

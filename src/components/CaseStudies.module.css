@@ -715,6 +715,11 @@ section.section {
     margin-bottom: 1rem;
   }
 
+  .sectionTitle {
+    font-size: clamp(1.48rem, 6vw, 1.78rem);
+    line-height: 1.1;
+  }
+
   .modeToggle {
     margin-top: 0.65rem;
   }
