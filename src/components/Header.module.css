@@ -333,11 +333,34 @@
 }
 
 @media (max-width: 780px) {
+  .header {
+    height: 56px;
+  }
+
   .inner {
     grid-template-columns: 1fr auto;
   }
 
   .centerNav {
     display: none;
+  }
+
+  .monogram {
+    width: 30px;
+    height: 30px;
+    font-size: 0.7rem;
+  }
+
+  .brandName {
+    font-size: 0.88rem;
+  }
+
+  .burgerButton {
+    width: 36px;
+    height: 36px;
+  }
+
+  .menuPanel {
+    top: calc(56px + 0.55rem);
   }
 }

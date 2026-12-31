@@ -168,3 +168,11 @@
   --window-chrome-bg: #1C1C1F;
   --window-sidebar-bg: #121214;
 }
+
+@media (max-width: 780px) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --header-height: 56px;
+  }
+}

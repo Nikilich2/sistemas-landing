@@ -92,11 +92,17 @@ section.section {
 
 .calendarDuration {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.45rem;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
+  line-height: 1.4;
   color: var(--text-muted);
+}
+
+.calendarDuration svg {
+  flex-shrink: 0;
+  margin-top: 0.16rem;
 }
 
 .calendarButton {
@@ -401,22 +407,75 @@ section.section {
   section.section {
     min-height: auto;
     display: block;
-    padding-block: 3.75rem;
+    padding-block: 2.75rem 3rem;
+  }
+
+  .sectionHeader {
+    margin-bottom: 1.35rem;
+  }
+
+  .sectionSubtitle {
+    margin-top: 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.48;
   }
 
   .layout {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 
 @media (max-width: 600px) {
-  .fieldRow,
-  .topicGrid {
+  .fieldRow {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .topicGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .topicOption {
+    padding: 0.54rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.76rem;
+    line-height: 1.25;
   }
 
   .formCard,
   .calendarCard {
-    padding: 1.45rem;
+    padding: 1.25rem 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .calendarTitle {
+    font-size: 1.22rem;
+  }
+
+  .calendarDesc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .linksBox {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .directLink {
+    padding: 0.62rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .input,
+  .textarea {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .textarea {
+    min-height: 82px;
   }
 }

@@ -26,8 +26,15 @@
 }
 
 @media (max-width: 640px) {
+  .bottom {
+    padding-block: 1.25rem;
+  }
+
   .bottomInner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
   }
 }
