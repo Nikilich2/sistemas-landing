@@ -14,6 +14,7 @@ import {
   PieChart,
   ShoppingBag,
   Smartphone,
+  Sparkles,
   Users,
   Wallet,
 } from "lucide-react";
@@ -37,6 +38,8 @@ function TabIcon({ icon, size = 15 }: { icon: CaseTabIcon; size?: number }) {
       return <CalendarDays size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "clients":
       return <Users size={size} strokeWidth={1.85} aria-hidden="true" />;
+    case "treatments":
+      return <Sparkles size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "payouts":
       return <BadgeDollarSign size={size} strokeWidth={1.85} aria-hidden="true" />;
     case "dashboard":
@@ -147,8 +150,11 @@ export function CaseStudies() {
                             usesNativeNav ? styles.statusBarNative : ""
                           }`}
                           style={
-                            usesNativeNav && item.nativeStatusBarBg
-                              ? { backgroundColor: item.nativeStatusBarBg }
+                            usesNativeNav
+                              ? {
+                                  backgroundColor: item.nativeStatusBarBg,
+                                  color: item.nativeStatusBarInk ?? "#EDF1F5",
+                                }
                               : undefined
                           }
                           aria-hidden="true"
@@ -165,6 +171,11 @@ export function CaseStudies() {
                         {usesNativeNav ? (
                           <div
                             className={styles.nativeScreenStage}
+                            style={
+                              item.nativeStatusBarBg
+                                ? { backgroundColor: item.nativeStatusBarBg }
+                                : undefined
+                            }
                             role="tabpanel"
                             aria-label={`${item.category} — ${currentTab.label}`}
                           >
@@ -187,7 +198,11 @@ export function CaseStudies() {
                             })}
 
                             <div
-                              className={styles.nativeHotspotBar}
+                              className={`${styles.nativeHotspotBar} ${
+                                item.nativeSurfaceTone === "light"
+                                  ? styles.nativeHotspotBarLight
+                                  : ""
+                              }`}
                               role="tablist"
                               aria-label={item.category}
                               style={{

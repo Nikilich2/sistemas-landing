@@ -139,11 +139,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         },
         {
           id: "beauty",
-          category: "Belleza y Estética",
-          domainLabel: "belleza.app",
-          title: "Agenda, clientes y comisiones",
+          category: "Aurora · Estética",
+          domainLabel: "aurora.app",
+          title: "Aurora — Agenda, tratamientos e insumos",
           summary:
-            "Turnos por profesional con recordatorios automáticos y liquidación del equipo.",
+            "Turnos diarios, ficha de clientes, margen por tratamiento y control de insumos en tiempo real.",
+          hasNativeMobileNav: true,
+          nativeStatusBarBg: "#FFFFFF",
+          nativeStatusBarInk: "#1D1D1F",
+          nativeSurfaceTone: "light",
           metrics: [
             { value: "-45%", label: "Ausencias" },
             { value: "5 hs/sem", label: "Ahorradas" },
@@ -152,29 +156,34 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
           tabs: [
             {
               id: "calendar",
-              label: "Turnos",
+              label: "Agenda",
               icon: "calendar",
-              // EDITAR: podés poner "/cases/beauty-calendar-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/beauty-calendar-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/aurora/mobile-agenda.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-agenda.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
               id: "clients",
               label: "Clientes",
               icon: "clients",
-              // EDITAR: podés poner "/cases/beauty-clients-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/beauty-clients-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/aurora/mobile-clientes.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-clientes.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
-              id: "payouts",
-              label: "Comisiones",
-              icon: "payouts",
-              // EDITAR: podés poner "/cases/beauty-payouts-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/beauty-payouts-desktop.png" cuando tengas tus capturas reales
+              id: "treatments",
+              label: "Tratamientos",
+              icon: "treatments",
+              mobileImage: "/cases/aurora/mobile-tratamientos.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-tratamientos.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "supplies",
+              label: "Insumos",
+              icon: "stock",
+              mobileImage: "/cases/aurora/mobile-insumos.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-insumos.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
           ],
@@ -443,11 +452,15 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
         },
         {
           id: "beauty",
-          category: "Beauty & Wellness",
-          domainLabel: "belleza.app",
-          title: "Bookings, clients & commissions",
+          category: "Aurora · Aesthetics",
+          domainLabel: "aurora.app",
+          title: "Aurora — Schedule, treatments & supplies",
           summary:
-            "Visual staff calendar with automatic reminders and instant team payouts.",
+            "Daily bookings, client cards, treatment margins, and real-time supply tracking.",
+          hasNativeMobileNav: true,
+          nativeStatusBarBg: "#FFFFFF",
+          nativeStatusBarInk: "#1D1D1F",
+          nativeSurfaceTone: "light",
           metrics: [
             { value: "-45%", label: "No-shows" },
             { value: "5 hrs/wk", label: "Saved" },
@@ -456,29 +469,34 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioDictionary> = {
           tabs: [
             {
               id: "calendar",
-              label: "Bookings",
+              label: "Schedule",
               icon: "calendar",
-              // EDITAR: podés poner "/cases/beauty-calendar-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/beauty-calendar-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/aurora/mobile-agenda.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-agenda.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
               id: "clients",
               label: "Clients",
               icon: "clients",
-              // EDITAR: podés poner "/cases/beauty-clients-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/beauty-clients-desktop.png" cuando tengas tus capturas reales
+              mobileImage: "/cases/aurora/mobile-clientes.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-clientes.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
             {
-              id: "payouts",
-              label: "Payouts",
-              icon: "payouts",
-              // EDITAR: podés poner "/cases/beauty-payouts-mobile.png" cuando tengas tus capturas reales
-              mobileImage: "",
-              // EDITAR: podés poner "/cases/beauty-payouts-desktop.png" cuando tengas tus capturas reales
+              id: "treatments",
+              label: "Treatments",
+              icon: "treatments",
+              mobileImage: "/cases/aurora/mobile-tratamientos.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-tratamientos.webp" cuando tengas tus capturas de PC
+              desktopImage: "",
+            },
+            {
+              id: "supplies",
+              label: "Supplies",
+              icon: "stock",
+              mobileImage: "/cases/aurora/mobile-insumos.webp",
+              // EDITAR: podés poner "/cases/aurora/desktop-insumos.webp" cuando tengas tus capturas de PC
               desktopImage: "",
             },
           ],

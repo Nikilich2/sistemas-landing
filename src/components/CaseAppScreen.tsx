@@ -542,7 +542,7 @@ export function CaseAppScreen({
   }
 
   // =========================================================================
-  // 2. BELLEZA Y ESTÉTICA (calendar | clients | payouts)
+  // 2. AURORA · ESTÉTICA (calendar | clients | treatments | supplies)
   // =========================================================================
   if (caseId === "beauty") {
     if (tabId === "calendar") {
@@ -550,26 +550,26 @@ export function CaseAppScreen({
         {
           id: "a1",
           time: "10:00",
-          service: isEs ? "Coloración · Camila" : "Hair Color · Camila",
-          pro: "Sofía M.",
+          service: isEs ? "Hidratación Ác. Hialurónico · Camila" : "Hyaluronic Hydration · Camila",
+          pro: isEs ? "45 min · $27.000" : "45 min · $27,000",
         },
         {
           id: "a2",
           time: "11:30",
-          service: isEs ? "Manicuría · Lucía" : "Manicure · Lucía",
-          pro: "Camila R.",
+          service: isEs ? "Limpieza Facial Profunda · Lucía" : "Deep Facial Cleansing · Lucía",
+          pro: isEs ? "1 h · $26.000" : "1 h · $26,000",
         },
         {
           id: "a3",
           time: "14:00",
-          service: isEs ? "Facial · Valentina" : "Facial · Valentina",
-          pro: "Micaela L.",
+          service: isEs ? "Mesoterapia Vitamina C · Valentina" : "Vitamin C Mesotherapy · Valentina",
+          pro: isEs ? "1 h · $33.000" : "1 h · $33,000",
         },
         {
           id: "a4",
           time: "16:00",
-          service: isEs ? "Corte · Florencia" : "Haircut · Florencia",
-          pro: "Sofía M.",
+          service: isEs ? "Peeling Mandélico 30% · Florencia" : "Mandelic Peel 30% · Florencia",
+          pro: isEs ? "45 min · $27.000" : "45 min · $27,000",
         },
       ];
       const confirmedCount = Object.values(confirmedAppts).filter(Boolean).length;
@@ -581,11 +581,13 @@ export function CaseAppScreen({
           <div className={styles.appHeader}>
             <div>
               <h4 className={styles.appTitle}>
-                {isEs ? "Agenda · Hoy" : "Schedule · Today"}
+                {isEs ? "Aurora · Agenda de hoy" : "Aurora · Today's Schedule"}
               </h4>
               {isDesktop && (
                 <p className={styles.appSubtitle}>
-                  {isEs ? "3 profesionales · Recordatorio WhatsApp activo" : "3 specialists · Auto WhatsApp reminders"}
+                  {isEs
+                    ? "Vista diaria y mensual con recordatorios automáticos"
+                    : "Daily & monthly view with automatic reminders"}
                 </p>
               )}
             </div>
@@ -654,8 +656,8 @@ export function CaseAppScreen({
                     <strong>{isEs ? "24 hs antes" : "24h prior"}</strong>
                   </div>
                   <div className={styles.summaryRow}>
-                    <span>{isEs ? "Turnos libres" : "Open slots"}</span>
-                    <strong>18:00</strong>
+                    <span>{isEs ? "Próximo espacio libre" : "Next open slot"}</span>
+                    <strong>17:30</strong>
                   </div>
                   <p className={styles.hintLine}>
                     {isEs
@@ -713,25 +715,22 @@ export function CaseAppScreen({
     if (tabId === "clients") {
       const clients = [
         {
-          initials: "CM",
-          name: "Camila Morales",
-          last: isEs ? "Coloración sin amoníaco" : "Ammonia-free color",
+          initials: "AF",
+          name: "Ana Fernández",
+          last: isEs ? "Hidratación Ác. Hialurónico" : "Hyaluronic Hydration",
           visits: isEs ? "12 visitas" : "12 visits",
-          pro: "Sofía M.",
         },
         {
-          initials: "LP",
-          name: "Lucía Paredes",
-          last: isEs ? "Manicuría semipermanente" : "Gel manicure",
+          initials: "CG",
+          name: "Camila Gómez",
+          last: isEs ? "Limpieza Facial Profunda" : "Deep Facial Cleansing",
           visits: isEs ? "8 visitas" : "8 visits",
-          pro: "Camila R.",
         },
         {
-          initials: "VR",
-          name: "Valentina Ruiz",
-          last: isEs ? "Limpieza facial profunda" : "Deep facial",
+          initials: "LM",
+          name: "Lucía Martínez",
+          last: isEs ? "Mesoterapia Vitamina C" : "Vitamin C Mesotherapy",
           visits: isEs ? "5 visitas" : "5 visits",
-          pro: "Micaela L.",
         },
       ];
 
@@ -740,11 +739,11 @@ export function CaseAppScreen({
           <div className={styles.appHeader}>
             <div>
               <h4 className={styles.appTitle}>
-                {isEs ? "Fichas de clientes" : "Client Directory"}
+                {isEs ? "Aurora · Clientes" : "Aurora · Client Directory"}
               </h4>
               {isDesktop && (
                 <p className={styles.appSubtitle}>
-                  {isEs ? "Historial de servicios y preferencias" : "Service history & preferences"}
+                  {isEs ? "Historial de sesiones, piel y contacto rápido" : "Session history, skin notes & quick contact"}
                 </p>
               )}
             </div>
@@ -772,24 +771,24 @@ export function CaseAppScreen({
 
               <div className={`${styles.panel} ${styles.panelGrow}`}>
                 <div className={styles.rowLead}>
-                  <span className={styles.avatar}>CM</span>
+                  <span className={styles.avatar}>AF</span>
                   <div className={styles.rowMain}>
-                    <span className={styles.rowTitle}>Camila Morales</span>
+                    <span className={styles.rowTitle}>Ana Fernández</span>
                     <span className={styles.rowMeta}>
-                      {isEs ? "Cliente frecuente · Sofía M." : "Regular · Sofía M."}
+                      {isEs ? "Ficha clínica activa" : "Active client card"}
                     </span>
                   </div>
                 </div>
                 <div className={styles.summaryRow}>
-                  <span>{isEs ? "Fórmula guardada" : "Saved formula"}</span>
-                  <strong>7.1 + 20 vol</strong>
+                  <span>{isEs ? "Último tratamiento" : "Last treatment"}</span>
+                  <strong>{isEs ? "Hidratación Ác. Hialurónico" : "Hyaluronic Hydration"}</strong>
                 </div>
                 <div className={styles.summaryRow}>
                   <span>{isEs ? "Próximo turno" : "Next visit"}</span>
                   <strong>{isEs ? "Hoy 10:00" : "Today 10:00"}</strong>
                 </div>
                 <div className={styles.summaryRow}>
-                  <span>{isEs ? "Retención" : "Retention"}</span>
+                  <span>{isEs ? "Frecuencia" : "Cadence"}</span>
                   <strong>{isEs ? "Cada 30 días" : "Every 30 days"}</strong>
                 </div>
               </div>
@@ -816,11 +815,161 @@ export function CaseAppScreen({
       );
     }
 
-    // beauty -> payouts
-    const staff = [
-      { name: "Sofía M.", rate: "40%", services: 24, amount: "$184.000", pct: 86 },
-      { name: "Camila R.", rate: "35%", services: 19, amount: "$142.500", pct: 68 },
-      { name: "Micaela L.", rate: "35%", services: 16, amount: "$118.200", pct: 56 },
+    if (tabId === "treatments") {
+      const treatments = [
+        {
+          name: isEs ? "Hidratación Ác. Hialurónico" : "Hyaluronic Hydration",
+          meta: isEs ? "45 min · Rinde 2 ses." : "45 min · 2 sessions left",
+          price: "$27.000",
+          margin: "+74%",
+          low: true,
+        },
+        {
+          name: isEs ? "Limpieza Facial Profunda" : "Deep Facial Cleansing",
+          meta: isEs ? "1 h · Rinde 12 ses." : "1 h · 12 sessions left",
+          price: "$26.000",
+          margin: "+85%",
+          low: false,
+        },
+        {
+          name: isEs ? "Mesoterapia Vitamina C" : "Vitamin C Mesotherapy",
+          meta: isEs ? "1 h · Rinde 13 ses." : "1 h · 13 sessions left",
+          price: "$33.000",
+          margin: "+86%",
+          low: false,
+        },
+        {
+          name: isEs ? "Peeling Mandélico 30%" : "Mandelic Peel 30%",
+          meta: isEs ? "45 min · Rinde 11 ses." : "45 min · 11 sessions left",
+          price: "$27.000",
+          margin: "+74%",
+          low: false,
+        },
+      ];
+
+      return (
+        <div key={`${caseId}-${tabId}-${mode}`} className={rootClass}>
+          <div className={styles.appHeader}>
+            <div>
+              <h4 className={styles.appTitle}>
+                {isEs ? "Aurora · Tratamientos" : "Aurora · Treatments"}
+              </h4>
+              {isDesktop && (
+                <p className={styles.appSubtitle}>
+                  {isEs
+                    ? "Precio, costo de insumos y margen real por sesión"
+                    : "Pricing, supply cost, and real profit margin per session"}
+                </p>
+              )}
+            </div>
+            <span className={`${styles.pill} ${styles.pillSuccess}`}>
+              {isEs ? "Margen prom. 80%" : "Avg margin 80%"}
+            </span>
+          </div>
+
+          {isDesktop ? (
+            <div className={styles.desktopGrid}>
+              <div className={styles.list}>
+                {treatments.map((tr) => (
+                  <div key={tr.name} className={styles.row}>
+                    <div className={styles.rowMain}>
+                      <span className={styles.rowTitle}>{tr.name}</span>
+                      <span className={styles.rowMeta}>{tr.meta}</span>
+                    </div>
+                    <div className={styles.rowLead}>
+                      <span className={`${styles.rowCode} tabular`}>{tr.price}</span>
+                      <span
+                        className={`${styles.pill} ${
+                          tr.low ? styles.pillDanger : styles.pillSuccess
+                        }`}
+                      >
+                        {tr.margin}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className={styles.desktopCol}>
+                <div className={styles.kpiPair}>
+                  <div className={styles.kpiCard}>
+                    <span className={styles.kpiLabel}>
+                      {isEs ? "Rentabilidad" : "Top margin"}
+                    </span>
+                    <span className={`${styles.kpiValue} tabular`}>86%</span>
+                  </div>
+                  <div className={styles.kpiCard}>
+                    <span className={styles.kpiLabel}>
+                      {isEs ? "Activos" : "Active"}
+                    </span>
+                    <span className={`${styles.kpiValue} tabular`}>5</span>
+                  </div>
+                </div>
+                <div className={`${styles.panel} ${styles.panelGrow}`}>
+                  <div className={styles.summaryRow}>
+                    <span>{isEs ? "Cálculo de rendimiento" : "Yield tracking"}</span>
+                    <strong>{isEs ? "Automático" : "Automatic"}</strong>
+                  </div>
+                  <div className={styles.summaryRow}>
+                    <span>{isEs ? "Alerta sin stock" : "Out-of-stock flag"}</span>
+                    <strong>{isEs ? "En tiempo real" : "Real time"}</strong>
+                  </div>
+                  <div className={styles.summaryRow}>
+                    <span>{isEs ? "Ganancia neta prom." : "Avg net profit"}</span>
+                    <strong className="tabular">+$23.155</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className={styles.list}>
+              {treatments.map((tr) => (
+                <div key={tr.name} className={styles.row}>
+                  <div className={styles.rowMain}>
+                    <span className={styles.rowTitle}>{tr.name}</span>
+                    <span className={styles.rowMeta}>{tr.price}</span>
+                  </div>
+                  <span className={`${styles.pill} ${styles.pillSuccess}`}>
+                    {tr.margin}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // beauty -> supplies (Insumos)
+    const supplies = [
+      {
+        name: isEs ? "Ácido Hialurónico Reticulado 1%" : "Hyaluronic Acid 1%",
+        qty: "8 ml",
+        min: isEs ? "Mín. 20 ml" : "Min 20 ml",
+        pct: 22,
+        low: true,
+      },
+      {
+        name: isEs ? "Agujas Mesoterapia 32G" : "Mesotherapy Needles 32G",
+        qty: isEs ? "26 unid" : "26 pcs",
+        min: isEs ? "Mín. 25 unid" : "Min 25 pcs",
+        pct: 52,
+        low: false,
+      },
+      {
+        name: isEs ? "Ampollas Vitamina C Pura 20%" : "Pure Vitamin C 20% Vials",
+        qty: isEs ? "16 usos" : "16 uses",
+        min: isEs ? "Mín. 8 usos" : "Min 8 uses",
+        pct: 74,
+        low: false,
+      },
+      {
+        name: isEs ? "Peeling Ácido Mandélico 30%" : "Mandelic Acid Peel 30%",
+        qty: "55 ml",
+        min: isEs ? "Mín. 20 ml" : "Min 20 ml",
+        pct: 86,
+        low: false,
+      },
     ];
 
     return (
@@ -828,16 +977,18 @@ export function CaseAppScreen({
         <div className={styles.appHeader}>
           <div>
             <h4 className={styles.appTitle}>
-              {isEs ? "Comisiones semanales" : "Weekly Payouts"}
+              {isEs ? "Aurora · Insumos" : "Aurora · Supplies"}
             </h4>
             {isDesktop && (
               <p className={styles.appSubtitle}>
-                {isEs ? "Calculadas automáticamente por servicio" : "Calculated automatically per service"}
+                {isEs
+                  ? "Descuento automático por tratamiento y alerta de stock mínimo"
+                  : "Auto-deducted per treatment with minimum stock alerts"}
               </p>
             )}
           </div>
-          <span className={`${styles.pill} ${styles.pillSuccess}`}>
-            {isEs ? "Al día" : "Synced"}
+          <span className={`${styles.pill} ${styles.pillDanger}`}>
+            {isEs ? "1 stock bajo" : "1 low stock"}
           </span>
         </div>
 
@@ -845,17 +996,19 @@ export function CaseAppScreen({
           <div className={styles.desktopGrid}>
             <div className={`${styles.panel} ${styles.panelGrow}`}>
               <div className={styles.barGroup}>
-                {staff.map((s) => (
+                {supplies.map((s) => (
                   <div key={s.name} className={styles.barRow}>
                     <div className={styles.barMeta}>
-                      <span>
-                        {s.name} · {s.services} {isEs ? "serv." : "appts"} ({s.rate})
+                      <span>{s.name}</span>
+                      <span className={`${s.low ? styles.barWarn : ""} tabular`}>
+                        {s.qty}
                       </span>
-                      <span className="tabular">{s.amount}</span>
                     </div>
                     <div className={styles.track}>
                       <div
-                        className={`${styles.fill} ${styles.fillAccent}`}
+                        className={`${styles.fill} ${
+                          s.low ? styles.fillDanger : styles.fillAccent
+                        }`}
                         style={{ width: `${s.pct}%` }}
                       />
                     </div>
@@ -865,51 +1018,57 @@ export function CaseAppScreen({
             </div>
 
             <div className={`${styles.panel} ${styles.panelGrow}`}>
-              <div>
-                <span className={styles.kpiLabel}>
-                  {isEs ? "Total a liquidar" : "Total payroll"}
-                </span>
-                <div className={`${styles.heroFigure} tabular`}>$444.700</div>
+              <span className={styles.kpiLabel}>
+                {isEs ? "Alerta activa" : "Active alert"}
+              </span>
+              <div className={styles.list}>
+                <div className={`${styles.row} ${styles.rowInPanel}`}>
+                  <div className={styles.rowMain}>
+                    <span className={styles.rowTitle}>
+                      {isEs ? "Ácido Hialurónico 1%" : "Hyaluronic Acid 1%"}
+                    </span>
+                    <span className={styles.rowMeta}>
+                      {isEs ? "8 ml disponibles · Mín. 20 ml" : "8 ml left · Min 20 ml"}
+                    </span>
+                  </div>
+                  <span className={`${styles.pill} ${styles.pillDanger}`}>
+                    {isEs ? "Bajo" : "Low"}
+                  </span>
+                </div>
               </div>
               <div className={styles.summaryRow}>
-                <span>{isEs ? "Servicios semana" : "Weekly services"}</span>
-                <strong className="tabular">59</strong>
+                <span>{isEs ? "Insumos monitoreados" : "Tracked supplies"}</span>
+                <strong className="tabular">8</strong>
               </div>
               <div className={styles.summaryRow}>
-                <span>{isEs ? "Tiempo ahorrado" : "Time saved"}</span>
-                <strong>{isEs ? "5 hs/sem" : "5 hrs/wk"}</strong>
+                <span>{isEs ? "Costo unitario" : "Unit costing"}</span>
+                <strong>{isEs ? "Actualizado" : "Up to date"}</strong>
               </div>
             </div>
           </div>
         ) : (
-          <>
-            <div className={styles.panel}>
-              <span className={styles.kpiLabel}>
-                {isEs ? "Liquidación semana" : "Weekly total"}
-              </span>
-              <span className={`${styles.heroFigure} tabular`}>$444.700</span>
-            </div>
-            <div className={`${styles.panel} ${styles.panelGrow}`}>
-              <div className={styles.barGroup}>
-                {staff.map((s) => (
-                  <div key={s.name} className={styles.barRow}>
-                    <div className={styles.barMeta}>
-                      <span>
-                        {s.name} ({s.rate})
-                      </span>
-                      <span className="tabular">{s.amount}</span>
-                    </div>
-                    <div className={styles.track}>
-                      <div
-                        className={`${styles.fill} ${styles.fillAccent}`}
-                        style={{ width: `${s.pct}%` }}
-                      />
-                    </div>
+          <div className={`${styles.panel} ${styles.panelGrow}`}>
+            <div className={styles.barGroup}>
+              {supplies.map((s) => (
+                <div key={s.name} className={styles.barRow}>
+                  <div className={styles.barMeta}>
+                    <span>{s.name}</span>
+                    <span className={`${s.low ? styles.barWarn : ""} tabular`}>
+                      {s.qty}
+                    </span>
                   </div>
-                ))}
-              </div>
+                  <div className={styles.track}>
+                    <div
+                      className={`${styles.fill} ${
+                        s.low ? styles.fillDanger : styles.fillAccent
+                      }`}
+                      style={{ width: `${s.pct}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
-          </>
+          </div>
         )}
       </div>
     );

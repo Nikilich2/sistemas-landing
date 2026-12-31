@@ -41,6 +41,7 @@ export type CaseTabIcon =
   | "stock"
   | "calendar"
   | "clients"
+  | "treatments"
   | "payouts"
   | "dashboard"
   | "portfolio"
@@ -74,6 +75,10 @@ export interface CaseStudy {
   hasNativeMobileNav?: boolean;
   /** Color de fondo del status bar superior del teléfono para fundirse con el header real de la app */
   nativeStatusBarBg?: string;
+  /** Color de texto del status bar superior del teléfono (oscuro para apps claras, claro para apps oscuras) */
+  nativeStatusBarInk?: string;
+  /** Tono predominante de la app nativa para adaptar hover sutil de hotspots */
+  nativeSurfaceTone?: "light" | "dark";
 }
 
 export interface StackItem {
